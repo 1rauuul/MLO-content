@@ -456,7 +456,7 @@ export function parseQuestionInput(
   const options = opts.strict ? list(raw.options) : list(raw.options).filter(Boolean);
   const answer = raw.answer === undefined ? 0 : Number(raw.answer);
   if (!Number.isInteger(answer) || answer < 0) {
-    return { error: "La respuesta debe ser un índice válido." };
+    return { error: type === "mcq" ? "Elige la opción correcta de la pregunta." : "Revisa la respuesta de la pregunta." };
   }
   const explanation = text(raw.explanation);
 

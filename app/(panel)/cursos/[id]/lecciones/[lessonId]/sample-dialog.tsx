@@ -44,7 +44,7 @@ export function SampleDialog({
   open: boolean;
   dirty: boolean;
   onClose: () => void;
-  onUse: () => void;
+  onUse: () => void | boolean;
 }) {
   const exercise = EXERCISE_SAMPLES[type];
   const example = EXAMPLE_SAMPLES[type];
@@ -63,8 +63,7 @@ export function SampleDialog({
           <button
             type="button"
             onClick={() => {
-              onUse();
-              onClose();
+              if (onUse() !== false) onClose();
             }}
             className="btn btn-primary btn-sm"
           >
@@ -74,11 +73,10 @@ export function SampleDialog({
       }
     >
       <p className="text-xs">
-        Actividad de muestra lista para publicar. Los números indican qué campo del
-        formulario llena cada parte.
+        Explora la actividad y úsala como punto de partida. Puedes adaptar su contenido al subtema.
       </p>
 
-      <div className="mt-3 max-h-[55vh] overflow-y-auto pr-1">
+      <div className="mlo-preview mt-4 rounded-xl bg-[#10171f] p-5 text-[#f0f5fc]">
         {kind === "exercise" ? (
           <ExercisePreview
             type={type}

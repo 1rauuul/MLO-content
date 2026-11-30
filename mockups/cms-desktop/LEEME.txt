@@ -1,0 +1,20 @@
+MLO · Mockups del editor para PC
+
+Abre index.html en tu navegador. No requiere instalación ni servidor.
+
+Vistas incluidas:
+- Ejemplo: actividad de relacionar conceptos.
+- Ejemplo: resolución guiada, con pasos y motivos.
+- Ejercicio: completar oraciones con banco de palabras.
+
+Puedes cambiar entre Ejemplo y Ejercicio, recorrer las secciones de edición,
+alternar actividad/solución, ampliar la vista previa y probar el ejercicio.
+Los botones de guardado son simulaciones: no se envían ni publican datos.
+El contenido es ilustrativo. Las funciones de los editores son parciales;
+este artefacto sirve para revisar diseño y distribución, no para crear cursos.
+
+Las imágenes principales se capturaron en un viewport de escritorio
+de 1600 × 1080. El navegador devuelve un área de captura de 1590 × 1080.
+También se revisó la composición en un viewport de 1366 × 900.
+
+La aplicación existente no fue modificada.

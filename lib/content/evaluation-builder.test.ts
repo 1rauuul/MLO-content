@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseCompleteEvaluation } from "./evaluation-builder";
+
+const question = { type: "mcq", prompt: "¿Qué describe un requisito funcional?", options: ["Una acción", "Una cualidad"], answer: 0, config: {}, explanation: "Describe lo que hace el sistema." };
+const input = () => ({ title: "Requisitos del sistema", description: "Repaso", questionIds: Array.from({ length: 9 }, (_, i) => `bank:q${i}`), questions: [question], exerciseIds: ["x1", "x2", "x3", "x4", "x5"], saveToBank: true });
+
+test("permite construir una evaluación combinando preguntas del banco y nuevas", () => {
+  const result = parseCompleteEvaluation(input());
+  assert.ok("value" in result);
+  assert.equal(result.value.questionIds.length + result.value.questions.length, 10);
+  assert.equal(result.value.saveToBank, true);
+});
+test("no permite guardar una evaluación incompleta ni inflar su banco con IDs repetidos", () => {
+  assert.ok("error" in parseCompleteEvaluation({ ...input(), questionIds: ["bank:q0"] }));
+  assert.ok("error" in parseCompleteEvaluation({ ...input(), exerciseIds: ["x1"] }));
+  assert.ok("error" in parseCompleteEvaluation({ ...input(), questionIds: Array(10).fill("bank:q0") }));
+  assert.ok("error" in parseCompleteEvaluation({ ...input(), exerciseIds: Array(5).fill("x1") }));
+});
+test("rechaza opciones vacías en vez de desplazar el índice de la respuesta correcta", () => {
+  const result = parseCompleteEvaluation({ ...input(), questions: [{ ...question, options: ["", "Una acción", "Una cualidad"], answer: 1 }] });
+  assert.ok("error" in result);
+});
+test("exige seleccionar explícitamente la opción correcta", () => {
+  const result = parseCompleteEvaluation({ ...input(), questions: [{ ...question, answer: -1 }] });
+  assert.ok("error" in result);
+  assert.match(result.error, /opción correcta/);
+});
+test("valida también las preguntas interactivas nuevas", () => {
+  assert.ok("error" in parseCompleteEvaluation({ ...input(), questions: [{ ...question, type: "fill", options: [], config: { sentences: ["Sin espacios"], bank: [] } }] }));
+});
+test("acepta bancos mayores al cupo y no habilita guardar al banco por un string", () => {
+  const result = parseCompleteEvaluation({ ...input(), questionIds: Array.from({ length: 12 }, (_, i) => `q${i}`), saveToBank: "true" });
+  assert.ok("value" in result);
+  assert.equal(result.value.saveToBank, false);
+});
+test("rechaza datos malformados y cargas ilimitadas", () => {
+  for (const value of [null, [], "x", { ...input(), questions: null }, { ...input(), questionIds: [1] }, { ...input(), title: "" }, { ...input(), questions: Array(201).fill(question) }]) {
+    assert.ok("error" in parseCompleteEvaluation(value));
+  }
+});

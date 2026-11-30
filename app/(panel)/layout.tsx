@@ -10,7 +10,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   const teacher = await requireTeacher();
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="panel-shell flex min-h-screen flex-col bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2.5">
           <Link href="/mis-cursos" className="flex items-center gap-2.5">
@@ -36,7 +36,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8">{children}</main>
+      <main className="panel-main mx-auto w-full max-w-6xl flex-1 px-5 py-8">{children}</main>
     </div>
   );
 }

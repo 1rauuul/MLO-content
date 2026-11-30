@@ -43,24 +43,25 @@ export function Field({
   );
 }
 
-function RemoveButton({ onClick }: { onClick: () => void }) {
+function RemoveButton({ onClick, label = "Quitar" }: { onClick: () => void; label?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
       className="btn btn-danger btn-sm shrink-0"
-      aria-label="Quitar"
+      aria-label={label}
     >
       Quitar
     </button>
   );
 }
 
-function AddButton({ onClick, children }: { onClick: () => void; children: string }) {
+function AddButton({ onClick, children, label }: { onClick: () => void; children: string; label?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      aria-label={label}
       className="w-fit rounded-[var(--radius-control)] border border-dashed border-line-strong px-3 py-1.5 text-sm text-ink-muted transition-colors hover:border-ink-faint hover:text-ink"
     >
       {children}
@@ -97,14 +98,15 @@ export function TextList({
         <div key={index} className="flex gap-2">
           <input
             value={value}
+            aria-label={`${label}, elemento ${index + 1}`}
             onChange={(event) => update(index, event.target.value)}
             placeholder={placeholder}
             className={fieldClass}
           />
-          <RemoveButton onClick={() => onChange(values.filter((_, i) => i !== index))} />
+          <RemoveButton label={`Quitar elemento ${index + 1} de ${label}`} onClick={() => onChange(values.filter((_, i) => i !== index))} />
         </div>
       ))}
-      <AddButton onClick={() => onChange([...values, ""])}>Agregar</AddButton>
+      <AddButton label={`Agregar elemento a ${label}`} onClick={() => onChange([...values, ""])}>Agregar</AddButton>
     </div>
   );
 }
@@ -129,25 +131,27 @@ export function PairsEditor({
     <div className="space-y-2">
       <p className="text-sm text-ink-soft">
         {marker && <Marker>{marker}</Marker>}
-        Pares
+        Pares para relacionar
       </p>
       {pairs.map((pair, index) => (
-        <div key={index} className="flex flex-wrap gap-2 sm:flex-nowrap">
-          <input
+        <div key={index} className="studio-pair-row flex flex-wrap gap-2 sm:flex-nowrap">
+          <textarea
+            rows={2}
             value={pair.left}
             onChange={(event) => update(index, "left", event.target.value)}
-            placeholder="Izquierda"
-            aria-label={`Izquierda ${index + 1}`}
+            placeholder="Concepto"
+            aria-label={`Concepto del par ${index + 1}`}
             className={fieldClass}
           />
-          <input
+          <textarea
+            rows={2}
             value={pair.right}
             onChange={(event) => update(index, "right", event.target.value)}
-            placeholder="Derecha"
-            aria-label={`Derecha ${index + 1}`}
+            placeholder="Definición"
+            aria-label={`Definición del par ${index + 1}`}
             className={fieldClass}
           />
-          <RemoveButton onClick={() => onChange(pairs.filter((_, i) => i !== index))} />
+          <RemoveButton label={`Quitar par ${index + 1}`} onClick={() => onChange(pairs.filter((_, i) => i !== index))} />
         </div>
       ))}
       <AddButton onClick={() => onChange([...pairs, { left: "", right: "" }])}>
@@ -182,19 +186,20 @@ export function StepsEditor({
       {steps.map((step, index) => (
         <div
           key={index}
-          className="space-y-2 rounded-[var(--radius-control)] border border-line bg-surface-soft/40 p-3"
+          className="studio-guided-step space-y-2 rounded-[var(--radius-control)] border border-line bg-surface-soft/40 p-3"
         >
-          <div className="flex items-start gap-2">
+          <div className="flex items-center justify-between gap-2"><p className="text-xs font-medium text-ink-soft">Paso {index + 1}</p><RemoveButton label={`Quitar paso ${index + 1}`} onClick={() => onChange(steps.filter((_, i) => i !== index))} /></div>
+          <label className="field-label">Qué debe hacer
             <textarea
               value={step.text}
               onChange={(event) => update(index, "text", event.target.value)}
-              placeholder="Qué se hace"
+              placeholder="Describe la acción que seguirá el alumno"
               aria-label={`Qué se hace en el paso ${index + 1}`}
               rows={2}
               className={fieldClass}
             />
-            <RemoveButton onClick={() => onChange(steps.filter((_, i) => i !== index))} />
-          </div>
+          </label>
+          <label className="field-label">Por qué se hace así
           <textarea
             value={step.why}
             onChange={(event) => update(index, "why", event.target.value)}
@@ -203,6 +208,7 @@ export function StepsEditor({
             rows={2}
             className={fieldClass}
           />
+          </label>
         </div>
       ))}
       <AddButton onClick={() => onChange([...steps, { text: "", why: "" }])}>

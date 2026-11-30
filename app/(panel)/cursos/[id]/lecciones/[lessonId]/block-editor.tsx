@@ -103,11 +103,13 @@ export function BlockEditor({
   initial,
   label = "Contenido de la lección",
   allowMedia = false,
+  compact = false,
   onChange,
 }: {
   initial: ContentBlock[];
   label?: string;
   allowMedia?: boolean;
+  compact?: boolean;
   onChange?: (blocks: ContentBlock[]) => void;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -243,7 +245,7 @@ export function BlockEditor({
     <section className="space-y-3">
       <input type="hidden" name="content" value={JSON.stringify(blocks)} />
 
-      <div className="sticky top-14 z-20 -mx-1 space-y-2 rounded-xl border border-line bg-surface/95 p-2 shadow-sm backdrop-blur">
+      <div className={compact ? "studio-block-toolbar" : "sticky top-14 z-20 -mx-1 space-y-2 rounded-xl border border-line bg-surface/95 p-2 shadow-sm backdrop-blur"}>
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Formato de texto">
           <span className="mr-1 text-xs text-ink-muted">Texto:</span>
           {TOOLS.map((tool) => (
@@ -288,17 +290,19 @@ export function BlockEditor({
         )}
       </div>
 
-      <p className="text-xs text-ink-muted">
+      {!compact && <p className="text-xs text-ink-muted">
         Pega el texto y selecciona un párrafo o una lista para aplicarle formato. El texto se
         pega sin estilos de Word para conservar el diseño de MLO.
-      </p>
+      </p>}
 
-      {allowMedia && (
+      {allowMedia && !compact && (
         <p className="text-xs text-ink-muted">
           Las imágenes se guardan con la lección y se ven sin conexión. Los videos se
           reproducen en MLO y requieren conexión.
         </p>
       )}
+
+      {compact && <details className="studio-block-help"><summary>Consejos para editar e insertar recursos</summary><p>Pega texto sin formato y usa las herramientas para organizarlo. Las imágenes se pueden consultar sin conexión; los videos requieren conexión.</p></details>}
 
       <div
         ref={editorRef}

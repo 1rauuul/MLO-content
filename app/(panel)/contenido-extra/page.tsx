@@ -1,4 +1,3 @@
-import { BackLink } from "@/app/(panel)/back-link";
 import { getBaseCourseId } from "@/lib/access";
 import { requireTeacher } from "@/lib/auth";
 import { listEditableClasses } from "@/lib/classes";
@@ -82,19 +81,7 @@ export default async function ContenidoExtraPage({
   const selectedClass = classes.find((klass) => klass.id === classId);
 
   return (
-    <div className="space-y-6">
-      <header>
-        <BackLink
-          href={selectedClass ? `/cursos/${selectedClass.course_id}` : "/grupos"}
-        >
-          {selectedClass ? selectedClass.course_title : "Grupos"}
-        </BackLink>
-        <h1 className="page-title mt-1">Contenido adicional</h1>
-        <p className="page-lead">
-          Crea lecciones, ejemplos, ejercicios y evaluaciones para el curso de tus grupos.
-        </p>
-      </header>
-
+    <div className="studio-page">
       <ContentStudio
         groups={studioGroups}
         initialGroupId={selectedClass?.id}

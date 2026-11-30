@@ -26,40 +26,6 @@ const DEFAULT_INSTRUCTIONS: Record<ExerciseType, string> = {
     "Toca una celda y escribe la palabra que corresponde a la pista. Escribe sin tildes.",
 };
 
-function ChevronLeft() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-4"
-      aria-hidden="true"
-    >
-      <path d="m15 18-6-6 6-6" />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-4"
-      aria-hidden="true"
-    >
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
-
 function ChevronUp() {
   return (
     <svg
@@ -166,26 +132,17 @@ function ActivityHeader({
   return (
     <div className="space-y-3">
       <div className="flex items-start gap-3">
-        <IconButton label="Volver">
-          <ChevronLeft />
-        </IconButton>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#9cabbc]">
-            {eyebrow}
-          </p>
-          <h3 className="mt-0.5 text-balance text-[20px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#f4f7fb]">
+          <h3 className="text-balance text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f4f7fb]">
             {title}
           </h3>
+          <p className="mt-2 text-[10px] text-[#a9bdd7]">{eyebrow}</p>
         </div>
         {progress ? (
           <span className="pt-1 font-mono text-[10px] font-bold text-[#f4f7fb]">
             {progress}
           </span>
-        ) : (
-          <IconButton label="Siguiente">
-            <ChevronRight />
-          </IconButton>
-        )}
+        ) : null}
       </div>
 
       {progress && (
