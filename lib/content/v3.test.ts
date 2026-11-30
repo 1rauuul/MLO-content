@@ -4,9 +4,11 @@ import { join } from "node:path";
 import test from "node:test";
 
 import { validateRelease } from "./contract-v3";
+import type { CoreCourse } from "./model";
 import {
   accessControlEnabled,
   buildAuthorizedCourseList,
+  buildV3Release,
   canAccessCourse,
   computeEmpty,
   type CourseCandidate,
@@ -142,6 +144,103 @@ test("la lista omite borradores, despublicados y cursos sin concesión", () => {
     ["base", "granted"],
   );
   assert.equal(response.schemaVersion, 3);
+});
+
+test("ids de preguntas únicos entre evaluaciones del mismo subtema", () => {
+  const course: CoreCourse = {
+    schemaVersion: 2,
+    title: "Curso",
+    units: [
+      {
+        content_id: "u1",
+        number: 1,
+        title: "Unidad",
+        description: "",
+        difficulty: "Fundamental",
+        color: "blue",
+        position: 0,
+      },
+    ],
+    topics: [
+      {
+        content_id: "t1",
+        unit_content_id: "u1",
+        title: "Subtema",
+        summary: "",
+        position: 0,
+      },
+    ],
+    lessons: [],
+    evaluations: [
+      {
+        content_id: "ev1",
+        lesson_content_id: "",
+        topic_content_id: "t1",
+        title: "Evaluación 1",
+        description: "",
+        question_count: 1,
+        exercise_count: 0,
+        position: 0,
+      },
+      {
+        content_id: "ev2",
+        lesson_content_id: "",
+        topic_content_id: "t1",
+        title: "Evaluación 2",
+        description: "",
+        question_count: 1,
+        exercise_count: 0,
+        position: 1,
+      },
+    ],
+    exercises: [],
+    examples: [],
+    questions: [
+      {
+        content_id: "q-1",
+        evaluation_content_id: "ev1",
+        type: "mcq",
+        prompt: "Pregunta 1",
+        options: ["Correcta", "Distractor"],
+        answer: 0,
+        config: {},
+        explanation: "",
+        position: 0,
+      },
+      {
+        content_id: "q-1",
+        evaluation_content_id: "ev2",
+        type: "mcq",
+        prompt: "Pregunta 2",
+        options: ["Correcta", "Distractor"],
+        answer: 0,
+        config: {},
+        explanation: "",
+        position: 0,
+      },
+    ],
+  };
+
+  const release = buildV3Release({
+    catalogId: "g",
+    courseId: "c",
+    version: 1,
+    publishedAt: "2026-11-30T00:00:00.000Z",
+    title: course.title,
+    baseRef: null,
+    course,
+  });
+  const result = validateRelease(release);
+  if (!result.ok) assert.fail(result.error);
+
+  const built = release as unknown as {
+    questions: { id: string }[];
+    evaluations: { questionIds: string[] }[];
+  };
+  const ids = built.questions.map((question) => question.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(built.evaluations[0].questionIds, ["g-q-1"]);
+  assert.deepEqual(built.evaluations[1].questionIds, ["g-ev2-q-1"]);
 });
 
 test("empty distingue curso base y curso con referencia al base", () => {

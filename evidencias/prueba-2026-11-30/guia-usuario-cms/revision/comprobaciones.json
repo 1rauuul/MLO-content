@@ -1,0 +1,33 @@
+{
+  "paginas_pdf": 21,
+  "figuras_con_descripcion": 14,
+  "capitulos": 19,
+  "marcadores_indice": 19,
+  "paginas_vacias": [],
+  "bordes_de_parrafo_en_estilos": 0,
+  "proteccion_del_documento": 0,
+  "indice": [
+    "Contenido",
+    "1  Orientación y acceso",
+    "2  Crear un curso",
+    "3  Organizar unidades y subtemas",
+    "4  Crear y reconocer un grupo",
+    "5  Seleccionar el destino del contenido",
+    "6  Crear una lección",
+    "7  Insertar una imagen",
+    "8  Insertar un video de YouTube",
+    "9  Crear un ejemplo guiado",
+    "10  Crear un ejercicio",
+    "11  Configurar ordenar y completar",
+    "12  Configurar relacionar y crucigrama",
+    "13  Guardar preguntas en el banco",
+    "14  Construir una evaluación completa",
+    "15  Revisar y editar contenido guardado",
+    "16  Guardar y publicar cambios",
+    "17  Borradores y mantenimiento",
+    "18  Resolver problemas frecuentes",
+    "19  Lista de revisión para las pruebas"
+  ],
+  "texto_pagina_10": "MLO  /  Guía de usuario del CMS \nEdición para pruebas  |  10 de 21 \n8  Insertar un video de YouTube \n1. Selecciona Video desde el editor de la lección. \n2. Pega el enlace del video de YouTube. \n3. Completa el título solicitado y confirma la inserción",
+  "texto_pagina_17": "MLO  /  Guía de usuario del CMS \nEdición para pruebas  |  17 de 21 \n15  Revisar y editar contenido guardado \n1. Abre Grupos y entra al grupo correspondiente. \n2. Selecciona Editar contenido. \n3. Localiza el elemento por su unidad, subtema y título. \n"
+}

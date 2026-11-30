@@ -175,6 +175,26 @@ export function buildV3Release(input: V3ReleaseInput): ReleaseV3 {
       left.position - right.position ||
       left.content_id.localeCompare(right.content_id),
   );
+  // Dos evaluaciones pueden numerar sus preguntas q-1, q-2… El id publicado
+  // debe incluir la evaluación cuando el id base ya está ocupado.
+  const questionIds = new Map<CoreQuestion, string>();
+  const usedQuestionIds = new Set<string>();
+  for (const question of questions) {
+    let id = itemId(question.content_id);
+    if (usedQuestionIds.has(id)) {
+      id = itemId(`${question.evaluation_content_id}-${question.content_id}`);
+      let suffix = 2;
+      while (usedQuestionIds.has(id)) {
+        id = itemId(`${question.evaluation_content_id}-${question.content_id}-${suffix}`);
+        suffix += 1;
+      }
+    }
+    usedQuestionIds.add(id);
+    questionIds.set(question, id);
+  }
+  const publishedQuestionId = (question: CoreQuestion): string =>
+    questionIds.get(question) ?? itemId(question.content_id);
+
   const questionsByEvaluation = new Map<string, CoreQuestion[]>();
   for (const question of questions) {
     const bucket = questionsByEvaluation.get(question.evaluation_content_id) ?? [];
@@ -229,14 +249,14 @@ export function buildV3Release(input: V3ReleaseInput): ReleaseV3 {
       title: evaluation.title,
       description: evaluation.description,
       position: evaluation.position ?? 0,
-      questionIds: (questionsByEvaluation.get(evaluation.content_id) ?? []).map((question) =>
-        itemId(question.content_id),
+      questionIds: (questionsByEvaluation.get(evaluation.content_id) ?? []).map(
+        (question) => publishedQuestionId(question),
       ),
       exerciseIds: (evaluation.exercise_content_ids ?? []).map(itemId),
       ...withReferenceIds(evaluation.reference_content_ids),
     })),
     questions: questions.map((question) => ({
-      id: itemId(question.content_id),
+      id: publishedQuestionId(question),
       evaluationId: itemId(question.evaluation_content_id),
       type: question.type,
       prompt: question.prompt,

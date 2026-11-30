@@ -1,0 +1,156 @@
+[
+  {
+    "numero": 1,
+    "archivo": "evidencias/prueba-2026-11-30/comun/01-login.png",
+    "descripcion": "Formulario de inicio de sesión.",
+    "ventana_px": [
+      452,
+      15,
+      904,
+      583
+    ]
+  },
+  {
+    "numero": 2,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-E01-crear-curso.png",
+    "descripcion": "Creación de Bases de datos relacionales aplicadas sin contenido base.",
+    "ventana_px": [
+      55,
+      230,
+      1315,
+      985
+    ]
+  },
+  {
+    "numero": 3,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-E03-estructura.png",
+    "descripcion": "Unidades, subtemas y controles de reordenamiento.",
+    "ventana_px": [
+      55,
+      235,
+      1315,
+      776
+    ]
+  },
+  {
+    "numero": 4,
+    "archivo": "evidencias/prueba-2026-11-30/comun/E25-grupos-v1.png",
+    "descripcion": "Formulario de grupos y tarjetas con su curso y versión.",
+    "ventana_px": [
+      55,
+      94,
+      1315,
+      753
+    ]
+  },
+  {
+    "numero": 5,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-studio.png",
+    "descripcion": "Contexto del destino, tipos de contenido y encabezado del editor.",
+    "ventana_px": [
+      25,
+      60,
+      1337,
+      510
+    ]
+  },
+  {
+    "numero": 6,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-E23-imagen-modelo.png",
+    "descripcion": "Lección con texto e imagen educativa insertada.",
+    "ventana_px": [
+      75,
+      650,
+      899,
+      1235
+    ]
+  },
+  {
+    "numero": 7,
+    "archivo": "evidencias/prueba-2026-11-30/UI/UI-E23-imagen-formulario.png",
+    "descripcion": "Imagen didáctica y pie insertados en una lección de Diseño UI.",
+    "ventana_px": [
+      95,
+      754,
+      879,
+      1205
+    ]
+  },
+  {
+    "numero": 8,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-E23-video-claves.png",
+    "descripcion": "Video de claves primarias y foráneas incorporado a la lección.",
+    "ventana_px": [
+      95,
+      650,
+      900,
+      1210
+    ]
+  },
+  {
+    "numero": 9,
+    "archivo": "mockups/cms-desktop/implementacion/ejemplo.png",
+    "descripcion": "Resolución guiada con explicación de cada paso.",
+    "ventana_px": [
+      40,
+      290,
+      1555,
+      975
+    ]
+  },
+  {
+    "numero": 10,
+    "archivo": "mockups/cms-desktop/implementacion/ejercicio.png",
+    "descripcion": "Ejercicio de completar con las respuestas marcadas en el editor.",
+    "ventana_px": [
+      40,
+      290,
+      1555,
+      970
+    ]
+  },
+  {
+    "numero": 11,
+    "archivo": "mockups/cms-desktop/implementacion/banco.png",
+    "descripcion": "Modo para guardar una pregunta sin construir una evaluación.",
+    "ventana_px": [
+      40,
+      292,
+      1555,
+      970
+    ]
+  },
+  {
+    "numero": 12,
+    "archivo": "mockups/cms-desktop/implementacion/evaluacion.png",
+    "descripcion": "Revisión del conjunto y destino antes de guardar una evaluación.",
+    "ventana_px": [
+      40,
+      292,
+      1555,
+      967
+    ]
+  },
+  {
+    "numero": 13,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-E20-eval-1.1.png",
+    "descripcion": "Edición de una evaluación guardada y selección de sus ejercicios.",
+    "ventana_px": [
+      60,
+      95,
+      1310,
+      1100
+    ]
+  },
+  {
+    "numero": 14,
+    "archivo": "evidencias/prueba-2026-11-30/BD/BD-E25-QA-A-publicado.png",
+    "descripcion": "Ficha de grupo con versión disponible después de publicar.",
+    "ventana_px": [
+      55,
+      100,
+      1310,
+      825
+    ]
+  }
+]
