@@ -1,0 +1,56 @@
+GUÍA DE USUARIO DEL CMS MLO
+Notas para el responsable de la presentación
+30 de noviembre de 2026
+
+Entregables principales
+- Guia_de_usuario_CMS_MLO.docx: guía editable para docentes.
+- Guia_de_usuario_CMS_MLO.pdf: copia para lectura y presentación.
+
+Alcance
+La guía explica la operación del CMS en PC: acceso, cursos, estructura,
+grupos, destino del contenido, lecciones, imágenes, videos de YouTube,
+ejemplos, cuatro formatos de ejercicio, banco de preguntas, evaluaciones,
+edición y publicación. Invitación, incorporación y pruebas con alumnos
+se mantienen como la siguiente fase. No se ejecutaron esos flujos al crear
+esta guía ni se cambió el contenido de los cursos.
+
+Condición de publicación
+El INVENTARIO.md de esta carpeta informa que los cuatro grupos se publicaron
+en v1 con la corrección local de identificadores de preguntas de
+lib/content/v3.ts. También registra que esa corrección aún no estaba
+desplegada. Confirmar el despliegue en el entorno elegido antes de presentar
+una nueva publicación. No dar el despliegue por realizado a partir de esta guía.
+
+Puntos que conviene reconciliar en el inventario
+- La sección de resultados conserva un estado Parcial para grupos, aunque
+  el resumen, el cierre y E25-grupos-v1.png muestran los cuatro publicados.
+- En Bases de datos, la sección 3 indica que solo QA-B conserva la bienvenida,
+  mientras una captura de QA-A la lista y los resultados hablan de bienvenida
+  compartida. Comprobar el estado actual antes de aceptar aislamiento o conteos.
+- Los listados de IDs de lecciones no enumeran todas las lecciones que el
+  inventario declara. La guía no utiliza esa lista como prueba de completitud.
+- Una captura del subtema muestra 10 preguntas y 8 ejercicios. El texto del
+  inventario menciona 10 y 5. La guía explica que se debe comprobar el conjunto
+  abriendo la evaluación, sin afirmar que todos los listados muestran lo mismo.
+- La evidencia E24 citada en el inventario muestra estados de publicación;
+  no demuestra por sí sola el diálogo Publicar después. El procedimiento de
+  la guía se contrastó con el componente que contiene ese diálogo.
+- El inventario registra falta de vista previa desde el listado del subtema.
+  El código contiene otros editores y controles de vista previa. La guía indica
+  revisar durante la creación y evita prometer el mismo acceso en toda pantalla.
+
+Fuentes de elaboración
+- INVENTARIO.md de la prueba del 30 de noviembre de 2026.
+- Capturas de BD, UI y comun de esa prueba.
+- Capturas reales del estudio en mockups/cms-desktop/implementacion, para
+  ilustrar los formularios de ejemplo, ejercicio, banco y evaluación.
+- Lectura de componentes de contenido-extra, grupos, curso y multimedia.
+
+Las capturas originales no se modificaron. Algunas figuras utilizan una
+ventana de visualización definida dentro del documento para mejorar legibilidad.
+La correspondencia de figuras se conserva en fuentes/figuras.json.
+
+Revisión para pruebas
+La guía describe acciones; no certifica los resultados de un alumno ni reemplaza
+el registro de casos de prueba. Requiere confirmar la versión desplegada para
+las incidencias conocidas de publicación y las diferencias entre editores.

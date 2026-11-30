@@ -11,10 +11,12 @@ import { publishCourse } from "@/lib/content/publish";
 import { UNIT_COLORS } from "@/lib/content/unit-colors";
 import { editorCourseIds } from "@/lib/content/x03";
 import { db } from "@/lib/db";
+import { saveBibliography } from "@/lib/bibliography";
+import { parseBibliography, MISSING_REFERENCES_WARNING } from "@/lib/content/bibliography";
 import { newCourseKey } from "@/lib/ids";
 
-export type ActionResult = { error?: string; ok?: boolean };
-export type LessonResult = { error?: string; ok?: boolean };
+export type ActionResult = { error?: string; ok?: boolean; warning?: string };
+export type LessonResult = ActionResult;
 
 export async function createCourse(
   _prev: ActionResult,
@@ -145,6 +147,9 @@ export async function createLesson(
   if ("error" in targets) return { error: targets.error };
 
   const baseId = await getBaseCourseId();
+  const bibliography = parseBibliography(formData.get("bibliography"));
+  if ("error" in bibliography) return bibliography;
+  let hasReferences = true;
   try {
     await db().begin(async (tx) => {
       for (const target of targets) {
@@ -180,12 +185,14 @@ export async function createLesson(
             from lessons
            where topic_id = ${target.topicId}`;
 
-        await tx`insert into lessons
+        const [created] = await tx<{ id: string }[]>`insert into lessons
             (course_id, unit_id, topic_id, content_id, code, title, content, position)
           values
             (${target.course.id}, ${target.unitId}, ${target.topicId}, ${contentId},
              ${code}, ${title}, ${tx.json(parsed.blocks)},
-             ${positions.position})`;
+             ${positions.position}) returning id`;
+        const linked = await saveBibliography(tx, "lesson", created.id, target.course.id, bibliography.entries);
+        hasReferences = hasReferences && linked;
       }
     });
   } catch (error) {
@@ -199,7 +206,7 @@ export async function createLesson(
     revalidatePath(`/cursos/${target.course.id}`);
     revalidatePath(`/cursos/${target.course.id}/temas/${target.topicId}`);
   }
-  return { ok: true };
+  return { ok: true, ...(!hasReferences ? { warning: MISSING_REFERENCES_WARNING } : {}) };
 }
 
 export async function updateLesson(
@@ -228,15 +235,20 @@ export async function updateLesson(
   const parsed = parseBlocks(String(formData.get("content") ?? ""));
   if ("error" in parsed) return { error: parsed.error };
 
-  const sql = db();
-  await sql`update lessons
+  const bibliography = parseBibliography(formData.get("bibliography"));
+  if ("error" in bibliography) return bibliography;
+  let hasReferences = false;
+  await db().begin(async (sql) => {
+    await sql`update lessons
        set title = ${title},
            content = ${sql.json(parsed.blocks)}
      where id = ${lessonId}`;
+    hasReferences = await saveBibliography(sql, "lesson", lessonId, lesson.course_id, bibliography.entries);
+  });
 
   revalidatePath(`/cursos/${lesson.course_id}`);
   revalidatePath(`/cursos/${lesson.course_id}/lecciones/${lessonId}`);
-  return { ok: true };
+  return { ok: true, ...(!hasReferences ? { warning: MISSING_REFERENCES_WARNING } : {}) };
 }
 
 function nextTopicContentId(ids: string[]): string {

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BackLink } from "@/app/(panel)/back-link";
 import { requireTeacher } from "@/lib/auth";
 import type { ContentBlock } from "@/lib/content";
+import { loadBibliography } from "@/lib/bibliography";
 import { db } from "@/lib/db";
 import { backTo } from "@/lib/navigation";
 
@@ -54,6 +55,8 @@ export default async function LessonPage({
   const canEdit =
     teacher.role === "admin" || (!lesson.is_base && lesson.owner_id === teacher.id);
 
+  const references = await loadBibliography("lesson", lesson.id, lesson.course_id);
+
   return (
     <div className="space-y-6">
       <header>
@@ -82,6 +85,7 @@ export default async function LessonPage({
           contextBody: lesson.context_body,
           synthesis: lesson.synthesis ?? [],
           content: lesson.content ?? [],
+          references,
         }}
       />
     </div>

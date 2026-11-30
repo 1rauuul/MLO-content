@@ -121,7 +121,7 @@ export async function publishCourse(teacher: Teacher, course: Course): Promise<P
          and x.archived_at is null
        order by e.content_id, x.position, x.content_id`;
     const references = await tx<CoreReference[]>`
-      select content_id, authors, year, title, source, edition, doi, url
+      select content_id, authors, year, title, source, edition, doi, url, citation_text
         from content_references
        where course_id in ${tx(sourceIds)} and archived_at is null
        order by content_id`;

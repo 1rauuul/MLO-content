@@ -5,10 +5,12 @@ import { revalidatePath } from "next/cache";
 import { requireEditableCourse, requireEditableLesson, resolveContentTargets, topicScopeForCourse } from "@/lib/access";
 import { requireTeacher } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { saveBibliography } from "@/lib/bibliography";
+import { parseBibliography, MISSING_REFERENCES_WARNING } from "@/lib/content/bibliography";
 import type { ExerciseType } from "@/lib/content/model";
 import { parseExampleInput, parseExerciseInput } from "@/lib/content/validate";
 
-export type EditorResult = { error?: string; ok?: boolean };
+export type EditorResult = { error?: string; ok?: boolean; warning?: string };
 
 const TYPE_PREFIX: Record<ExerciseType, string> = {
   order: "ord",
@@ -112,13 +114,16 @@ export async function saveExercise(
   if ("error" in parsed) return { error: parsed.error };
   const input = parsed.value;
   const exerciseId = String(formData.get("exerciseId") ?? "");
+  const bibliography = parseBibliography(formData.get("bibliography"));
+  if ("error" in bibliography) return bibliography;
+  let hasReferences = true;
 
   try {
     await db().begin(async (tx) => {
       for (const context of contexts) {
         if (exerciseId) {
-          const rows = await tx<{ content_id: string }[]>`
-            select content_id from exercises
+          const rows = await tx<{ id: string; content_id: string }[]>`
+            select id, content_id from exercises
              where content_id = ${exerciseId}
                and course_id = ${context.courseId}
                and topic_id = ${context.topicId}
@@ -136,6 +141,8 @@ export async function saveExercise(
              where content_id = ${exerciseId}
                and course_id = ${context.courseId}
                and topic_id = ${context.topicId}`;
+          const linked = await saveBibliography(tx, "exercise", rows[0].id, context.courseId, bibliography.entries);
+          hasReferences = hasReferences && linked;
         } else {
           const ids = await tx<{ content_id: string }[]>`
             select content_id from exercises where course_id = ${context.courseId}`;
@@ -148,7 +155,7 @@ export async function saveExercise(
               from exercises
              where topic_id = ${context.topicId}`;
 
-          await tx`insert into exercises
+          const [created] = await tx<{ id: string }[]>`insert into exercises
               (course_id, lesson_id, topic_id, content_id, type, prompt, instructions,
                correct_order, config, explanation, example, position)
             values
@@ -156,7 +163,9 @@ export async function saveExercise(
                ${input.type}, ${input.prompt}, ${input.instructions},
                ${tx.json(input.correctOrder)}, ${tx.json(input.config)},
                ${input.explanation}, ${input.example ? tx.json(input.example) : null},
-               ${next.position})`;
+               ${next.position}) returning id`;
+          const linked = await saveBibliography(tx, "exercise", created.id, context.courseId, bibliography.entries);
+          hasReferences = hasReferences && linked;
         }
       }
     });
@@ -170,7 +179,7 @@ export async function saveExercise(
   for (const context of contexts) {
     refresh(context.courseId, context.topicId, context.lessonId ?? undefined);
   }
-  return { ok: true };
+  return { ok: true, ...(!hasReferences ? { warning: MISSING_REFERENCES_WARNING } : {}) };
 }
 
 export async function deleteExercise(formData: FormData): Promise<void> {
@@ -195,6 +204,9 @@ export async function saveExample(
   const raw = formJson(formData);
   const exampleId = String(formData.get("exampleId") ?? "");
   const alsoExercise = formData.get("alsoExercise") === "on";
+  const bibliography = parseBibliography(formData.get("bibliography"));
+  if ("error" in bibliography) return bibliography;
+  let hasReferences = true;
   const orderExample =
     typeof raw === "object" && raw !== null && (raw as { type?: unknown }).type === "order";
 
@@ -230,14 +242,16 @@ export async function saveExample(
             `${TYPE_PREFIX.order}${context.lessonCode || "topic"}`,
             ids.map((row) => row.content_id),
           );
-          await tx`insert into exercises
+          const [created] = await tx<{ id: string }[]>`insert into exercises
               (course_id, lesson_id, topic_id, content_id, type, prompt, instructions,
                correct_order, config, explanation, example, position)
             values
               (${context.courseId}, ${context.lessonId}, ${context.topicId}, ${contentId},
                ${input.type}, ${input.prompt}, ${input.instructions},
                ${tx.json(input.correctOrder)}, ${tx.json(input.config)}, ${input.explanation},
-               ${input.example ? tx.json(input.example) : null}, ${next.position})`;
+               ${input.example ? tx.json(input.example) : null}, ${next.position}) returning id`;
+          const linked = await saveBibliography(tx, "exercise", created.id, context.courseId, bibliography.entries);
+          hasReferences = hasReferences && linked;
         }
       });
     } catch (error) {
@@ -250,7 +264,7 @@ export async function saveExample(
     for (const context of contexts) {
       refresh(context.courseId, context.topicId, context.lessonId ?? undefined);
     }
-    return { ok: true };
+    return { ok: true, ...(!hasReferences ? { warning: MISSING_REFERENCES_WARNING } : {}) };
   }
 
   const parsed = parseExampleInput(raw, { normalize: true });
@@ -261,8 +275,8 @@ export async function saveExample(
     await db().begin(async (tx) => {
       for (const context of contexts) {
         if (exampleId) {
-          const rows = await tx<{ content_id: string }[]>`
-            select content_id from examples
+          const rows = await tx<{ id: string; content_id: string }[]>`
+            select id, content_id from examples
              where content_id = ${exampleId}
                and course_id = ${context.courseId}
                and topic_id = ${context.topicId}
@@ -280,6 +294,8 @@ export async function saveExample(
              where content_id = ${exampleId}
                and course_id = ${context.courseId}
                and topic_id = ${context.topicId}`;
+          const linked = await saveBibliography(tx, "example", rows[0].id, context.courseId, bibliography.entries);
+          hasReferences = hasReferences && linked;
           continue;
         }
 
@@ -294,14 +310,16 @@ export async function saveExample(
             from examples
            where topic_id = ${context.topicId}`;
 
-        await tx`insert into examples
+        const [created] = await tx<{ id: string }[]>`insert into examples
             (course_id, lesson_id, topic_id, content_id, type, title, prompt, config,
              steps, hints, explanation, position)
           values
             (${context.courseId}, ${context.lessonId}, ${context.topicId}, ${contentId},
              ${input.type}, ${input.title}, ${input.prompt}, ${tx.json(input.config)},
              ${tx.json(input.steps)}, ${tx.json(input.hints)}, ${input.explanation},
-             ${next.position})`;
+             ${next.position}) returning id`;
+        const linked = await saveBibliography(tx, "example", created.id, context.courseId, bibliography.entries);
+        hasReferences = hasReferences && linked;
 
         if (alsoExercise) {
           const exerciseIds = await tx<{ content_id: string }[]>`
@@ -313,7 +331,7 @@ export async function saveExample(
             `${TYPE_PREFIX[input.type]}${context.lessonCode || "topic"}`,
             exerciseIds.map((row) => row.content_id),
           );
-          await tx`insert into exercises
+          const [exercise] = await tx<{ id: string }[]>`insert into exercises
               (course_id, lesson_id, topic_id, content_id, type, prompt, instructions,
                correct_order, config, explanation, example, position)
             values
@@ -321,7 +339,8 @@ export async function saveExample(
                ${input.type}, ${input.prompt}, ${""}, ${tx.json([])}, ${tx.json(input.config)},
                ${input.explanation},
                ${tx.json({ title: input.title, steps: input.steps, hints: input.hints })},
-               ${exercisePosition.position})`;
+               ${exercisePosition.position}) returning id`;
+          await saveBibliography(tx, "exercise", exercise.id, context.courseId, bibliography.entries);
         }
       }
     });
@@ -335,7 +354,7 @@ export async function saveExample(
   for (const context of contexts) {
     refresh(context.courseId, context.topicId, context.lessonId ?? undefined);
   }
-  return { ok: true };
+  return { ok: true, ...(!hasReferences ? { warning: MISSING_REFERENCES_WARNING } : {}) };
 }
 
 export async function deleteExample(formData: FormData): Promise<void> {

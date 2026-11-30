@@ -1,5 +1,6 @@
 "use client";
 
+import type { BibliographyEntry } from "@/lib/content/bibliography";
 import { useRouter } from "next/navigation";
 
 import { ExampleForm } from "@/app/(panel)/cursos/[id]/lecciones/[lessonId]/example-form";
@@ -11,7 +12,9 @@ export function ExampleEditor({
   topicId,
   lessonId,
   initial,
+  references,
 }: {
+  references: BibliographyEntry[];
   groupId: string;
   courseId: string;
   topicId: string;
@@ -28,6 +31,7 @@ export function ExampleEditor({
       courseId={courseId}
       topicId={topicId}
       initial={initial}
+      initialReferences={references}
       onSaved={close}
       onCancel={close}
     />

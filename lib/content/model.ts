@@ -6,7 +6,7 @@ export type { UnitColor } from "./unit-colors";
 export type ExerciseType = "order" | "fill" | "match" | "crossword";
 export type ActivityType = ExerciseType | "mcq";
 
-/** DEC-07: metadatos editables; el texto APA 7 se genera al publicar. */
+/** Metadatos APA 7 o una cita bibliográfica completa conservada al publicar. */
 export type CoreReference = {
   content_id: string;
   authors: string[];
@@ -16,6 +16,7 @@ export type CoreReference = {
   edition: string;
   doi: string;
   url: string;
+  citation_text?: string;
 };
 
 export type ExerciseStep = { text: string; why: string };

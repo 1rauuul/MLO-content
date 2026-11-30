@@ -196,6 +196,25 @@ Unique `(lesson_id, content_id)`. Índice `exercises_lesson_idx (lesson_id)`.
 
 Unique `(lesson_id, content_id)`. Índice `questions_lesson_idx (lesson_id)`.
 
+### `question_bank` — preguntas reutilizables del subtema
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid | PK |
+| `teacher_id` | uuid | FK → `teachers.id`, cascade |
+| `topic_id` | uuid | FK → `topics.id`, cascade |
+| `type` | text | `mcq` \| `order` \| `fill` \| `match` \| `crossword` |
+| `prompt` | text | not null, no vacío |
+| `options` | jsonb | array, default `[]` |
+| `answer` | integer | default 0 |
+| `config` | jsonb | default `{}` |
+| `explanation` | text | default `''` |
+| `created_at` | timestamptz | default `now()` |
+
+Índice `question_bank_teacher_topic_idx (teacher_id, topic_id, created_at)`. RLS habilitado.
+Migración `20261130000000_question_bank.sql`; el banco se reutiliza al construir
+evaluaciones y no se publica por separado.
+
 ### `examples` — ejemplos independientes de una lección
 
 | Columna | Tipo | Notas |

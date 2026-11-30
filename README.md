@@ -94,7 +94,7 @@ desde el enlace.
 Verificación rápida:
 
 ```bash
-npm test        # descubre lib/**/*.test.ts y excluye los *.db.test.ts (186 pruebas)
+npm test        # descubre lib/**/*.test.ts y excluye los *.db.test.ts (198 pruebas)
 npm run test:db # pruebas contra la base: rate limit, vinculación, recuperación, importación y E2E HTTP v3
 npm run test:e2e # build + `next start` real en el puerto 3107: enrutado, CORS y flujo v3
 npm run lint
@@ -139,7 +139,7 @@ npm run export:release -- base <ruta>/MLO-Ingenieria-software/src/shared/service
 | `/grupos/[id]` | dueño / admin | Alumnos, código de vinculación y publicación del grupo |
 | `/grupos/[id]/contenido` | dueño / admin | Lecciones, ejemplos, ejercicios y evaluaciones del grupo |
 | `/grupos/[id]/contenido/{ejemplos,ejercicios}/[id]` | dueño / admin | Editar el contenido propio del grupo |
-| `/contenido-extra` | dueño / admin | Aportaciones asignadas a uno o varios grupos |
+| `/contenido-extra` | dueño / admin | Editor por secciones (lección, ejemplo, ejercicio, banco y evaluación completa) para uno o varios grupos |
 | `/admin/maestros` | admin | Invitar maestros y reenviar invitaciones |
 
 Los enlaces antiguos a `/clases` y `/grupos/[id]/publicar` ya no existen: los grupos

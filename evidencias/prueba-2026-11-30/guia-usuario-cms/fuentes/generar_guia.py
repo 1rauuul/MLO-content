@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[4]
 EVID = ROOT / 'evidencias/prueba-2026-11-30'
 OUT = Path(__file__).resolve().parents[1]
 OUT.mkdir(parents=True, exist_ok=True)
-DOCX = OUT / 'Guia_de_usuario_CMS_MLO.docx'
+DOCX = OUT / 'Guia_de_usuario_CMS_MLO_v1_1.docx'
 
 doc = Document()
 sec = doc.sections[0]
@@ -163,7 +163,8 @@ def figure(relative, caption, crop=None, width=7, maxheight=3.8, external=False)
     doc.add_paragraph(f'Figura {n}. {caption}', 'Caption')
     figures.append({'numero': n, 'archivo': str(path.relative_to(ROOT)).replace('\\', '/'), 'descripcion': caption, 'ventana_px': crop})
 
-def chapter(number, title):
+def chapter(_legacy_number, title):
+    number = len(chapters) + 1
     doc.add_page_break()
     heading = doc.add_paragraph(f'{number}  {title}', 'Heading 1')
     bookmark = OxmlElement('w:bookmarkStart'); bookmark.set(qn('w:id'), str(number)); bookmark.set(qn('w:name'), f'cap_{number}')
@@ -175,17 +176,17 @@ def outcome(text):
     p(text, 'Resultado esperado. ')
 
 # Portada con orientación útil, sin credenciales ni vínculos personales.
-p('GUÍA PARA DOCENTES').runs[0].font.size = Pt(10)
+p('GUÍA PARA DOCENTES Y ADMINISTRACIÓN').runs[0].font.size = Pt(10)
 doc.add_paragraph('Guía de usuario\ndel CMS MLO', 'Title')
 doc.add_paragraph('Creación y publicación de contenido educativo', 'Subtitle')
-p('Versión 1.0 para pruebas  |  30 de noviembre de 2026')
-p('Esta guía explica cómo organizar cursos, preparar contenido para grupos y publicar lecciones, ejemplos, ejercicios y evaluaciones desde una computadora.')
+p('Versión 1.1 para pruebas  |  30 de noviembre de 2026')
+p('Esta guía explica el alta y la activación de maestros, la creación y publicación de contenido educativo y la incorporación de alumnos a grupos desde el CMS MLO.')
 p('Sigue el recorrido completo para preparar un curso nuevo o consulta el capítulo de la tarea que necesitas realizar. Los nombres de botones y pantallas corresponden al CMS MLO para maestros.')
 h('Recorrido recomendado')
-steps(['Inicia sesión y crea el curso.', 'Agrega unidades y subtemas; guarda la estructura.', 'Crea un grupo y asígnale el curso.', 'Prepara lecciones y actividades en Contenido adicional.', 'Guarda preguntas y construye evaluaciones.', 'Revisa y publica el contenido del grupo.'])
+steps(['El administrador registra al maestro y envía su invitación.', 'El maestro crea su contraseña, activa la cuenta e inicia sesión.', 'Crea el curso, agrega unidades y subtemas y guarda la estructura.', 'Crea un grupo y asígnale el curso.', 'Prepara lecciones, actividades, preguntas y evaluaciones.', 'Revisa y publica el contenido del grupo.', 'Invita a los alumnos y comprueba su incorporación en el CMS.'])
 h('Antes de comenzar')
 p('Necesitas una cuenta docente activa, conexión a internet y acceso al CMS proporcionado por el responsable de las pruebas. Ten preparados los textos, imágenes y enlaces de YouTube que utilizarás.')
-p('La invitación del alumno, su incorporación al grupo y las pruebas en la aplicación MLO quedan para la siguiente fase. Una vista previa del CMS no sustituye esa comprobación.')
+p('Las capturas ya muestran alumnos incorporados a los grupos de prueba. Las comprobaciones de sincronización, resolución de actividades, evaluaciones y progreso en MLO se registran por separado; ver al alumno en el CMS no acredita esos recorridos.')
 
 chapter(1, 'Orientación y acceso')
 p('El CMS es el sitio donde el docente administra el contenido. MLO es la aplicación en la que el alumno utilizará las versiones publicadas.')
@@ -198,6 +199,21 @@ table(['Sección', 'Para qué se utiliza'], [
 steps(['Abre la dirección del CMS indicada para las pruebas.', 'Escribe el correo y la contraseña de tu cuenta.', 'Selecciona Entrar.', 'Comprueba tu nombre y las opciones del menú superior.'])
 figure('comun/01-login.png', 'Formulario de inicio de sesión.', (452, 15, 904, 583), width=3.5, maxheight=3.2)
 p('Si olvidaste tu contraseña, selecciona ¿Olvidaste tu contraseña? y sigue las instrucciones de recuperación. Si todavía no tienes una cuenta activa, solicita al administrador la invitación de maestro; no utilices el formulario de invitación de alumnos del grupo.')
+
+chapter(0, 'Dar de alta a un maestro')
+p('Esta tarea corresponde a una cuenta con rol Administrador. Un maestro sin ese permiso administra sus cursos y grupos, pero no puede dar de alta a otros maestros.')
+steps(['Inicia sesión con la cuenta de administrador.', 'Abre Maestros en el menú superior. Se mostrará Cuentas de maestros.', 'Escribe el Nombre y el Correo del nuevo maestro. Verifica que la dirección sea correcta.', 'Selecciona Enviar invitación.', 'Comprueba la confirmación y el registro de la cuenta en el listado.'])
+figure('comun/04-menu-maestros.png', 'Cuentas de maestros con el formulario de alta y envío de invitación.', (50, 10, 1312, 414), maxheight=2.7)
+outcome('La cuenta queda registrada para que el maestro la active desde su invitación. El administrador no establece la contraseña del maestro.')
+p('Si el CMS informa que no pudo enviar el correo, utiliza Copiar enlace y compártelo directamente con el destinatario. Si es necesario renovar la invitación, usa la acción de reenvío de esa cuenta.')
+p('El maestro debe revisar su bandeja de entrada y Correo no deseado. Una confirmación de envío en el CMS no garantiza que el mensaje ya esté visible en el buzón.')
+
+chapter(0, 'Crear la contraseña y activar la cuenta')
+p('El maestro realiza este paso con la invitación que recibió del administrador. Cada maestro crea su propia contraseña.')
+steps(['Abre el correo de invitación y entra al enlace de activación.', 'Comprueba que la invitación corresponda a tu cuenta.', 'Escribe tu Contraseña y repítela en Confirmar contraseña.', 'Cumple los requisitos indicados: entre 8 y 128 caracteres, una mayúscula, una minúscula, un número y un carácter especial.', 'Selecciona Crear contraseña y entrar.', 'Comprueba que se abre Mis cursos con tu nombre en el menú superior.'])
+figure('comun/10-invitacion-abierta.png', 'Campos para crear y confirmar la contraseña del maestro.', (445, 273, 912, 583), width=4.7, maxheight=3.1)
+outcome('La cuenta queda activada y el maestro puede utilizar el CMS. Para los siguientes accesos utiliza su correo y la contraseña que creó.')
+p('Si las contraseñas no coinciden, corrige la confirmación. Si el enlace no es válido o ya venció, solicita al administrador una nueva invitación. Si la cuenta ya está activa, utiliza Inicia sesión o la recuperación de contraseña.')
 
 chapter(2, 'Crear un curso')
 steps(['En Mis cursos, selecciona Crear curso.', 'Escribe el Nombre del curso y una Descripción breve.', 'Selecciona el nivel: Fundamental, Intermedio o Avanzado.', 'Abre Cambiar en Icono del curso y elige el que represente el tema.', 'Decide si utilizarás Cargar contenido base. Para comenzar vacío, déjalo desactivado.', 'Revisa la tarjeta de la derecha y selecciona Crear curso.'])
@@ -221,7 +237,7 @@ table(['Acción de la ficha', 'Uso'], [
     ['Agregar contenido', 'Entrar al estudio de creación con el grupo seleccionado.'],
     ['Publicar grupo', 'Crear la versión disponible del contenido del grupo.'],
 ], [1.75, 5.25])
-p('Cada grupo tiene un código generado por el sistema. En esta fase basta con reconocerlo: las invitaciones y la incorporación del alumno se revisarán después.')
+p('Cada grupo tiene un código generado por el sistema. Después de publicar el grupo puedes invitar al alumno mediante un enlace o compartir el código para su incorporación desde MLO.')
 
 chapter(5, 'Seleccionar el destino del contenido')
 p('Antes de escribir, confirma el curso, el grupo y el subtema de destino. El contenido adicional puede asignarse a uno o varios grupos del mismo curso.')
@@ -315,6 +331,35 @@ figure('BD/BD-E25-QA-A-publicado.png', 'Ficha de grupo con versión disponible d
 outcome('El grupo muestra una versión disponible. Una edición posterior requiere otra publicación para distribuirla.')
 p('Si la publicación devuelve un error, conserva el mensaje y comunícalo al responsable de las pruebas. El guardado previo no equivale a una publicación exitosa. No recrees preguntas o evaluaciones para intentar resolver un error técnico de publicación.')
 
+chapter(0, 'Invitar alumnos a un grupo')
+p('El grupo debe estar activo y tener una versión publicada. Si todavía no se ha publicado, el formulario indica que debes publicarlo antes de invitar.')
+steps(['En Grupos, abre el grupo al que debe incorporarse el alumno.', 'En Invitaciones, escribe el Correo del alumno y verifica la dirección.', 'Selecciona Crear invitación.', 'Revisa el mensaje de envío. Si necesitas compartir el enlace, utiliza Copiar cuando se muestre tras crearlo.', 'Consulta Historial para revisar el estado y la fecha de vencimiento.'])
+figure('BD/BD-INV-02-creada.png', 'Invitación de alumno creada desde la ficha de un grupo publicado.', (702, 235, 1304, 620), width=5.4, maxheight=2.8)
+table(['Estado', 'Significado'], [
+    ['Pendiente', 'El enlace no se ha utilizado; comprueba también la lista de alumnos.'],
+    ['Usada', 'La invitación fue aceptada.'],
+    ['Vencida', 'El enlace superó su fecha de vigencia.'],
+    ['Revocada', 'El docente anuló esa invitación.'],
+], [1.2, 5.8])
+p('Si el correo es incorrecto, revoca la invitación pendiente y crea otra con la dirección correcta. Si pierdes el enlace de un solo uso, revoca esa invitación y genera una nueva. El historial no recupera el enlace completo.')
+
+chapter(0, 'Abrir la invitación o utilizar el código')
+p('La página de invitación muestra el grupo, el curso, el docente y el código de la clase. Abrir esta página todavía no incorpora al alumno.')
+steps(['El alumno abre el enlace recibido en un dispositivo que tenga MLO instalado.', 'Comprueba el curso y el grupo de la invitación.', 'Selecciona Abrir MLO y unirme.', 'Completa la incorporación en MLO.', 'Si el botón no abre la aplicación, abre MLO y utiliza Unirme a una clase con el código mostrado.'])
+figure('BD/BD-INV-06-reintento-join.png', 'Página pública de invitación con acceso a MLO y código de la clase.', (429, 94, 939, 527), width=4.9, maxheight=3.5)
+p('El enlace es de un solo uso y tiene fecha de vencimiento. El código de la clase no vence por el vencimiento del enlace; su utilización depende de que el grupo siga disponible.')
+outcome('La incorporación se confirma después desde la sección Alumnos del grupo. La recepción del correo y la apertura del enlace son pasos diferentes de la aceptación.')
+
+chapter(0, 'Comprobar la incorporación de alumnos')
+steps(['Abre el grupo en el CMS y actualiza la página después de la incorporación.', 'En Alumnos, comprueba el contador, el nombre, Se unió y Cuenta.', 'Consulta Historial para distinguir la aceptación por enlace de una entrada por código.'])
+figure('BD/BD-E28-alumnos-union.png', 'Alumno incorporado en Bases de datos y una invitación marcada como Usada.', (705, 513, 1295, 884), width=4.7, maxheight=2.75)
+figure('UI/UI-E28-alumnos-union.png', 'Alumno incorporado también en Diseño UI.', (705, 513, 1295, 698), width=5.0, maxheight=1.4)
+table(['Grupo de prueba', 'Resultado visible en el CMS'], [
+    ['Bases de datos QA-A', '1 alumno; invitación utilizada.'],
+    ['Diseño UI QA-A', '1 alumno; invitación pendiente, con incorporación por código según el registro de la prueba.'],
+], [2.0, 5.0])
+p('Una invitación Pendiente no significa necesariamente que el alumno no esté en el grupo: puede haberse unido por código. La lista Alumnos confirma la pertenencia. En la evidencia, Cuenta aparece como En la nube; esto no acredita la resolución de actividades ni el progreso.')
+
 chapter(17, 'Borradores y mantenimiento')
 h('Continuar preparando contenido')
 p('Dentro del estudio, puedes cambiar entre Lección, Ejemplo, Ejercicio y Evaluación sin perder lo escrito durante esa sesión de edición. En actividades, el editor conserva la configuración al explorar otros formatos.')
@@ -326,7 +371,7 @@ p('Los cursos y grupos disponen de acciones de archivo y restauración en sus pa
 h('Cerrar sesión')
 p('Selecciona Salir en el menú superior al terminar, especialmente en una computadora compartida.')
 h('Invitaciones y alumnos')
-p('La ficha del grupo contiene las secciones Invitaciones, Alumnos e Historial. Para esta presentación quedan pendientes el envío de la invitación, la incorporación del alumno, la sincronización y la ejecución de contenido en MLO. Tener una versión publicada deja listo el contenido para esa fase.')
+p('La ficha del grupo contiene Invitaciones, Alumnos e Historial. Utiliza Alumnos para comprobar la pertenencia y el historial para revisar cada enlace. Las capturas de la prueba ya muestran incorporación en ambos grupos QA-A; todavía se deben registrar por separado la sincronización y el uso del contenido en MLO.')
 
 chapter(18, 'Resolver problemas frecuentes')
 table(['Situación', 'Qué hacer'], [
@@ -342,10 +387,13 @@ table(['Situación', 'Qué hacer'], [
 ], [2.25, 4.75])
 h('Cómo reportar una incidencia')
 p('Indica pantalla, curso, grupo, pasos realizados, resultado esperado y resultado obtenido. Adjunta una captura del mensaje, fecha y navegador. No incluyas contraseñas ni enlaces de activación.')
+h('Problemas con cuentas e invitaciones')
+p('Si no aparece Maestros, comprueba que utilizas una cuenta Administrador. Si no llega una invitación, revisa la dirección y Correo no deseado. Si el enlace de alumno no abre MLO, utiliza el código de la clase. Comprueba siempre Alumnos antes de concluir que la incorporación falló.')
 
 chapter(19, 'Lista de revisión para las pruebas')
 p('Utiliza esta lista después de completar el contenido. Las casillas se dejan vacías para que el responsable de pruebas registre la revisión.')
 for text in [
+    'El maestro recibió su invitación, creó su contraseña y activó la cuenta.',
     'El curso contiene las unidades y subtemas previstos.',
     'El grupo está asociado al curso correcto.',
     'Cada contenido tiene el destino y título correctos.',
@@ -358,12 +406,13 @@ for text in [
     'Cada evaluación cumple al menos 10 preguntas y 5 ejercicios.',
     'El contenido guardado se volvió a abrir para comprobar su persistencia.',
     'Cada grupo de destino muestra la versión publicada correspondiente.',
+    'Se revisaron las invitaciones y la incorporación en la lista de alumnos.',
     'Los errores o bloqueos quedaron documentados.',
 ]:
     x = doc.add_paragraph('☐  ' + text)
     x.paragraph_format.space_after = Pt(8)
 h('Pendiente para la siguiente fase')
-bullets(['Crear o preparar la cuenta del alumno.', 'Enviar y comprobar la invitación al grupo.', 'Verificar incorporación y sincronización en MLO.', 'Recorrer lecciones, ejemplos, ejercicios y evaluaciones en la aplicación.', 'Comprobar progreso y comportamiento con y sin conexión.'])
+bullets(['Verificar la sincronización del contenido publicado en MLO.', 'Recorrer lecciones, ejemplos, ejercicios y evaluaciones en la aplicación.', 'Comprobar progreso y comportamiento con y sin conexión.'])
 
 # Índice al final de la elaboración, insertado al principio mediante XML.
 # Una hoja independiente conserva referencias de página verificables en Word/PDF.

@@ -1,7 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
+import { ReferencesEditor } from "@/app/(panel)/references-editor";
+import { ContentSavedDialog } from "@/app/(panel)/content-saved-dialog";
+import type { BibliographyEntry } from "@/lib/content/bibliography";
 import { createLesson, type ActionResult } from "@/lib/actions/content";
 
 import { BlockEditor } from "./lecciones/[lessonId]/block-editor";
@@ -18,6 +21,7 @@ export function CreateLessonForm({
   topicId: string;
   allowMedia: boolean;
 }) {
+  const [references, setReferences] = useState<BibliographyEntry[]>([]);
   const [state, action, pending] = useActionState<ActionResult, FormData>(createLesson, {});
 
   return (
@@ -36,6 +40,8 @@ export function CreateLessonForm({
         />
       </label>
       <BlockEditor initial={[]} allowMedia={allowMedia} />
+      <ReferencesEditor entries={references} onChange={setReferences} />
+      <ContentSavedDialog result={state} />
       <button type="submit" disabled={pending} className="btn btn-secondary">
         {pending ? "Agregando…" : "Agregar lección"}
       </button>

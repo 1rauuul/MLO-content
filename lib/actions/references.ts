@@ -100,18 +100,19 @@ export async function saveReference(
              source = ${input.source},
              edition = ${input.edition},
              doi = ${input.doi},
-             url = ${input.url}
+             url = ${input.url},
+             citation_text = ${input.citation_text ?? ""}
        where id = ${rows[0].id}`;
   } else {
     const ids = await sql<{ content_id: string }[]>`
       select content_id from content_references where course_id = ${course.id}`;
     await sql`
       insert into content_references
-        (course_id, content_id, authors, year, title, source, edition, doi, url)
+        (course_id, content_id, authors, year, title, source, edition, doi, url, citation_text)
       values
         (${course.id}, ${nextReferenceId(ids.map((row) => row.content_id))},
          ${sql.json(input.authors)}, ${input.year}, ${input.title}, ${input.source},
-         ${input.edition}, ${input.doi}, ${input.url})`;
+         ${input.edition}, ${input.doi}, ${input.url}, ${input.citation_text ?? ""})`;
   }
 
   refresh(course.id);

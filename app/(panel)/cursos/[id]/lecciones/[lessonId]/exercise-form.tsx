@@ -11,6 +11,9 @@ import type {
 import { EXERCISE_SAMPLES } from "@/lib/content/samples";
 import { parseExerciseInput } from "@/lib/content/validate";
 import { saveExercise, type EditorResult } from "@/lib/actions/exercises";
+import { ReferencesEditor } from "@/app/(panel)/references-editor";
+import { ContentSavedDialog } from "@/app/(panel)/content-saved-dialog";
+import type { BibliographyEntry } from "@/lib/content/bibliography";
 import { PreviewFrame } from "@/app/(panel)/preview-frame";
 
 import { EntriesEditor, Field, PairsEditor, StepsEditor, TextList, fieldClass } from "./fields";
@@ -73,6 +76,7 @@ export function ExerciseForm({
   classIds,
   topicId,
   initial,
+  initialReferences = [],
   onSaved,
   onCancel,
   onDraftChange,
@@ -85,6 +89,7 @@ export function ExerciseForm({
   classIds?: string[];
   topicId?: string;
   initial?: CoreExercise;
+  initialReferences?: BibliographyEntry[];
   onSaved: () => void;
   onCancel: () => void;
   onDraftChange?: (draft: ExerciseDraft) => void;
@@ -92,15 +97,12 @@ export function ExerciseForm({
   formId?: string;
   flush?: boolean;
 }) {
+  const [references, setReferences] = useState(initialReferences);
   const [draft, setDraft] = useState<ExerciseDraft>(
     initial ? draftFrom(initial) : emptyDraft(),
   );
   const [sampleOpen, setSampleOpen] = useState(false);
   const [state, action, pending] = useActionState<EditorResult, FormData>(saveExercise, {});
-
-  useEffect(() => {
-    if (state.ok) onSaved();
-  }, [state.ok, onSaved]);
 
   useEffect(() => {
     onDraftChange?.(draft);
@@ -400,6 +402,9 @@ export function ExerciseForm({
           </PreviewFrame>
         </div>
       )}
+
+      <ReferencesEditor entries={references} onChange={setReferences} />
+      <ContentSavedDialog result={state} onClose={onSaved} />
 
       <div className="flex flex-wrap items-center gap-3">
         <button

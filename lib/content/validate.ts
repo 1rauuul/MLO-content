@@ -321,6 +321,15 @@ export function parseExampleInput(raw: unknown, opts: Options = {}): Parsed<Exam
 export function parseReferenceInput(raw: unknown): Parsed<ReferenceInput> {
   if (!isRecord(raw)) return { error: "La referencia tiene formato inválido." };
 
+  if (raw.citation_text !== undefined && typeof raw.citation_text !== "string") {
+    return { error: "La cita bibliográfica debe ser texto." };
+  }
+  const citation = text(raw.citation_text);
+  if (citation) {
+    if (citation.length > 10000) return { error: "La cita no puede superar 10 000 caracteres." };
+    return { value: { authors: [], year: null, title: citation.slice(0, 200), source: "", edition: "", doi: "", url: "", citation_text: citation } };
+  }
+
   let authors: string[] = [];
   if (raw.authors !== undefined && raw.authors !== null) {
     if (!Array.isArray(raw.authors)) return { error: "Los autores deben ser una lista." };

@@ -34,6 +34,7 @@ export function apa7Authors(authors: string[]): string {
  * el título pasa al inicio, como pide APA. No incluye formato enriquecido.
  */
 export function apa7Text(reference: CoreReference): string {
+  if (reference.citation_text?.trim()) return reference.citation_text.trim();
   const title = reference.title.trim().replace(/\.$/, "");
   const edition = reference.edition.trim();
   const titleWithEdition = edition ? `${title} (${edition})` : title;

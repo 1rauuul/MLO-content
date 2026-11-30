@@ -32,7 +32,7 @@ export default async function ReferencesPage({
 
   const sql = db();
   const references = await sql<(CoreReference & { id: string })[]>`
-    select id, content_id, authors, year, title, source, edition, doi, url
+    select id, content_id, authors, year, title, source, edition, doi, url, citation_text
       from content_references
      where course_id = ${course.id} and archived_at is null
      order by content_id`;

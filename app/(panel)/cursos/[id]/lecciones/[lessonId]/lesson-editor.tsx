@@ -2,6 +2,9 @@
 
 import { useActionState, useCallback, useState } from "react";
 
+import { ReferencesEditor } from "@/app/(panel)/references-editor";
+import { ContentSavedDialog } from "@/app/(panel)/content-saved-dialog";
+import type { BibliographyEntry } from "@/lib/content/bibliography";
 import { updateLesson, type LessonResult } from "@/lib/actions/content";
 import type { ContentBlock } from "@/lib/content";
 import { previewBlockErrors } from "@/lib/content/preview";
@@ -24,6 +27,7 @@ export type EditableLesson = {
   contextBody: string;
   synthesis: string[];
   content: ContentBlock[];
+  references?: BibliographyEntry[];
 };
 
 export function LessonEditor({
@@ -34,6 +38,7 @@ export function LessonEditor({
   allowMedia: boolean;
 }) {
   const [state, action, pending] = useActionState<LessonResult, FormData>(updateLesson, {});
+  const [references, setReferences] = useState(lesson.references ?? []);
   const [draft, setDraft] = useState({
     title: lesson.title,
     content: lesson.content,
@@ -85,6 +90,9 @@ export function LessonEditor({
           <BlockEditor initial={lesson.content} allowMedia={allowMedia} onChange={onBlocks} />
         </section>
 
+        <section className="card p-5"><ReferencesEditor entries={references} onChange={setReferences} /></section>
+        <ContentSavedDialog result={state} />
+
         <div className="card flex flex-wrap items-center gap-3 p-4">
           <button type="submit" disabled={pending} className="btn btn-primary">
             {pending ? "Guardando…" : "Guardar cambios"}
@@ -96,7 +104,7 @@ export function LessonEditor({
           )}
           {state.ok && (
             <p className="form-ok" role="status">
-              Cambios guardados.
+              Cambios guardados. Publica el grupo para actualizar MLO.
             </p>
           )}
         </div>

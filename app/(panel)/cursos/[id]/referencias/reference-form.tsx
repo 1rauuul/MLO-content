@@ -47,6 +47,7 @@ export function ReferenceForm({
   reference?: CoreReference;
 }) {
   const [draft, setDraft] = useState<Draft>(draftFrom(reference));
+  const [citationText, setCitationText] = useState(reference?.citation_text ?? "");
   const [state, action, pending] = useActionState<ReferenceResult, FormData>(
     saveReference,
     {},
@@ -64,6 +65,7 @@ export function ReferenceForm({
     edition: draft.edition,
     doi: draft.doi,
     url: draft.url,
+    citation_text: reference?.citation_text ? citationText : "",
   };
   const validation = parseReferenceInput(data);
   const preview = "value" in validation
@@ -78,7 +80,11 @@ export function ReferenceForm({
       <input type="hidden" name="referenceId" value={reference?.content_id ?? ""} />
       <input type="hidden" name="data" value={JSON.stringify(data)} />
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      {reference?.citation_text ? <label className="field-label">
+        Referencia bibliográfica completa
+        <textarea className="field" rows={5} maxLength={10000} value={citationText}
+          onChange={(event) => setCitationText(event.target.value)} />
+      </label> : <div className="grid gap-3 sm:grid-cols-2">
         <label className="field-label sm:col-span-2">
           Autores (uno por línea, «Apellido, N.»)
           <textarea
@@ -145,7 +151,7 @@ export function ReferenceForm({
             className="field font-mono text-xs"
           />
         </label>
-      </div>
+      </div>}
 
       <div className="rounded-lg bg-surface-soft p-3 text-sm text-ink-soft ring-1 ring-line">
         <p className="eyebrow mb-1">Vista APA 7</p>

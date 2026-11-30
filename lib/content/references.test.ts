@@ -71,6 +71,35 @@ test("APA 7: autores, año, edición y DOI", () => {
   assert.equal(referenceUrl(book), "https://doi.org/10.1000/182");
 });
 
+test("una cita completa se publica literalmente y mantiene su vínculo para MLO", () => {
+  const citation = "Sommerville, I. (2016). Software Engineering.\nPearson. https://example.org/libro";
+  const parsed = parseReferenceInput({ citation_text: citation });
+  if ("error" in parsed) assert.fail(parsed.error);
+  const reference = { content_id: "ref-pegada", ...parsed.value };
+  assert.equal(apa7Text(reference), citation);
+  const course = courseWith(reference, [reference.content_id]);
+  const activity = {
+    lesson_content_id: "", topic_content_id: "t1", type: "match" as const,
+    prompt: "Relaciona cada concepto", config: { pairs: [
+      { left: "Requisito", right: "Necesidad" }, { left: "Diseño", right: "Estructura" },
+    ] }, explanation: "Cada concepto tiene una función.", position: 0,
+    reference_content_ids: [reference.content_id],
+  };
+  const example = { title: "Conceptos", steps: [{ text: "Identifica el concepto", why: "Reconoce su función" }], hints: [] };
+  course.examples = [{ ...activity, ...example, content_id: "ex1" }];
+  course.exercises = [{ ...activity, content_id: "match1", instructions: "", correct_order: [], example }];
+  assert.doesNotThrow(() => validateCatalogForPublish(course));
+  const release = buildV3Release({ catalogId: "demo", courseId: "course", version: 1,
+    publishedAt: "2026-11-30T00:00:00.000Z", title: "Curso", baseRef: null, course });
+  assert.equal(validateRelease(release).ok, true);
+  assert.deepEqual(release.references, [{ id: "demo-ref-pegada", text: citation }]);
+  assert.deepEqual((release.lessons as { referenceIds: string[] }[])[0].referenceIds, ["demo-ref-pegada"]);
+  for (const items of [release.examples, release.exercises]) {
+    assert.deepEqual((items as { referenceIds: string[] }[])[0].referenceIds, ["demo-ref-pegada"]);
+  }
+  assert.ok("error" in parseReferenceInput({ citation_text: "x".repeat(10001) }));
+});
+
 test("APA 7: varios autores, sin fecha y URL textual", () => {
   const reference: CoreReference = {
     content_id: "ref-apa-2",

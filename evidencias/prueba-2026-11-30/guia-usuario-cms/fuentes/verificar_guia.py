@@ -8,8 +8,8 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = Path(__file__).resolve().parents[1]
-PDF = BASE / 'Guia_de_usuario_CMS_MLO.pdf'
-DOCX = BASE / 'Guia_de_usuario_CMS_MLO.docx'
+PDF = BASE / 'Guia_de_usuario_CMS_MLO_v1_1.pdf'
+DOCX = BASE / 'Guia_de_usuario_CMS_MLO_v1_1.docx'
 
 if len(sys.argv) > 1 and sys.argv[1] == '--page':
     import pypdfium2 as pdfium
@@ -48,10 +48,10 @@ checks = {
     'texto_pagina_17': r.pages[16].extract_text()[:250],
 }
 print(json.dumps(checks, ensure_ascii=False, indent=2))
-assert checks['paginas_pdf'] == 21
-assert checks['figuras_con_descripcion'] == 14
-assert checks['capitulos'] == 19
-assert checks['marcadores_indice'] == 19
+assert checks['paginas_pdf'] == 26
+assert checks['figuras_con_descripcion'] == 20
+assert checks['capitulos'] == 24
+assert checks['marcadores_indice'] == 24
 assert not checks['paginas_vacias']
 assert checks['bordes_de_parrafo_en_estilos'] == 0
 assert checks['proteccion_del_documento'] == 0
@@ -64,4 +64,4 @@ if '--render' in sys.argv:
             raise RuntimeError(result.stderr)
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(one, range(1, len(r.pages)+1)))
-    print('21 páginas renderizadas por separado con PDFium.')
+    print(f'{len(r.pages)} páginas renderizadas por separado con PDFium.')

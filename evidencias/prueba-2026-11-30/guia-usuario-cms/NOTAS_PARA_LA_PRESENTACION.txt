@@ -1,18 +1,33 @@
 GUÍA DE USUARIO DEL CMS MLO
 Notas para el responsable de la presentación
-30 de noviembre de 2026
+30 de noviembre de 2026 - Versión 1.1
 
 Entregables principales
-- Guia_de_usuario_CMS_MLO.docx: guía editable para docentes.
-- Guia_de_usuario_CMS_MLO.pdf: copia para lectura y presentación.
+- Guia_de_usuario_CMS_MLO_v1_1.docx: guía editable actualizada.
+- Guia_de_usuario_CMS_MLO_v1_1.pdf: copia actualizada para presentación.
+- Los archivos sin sufijo de versión conservan la edición 1.0.
 
 Alcance
 La guía explica la operación del CMS en PC: acceso, cursos, estructura,
 grupos, destino del contenido, lecciones, imágenes, videos de YouTube,
 ejemplos, cuatro formatos de ejercicio, banco de preguntas, evaluaciones,
-edición y publicación. Invitación, incorporación y pruebas con alumnos
-se mantienen como la siguiente fase. No se ejecutaron esos flujos al crear
-esta guía ni se cambió el contenido de los cursos.
+edición y publicación. Se añadieron el alta de maestros por el administrador,
+la creación de su contraseña, las invitaciones a alumnos y la verificación
+de alumnos incorporados. La versión 1.0 se conserva en versiones/v1.0.
+No se enviaron invitaciones, se crearon cuentas ni se cambió contenido al
+actualizar esta guía; se documentaron las evidencias proporcionadas.
+
+Estado actualizado de alumnos e invitaciones
+- Bases de datos QA-A: 1 alumno; invitación corregida marcada como Usada.
+- Diseño UI QA-A: 1 alumno; invitación Pendiente e ingreso por código según
+  la sección 14 del inventario. No confundir el estado del enlace con la
+  pertenencia al grupo.
+- Los grupos QA-B siguen sin alumnos en las capturas proporcionadas.
+- Quedan por registrar sincronización, resolución de actividades,
+  evaluaciones, progreso y comportamiento sin conexión dentro de MLO.
+- La sección 13 del inventario conserva párrafos que hablan de cero alumnos
+  y aceptación pendiente. La sección 14 y las capturas E28 son posteriores
+  y muestran la incorporación. La guía utiliza estas últimas para ese estado.
 
 Condición de publicación
 El INVENTARIO.md de esta carpeta informa que los cuatro grupos se publicaron

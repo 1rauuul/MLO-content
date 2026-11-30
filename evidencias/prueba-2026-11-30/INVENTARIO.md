@@ -2,13 +2,13 @@
 
 Fecha: 2026-11-30
 Cuenta docente: Raul Maestro (rulo02@outlook.com)
-Modo: CMS (`/mis-cursos`, `/contenido-extra`, `/grupos`). Sin altas de alumnos, sin invitaciones y sin pruebas en la app MLO.
+Modo: CMS (`/mis-cursos`, `/contenido-extra`, `/grupos`). Incluye invitaciones y unión de alumnos (secciones 13 y 14); sin pruebas dentro de la app MLO.
 
 ## 1. Resumen ejecutivo
 
 Se crearon dos cursos desde el CMS con “Cargar contenido base” desactivado, su estructura de 2 unidades y 4 subtemas, seis lecciones por curso (cinco principales + una bienvenida compartida), 40 ejercicios por curso (20 en 1.1 y 20 en 2.1, cinco de cada formato), seis ejemplos independientes por curso, 24 preguntas iniciales de banco por curso, cuatro preguntas nuevas por curso desde las evaluaciones (28 únicas), cuatro evaluaciones completas (dos por curso, 14 preguntas y 8 ejercicios reales), cuatro imágenes y cuatro videos.
 
-La publicación de los grupos **QA-A** se desbloqueó corrigiendo el generador de ids del snapshot: dos evaluaciones pueden repetir `q-1…q-14`, y ahora las preguntas duplicadas reciben un id con el prefijo de su evaluación. El fix se probó con la suite completa y se usó para publicar QA-A contra la misma base de datos. **Los cuatro grupos quedaron publicados (v1).** El fix está en el working tree y aún no se ha desplegado al entorno de producción; hasta desplegarlo, una nueva publicación desde el CMS desplegado volvería a mostrar el error.
+La publicación de los grupos **QA-A** se desbloqueó corrigiendo el generador de ids del snapshot: dos evaluaciones pueden repetir `q-1…q-14`, y ahora las preguntas duplicadas reciben un id con el prefijo de su evaluación. El fix se probó con la suite completa y se usó para publicar QA-A contra la misma base de datos. **Los cuatro grupos quedaron publicados (v1).** El fix se commiteó en `cdf053c` y aún no se ha desplegado al entorno de producción; hasta desplegarlo, una nueva publicación desde el CMS desplegado volvería a mostrar el error.
 
 ## 2. Cursos, grupos y cursos de contenido
 
@@ -329,7 +329,7 @@ Las capturas están en `evidencias/prueba-2026-11-30/`, separadas en `BD/`, `UI/
 
 ## 10. Defectos y bloqueos
 
-1. **Bloqueo de publicación QA-A (corregido).** El snapshot generaba ids de preguntas `q-1…q-14` por evaluación sin prefijo; al haber dos evaluaciones, el validador encontraba `q-1` duplicado y rechazaba la versión. Se corrigió `lib/content/v3.ts` para prefijar el id con la evaluación cuando el id base ya está ocupado, con test de regresión en `lib/content/v3.test.ts`. Se publicaron los 4 grupos en v1 usando la app local con el fix contra la misma base de datos. Evidencias del error original: `BD/BD-E25-PUBLISH-ERROR.png`, `UI/UI-E25-PUBLISH-ERROR.png`; evidencia de la resolución: `comun/E25-grupos-v1.png`, `BD/BD-E25-QA-A-publicado.png`, `UI/UI-E25-QA-A-publicado.png`. **Pendiente:** desplegar el fix al entorno de producción; mientras el CMS desplegado siga con el código anterior, una nueva publicación desde ahí repetirá el error.
+1. **Bloqueo de publicación QA-A (corregido).** El snapshot generaba ids de preguntas `q-1…q-14` por evaluación sin prefijo; al haber dos evaluaciones, el validador encontraba `q-1` duplicado y rechazaba la versión. Se corrigió `lib/content/v3.ts` para prefijar el id con la evaluación cuando el id base ya está ocupado, con test de regresión en `lib/content/v3.test.ts` (commit `cdf053c`). Se publicaron los 4 grupos en v1 usando la app local con el fix contra la misma base de datos. Evidencias del error original: `BD/BD-E25-PUBLISH-ERROR.png`, `UI/UI-E25-PUBLISH-ERROR.png`; evidencia de la resolución: `comun/E25-grupos-v1.png`, `BD/BD-E25-QA-A-publicado.png`, `UI/UI-E25-QA-A-publicado.png`. **Pendiente:** desplegar el fix al entorno de producción; mientras el CMS desplegado siga con el código anterior, una nueva publicación desde ahí repetirá el error.
 2. **Conteo de evaluación engañoso.** La ficha del subtema muestra “10 preguntas · 5 ejercicios” aunque la evaluación tenga 14 y 8, porque `question_count` y `exercise_count` guardan los mínimos de política. La página de la evaluación sí muestra los 14/8 reales.
 3. **Sin vista previa de un ejercicio guardado.** El CMS solo previsualiza mientras se crea el ejercicio; el inventario del subtema no permite reabrir la vista previa. No se pudieron capturar E12–E15 después de guardar.
 4. **Sin acción para eliminar/archivar una evaluación desde la UI.** Sigue siendo una limitación del CMS, aunque ya no bloquea la publicación gracias al fix de ids.
@@ -337,12 +337,12 @@ Las capturas están en `evidencias/prueba-2026-11-30/`, separadas en `BD/`, `UI/
 
 ## 11. Cierre
 
-**Carga y comprobaciones del CMS realizadas. Invitación, incorporación del alumno y pruebas en MLO pendientes.**
+**Carga y comprobaciones del CMS realizadas. El alumno se unió a los dos grupos QA-A; las pruebas completas dentro de la app MLO siguen pendientes.**
 
 Estado final:
 - Los **4 grupos** (BD QA-A, BD QA-B, UI QA-A, UI QA-B) quedaron **publicados en v1**.
 - Las **4 evaluaciones** completas (14 preguntas y 8 ejercicios reales) quedaron dentro de las versiones publicadas de QA-A.
-- **Pendiente de despliegue:** el fix de `lib/content/v3.ts` está probado y aplicado en el working tree, pero el CMS desplegado aún ejecuta el código anterior. Hasta desplegarlo, una nueva publicación desde producción repetirá el error de ids.
+- **Pendiente de despliegue:** el fix de `lib/content/v3.ts` está probado y commiteado (`cdf053c`), pero el CMS desplegado aún ejecuta el código anterior. Hasta desplegarlo, una nueva publicación desde producción repetirá el error de ids.
 - Vistas previas E12–E15: siguen sin estar disponibles después de guardar; el resto de evidencias sí se capturó.
 
 ## 12. Fix aplicado
@@ -351,5 +351,48 @@ Estado final:
 - Cambio: al construir el release v3, si el id publicado de una pregunta ya está ocupado, se prefija con el `evaluation_content_id` y un sufijo si hiciera falta. La evaluación usa el mismo id en `questionIds`.
 - Test de regresión: `lib/content/v3.test.ts` → “ids de preguntas únicos entre evaluaciones del mismo subtema”.
 - Verificación: `npm test` (198 pruebas), `npx tsc --noEmit` y `npm run lint` sin errores.
-- Publicación: se ejecutó la app local con el fix, usando `.env.local` contra la misma base de datos de producción, y se publicaron los grupos QA-A. El listado de producción muestra los cuatro grupos en **v1**.
+- Publicación: se ejecutó la app local con el fix, usando `.env.local` contra la misma base de datos de producción, y se publicaron los grupos QA-A. El listado de producción muestra los cuatro grupos en **v1**. El cambio quedó en el commit `cdf053c`.
 - Pendiente: desplegar el cambio al entorno de producción (Vercel/Git) para que el CMS desplegado use el código corregido.
+
+## 13. Flujo de invitación
+
+Se hicieron dos intentos. El primero usó `l2236092@tehuacan.tecnm.mx` y no se confirmó la entrega. El segundo usó la dirección corregida `L22360962@tehuacan.tecnm.mx`; el CMS la normalizó a minúsculas y volvió a reportar “Invitación enviada”. Al momento del envío, ambas tandas quedan **Pendientes** y con 0 alumnos; la sección 14 registra la unión posterior.
+
+| Curso | Grupo | Código | Intento | Fecha | Estado | Evidencias |
+|---|---|---|---|---|---|---|
+| BD | Bases de datos QA-A | TZXP2G | `l2236092@…` (original) | 2026-11-30 21:41 | Pendiente, 0 alumnos | `BD/BD-INV-01…03.png` |
+| BD | Bases de datos QA-A | TZXP2G | `L22360962@…` (reintento) | 2026-11-30 21:46 | **Usada**; alumno unido 21:55 | `BD/BD-INV-04…06.png` |
+| UI | Diseño UI QA-A | EXKT92 | `l2236092@…` (original) | 2026-11-30 21:41 | Pendiente | `UI/UI-INV-01…03.png` |
+| UI | Diseño UI QA-A | EXKT92 | `L22360962@…` (reintento) | 2026-11-30 21:47 | Pendiente; el alumno entró por código 21:53 | `UI/UI-INV-04…06.png` |
+
+La página pública `/join?token=…` muestra el curso, el docente y el código de la clase. El botón “Abrir MLO y unirme” usa el esquema `mloingenieriasoftware://join-class?token=…`, que entrega la invitación a la app MLO instalada. El alumno completó la unión dentro de la app (sección 14); las capturas del recorrido están en `MLO-Ingenieria-software/docs/pruebas/`. Los enlaces de un solo uso se ocultaron en las capturas para no filtrar los tokens.
+
+**Entrega no confirmada:** el CMS reporta envío correcto, pero no hay acceso al buzón `tehuacan.tecnm.mx` para comprobar si llegó, si cayó en spam/cuarentena o si el dominio bloquea al proveedor. Como respaldo, los códigos de clase `TZXP2G` y `EXKT92` permiten unirse desde MLO sin usar el enlace; los enlaces de un solo uso están en el historial de cada grupo. Las invitaciones originales a `l2236092@…` siguen pendientes; se pueden revocar desde el historial si se quiere limpiar el registro.
+
+## 14. Verificación de alumnos unidos
+
+Comprobado el 2026-11-30 después del aviso del docente.
+
+| Grupo | Alumnos | Nombre | Se unió | Cuenta | Invitación |
+|---|---:|---|---|---|---|
+| Bases de datos QA-A | 1 | Raul Moreno | 2026-11-30 21:55 | En la nube | `l22360962@…` marcada **Usada** |
+| Diseño UI QA-A | 1 | Raul Moreno | 2026-11-30 21:53 | En la nube | Sigue **Pendiente**; entró por el código EXKT92 |
+| Bases de datos QA-B | 0 | — | — | — | Sin alumnos |
+| Diseño UI QA-B | 0 | — | — | — | Sin alumnos |
+
+Evidencias: `BD/BD-E28-alumnos-union.png`, `UI/UI-E28-alumnos-union.png` y `comun/E28-grupos-alumnos.png`. El mismo alumno aparece en los dos grupos QA-A. Las cuentas se muestran como “En la nube”; el CMS no expone el correo en la tabla de alumnos, solo en el historial de invitaciones.
+
+## 15. Evidencia visual del alta en `/contenido-extra`
+
+La carga original se ejecutó con las acciones del CMS, pero no se capturó el instante de alta en el estudio. Para cerrar esa evidencia se hizo una pasada visual por `/contenido-extra` con contenido real de los cursos, **sin guardar**, para no duplicar lecciones, ejercicios ni evaluaciones.
+
+| Captura | Qué muestra |
+|---|---|
+| `BD/BD-ESTUDIO-00-destino.png`, `UI/UI-ESTUDIO-00-destino.png` | Destino del alta: curso, grupo QA-A, unidad y subtema |
+| `BD/BD-ESTUDIO-01-leccion-form.png`, `UI/UI-ESTUDIO-01-leccion-form.png` | Formulario “Crear lección” vacío |
+| `BD/BD-ESTUDIO-02-leccion-llenada.png`, `UI/UI-ESTUDIO-02-leccion-llenada.png` | Lección con título y bloques escritos, vista previa y estado “Cambios sin guardar” |
+| `BD/BD-ESTUDIO-03-ejercicio-llenado.png`, `UI/UI-ESTUDIO-03-ejercicio-llenado.png` | Ejercicio de ordenar con enunciado y secuencia, vista previa |
+| `BD/BD-ESTUDIO-04-evaluacion.png`, `UI/UI-ESTUDIO-04-evaluacion.png` | Formulario de evaluación en el estudio |
+| `BD/BD-ESTUDIO-05-evaluacion-composicion.png`, `UI/UI-ESTUDIO-05-evaluacion-composicion.png` | Composición de evaluación con 14 preguntas del banco, 8 ejercicios y revisión |
+
+Estas capturas prueban el flujo de alta desde `/contenido-extra` y la vista previa, pero **no son el momento exacto de guardado** del contenido ya cargado. El CMS no ofrece borrado de lecciones y solo permite revocar invitaciones; rehacer el alta completa desde la UI requeriría decidir antes qué hacer con el contenido actual para no duplicarlo.

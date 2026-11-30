@@ -9,6 +9,7 @@ import type {
   ExerciseStep,
   ExerciseType,
 } from "@/lib/content/model";
+import { loadBibliography } from "@/lib/bibliography";
 import { db } from "@/lib/db";
 
 import { ExampleEditor } from "./editor";
@@ -57,6 +58,8 @@ export default async function ExampleEditorPage({
     teacher.role === "admin" || (!example.is_base && example.owner_id === teacher.id);
   if (!editable) notFound();
 
+  const references = await loadBibliography("example", example.id, example.course_id);
+
   const initial: CoreExample = {
     content_id: example.content_id,
     lesson_content_id: "",
@@ -86,6 +89,7 @@ export default async function ExampleEditorPage({
         topicId={example.topic_id}
         lessonId={example.lesson_id ?? undefined}
         initial={initial}
+        references={references}
       />
     </div>
   );
