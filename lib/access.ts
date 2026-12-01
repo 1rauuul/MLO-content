@@ -125,6 +125,7 @@ export type ContentTarget = {
   topicId: string;
   unitId: string;
   unitNumber: number;
+  topicPosition: number;
 };
 
 /** Cursos propios de los grupos seleccionados que el docente puede editar. */
@@ -182,8 +183,13 @@ export async function resolveContentTargets(
   for (const courseId of unique) {
     const course = await requireEditableCourse(teacher, courseId);
     const scope = await topicScopeForCourse(course);
-    const [topic] = await db()<{ id: string; unit_id: string; unit_number: number }[]>`
-      select t.id, t.unit_id, u.number as unit_number
+    const [topic] = await db()<{
+      id: string;
+      unit_id: string;
+      unit_number: number;
+      topic_position: number;
+    }[]>`
+      select t.id, t.unit_id, u.number as unit_number, t.position as topic_position
         from topics t
         join units u on u.id = t.unit_id
        where t.id = ${topicId}
@@ -199,6 +205,7 @@ export async function resolveContentTargets(
       topicId: topic.id,
       unitId: topic.unit_id,
       unitNumber: topic.unit_number,
+      topicPosition: topic.topic_position,
     });
   }
   return targets;

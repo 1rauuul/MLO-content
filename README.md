@@ -11,7 +11,7 @@ El contenido base se guarda una sola vez y es compartido. Un curso puede usarlo 
 punto de partida o ser completamente autónomo; al publicar, el servidor guarda el
 snapshot inmutable de su contenido.
 
-## Estado (2026-11-26)
+## Estado (2026-11-30)
 
 - **API v3 única.** La API v2 se retiró: las rutas viven solo en `/api/mlo/v3`. Los
   releases v2 históricos se conservan en la base, pero ya no se sirven.
@@ -22,10 +22,14 @@ snapshot inmutable de su contenido.
   snapshot.
 - **Cuentas de alumno.** Registro, login, logout, recuperación y vinculación de cuentas
   antiguas; progreso en la nube y listado de clases por alumno.
+- **Editor y códigos.** `/contenido-extra` trabaja por secciones con banco de preguntas y
+  evaluación completa. Las lecciones usan `unidad.subtema.lección` (p. ej. `1.1.1`) y se
+  renumeran al crear o mover contenido; la app muestra `unidad.subtema` en las cabeceras.
 - **Operación.** Migraciones registradas (`schema_migrations`), rate limit en `join` y
   CORS configurable. CI ejecuta tests, lint, `tsc` y build.
-- **Pendiente:** solo despliegue y operación (M5): dominio, secretos, respaldos y la
-  prueba final en dispositivo con la app en modo `hybrid`.
+- **Pendiente:** desplegar el fix de publicación y el editor, aplicar la migración de
+  códigos, completar dominio, secretos y respaldos, y la prueba final en dispositivo con la
+  app en modo `hybrid`.
 
 ## Puesta en marcha
 

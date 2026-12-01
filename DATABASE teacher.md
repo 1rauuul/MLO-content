@@ -127,7 +127,7 @@ Unique `(course_id, content_id)`. Índice `units_course_idx (course_id, position
 | `course_id` | uuid | FK → `courses.id`, cascade |
 | `unit_id` | uuid | FK → `units.id`, **on delete restrict** |
 | `content_id` | text | id estable |
-| `code` | text | not null |
+| `code` | text | not null; visible `unidad.subtema.lección` (p. ej. `1.1.3`) |
 | `title` | text | not null |
 | `eyebrow` | text | default `''` |
 | `body` | text | default `''` |
@@ -140,6 +140,8 @@ Unique `(course_id, content_id)`. Índice `units_course_idx (course_id, position
 | `archived_at` | timestamptz | borrado lógico |
 
 Unique `(course_id, content_id)`. Índice `lessons_course_idx (course_id, unit_id, position)`.
+El código se renumera al crear, mover o reimportar; `20261130000002_lesson_code_hierarchy.sql`
+lo migra a tres niveles sin cambiar `content_id`.
 
 ### `evaluations` — evaluación de una lección
 

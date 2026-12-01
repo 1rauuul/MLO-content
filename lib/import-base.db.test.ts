@@ -64,6 +64,19 @@ test("reimportar el base conserva extras e ids de unidades, temas y lecciones", 
       assert.deepEqual(topicsAfter, topicsBefore, "los temas deben conservar sus ids");
       assert.deepEqual(lessonsAfter, lessonsBefore, "las lecciones deben conservar sus ids");
 
+      const codesAfter = await tx<{ content_id: string; code: string }[]>`
+        select content_id, code
+          from lessons
+         where course_id = ${course.id}
+         order by content_id`;
+      for (const row of codesAfter) {
+        assert.match(
+          row.code,
+          /^\d+\.\d+\.\d+$/,
+          `${row.content_id} debe conservar el código jerárquico tras reimportar`,
+        );
+      }
+
       throw new Error("rollback de la prueba");
     }),
     { message: "rollback de la prueba" },

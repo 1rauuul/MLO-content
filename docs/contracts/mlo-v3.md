@@ -174,9 +174,9 @@ ella ninguna actividad o evaluación.
 
 ```json
 {
-  "id": "l1.1",
+  "id": "l1.1.1",
   "topicId": "t1",
-  "code": "1.1",
+  "code": "1.1.1",
   "title": "Desarrollo de software",
   "eyebrow": "Módulo 01 · Lección 01",
   "body": "Resumen de la lección.",
@@ -190,7 +190,7 @@ ella ninguna actividad o evaluación.
 |---|---|---:|---|
 | `id` | string | Sí | Único en el catálogo. Estable: no se reutiliza. |
 | `topicId` | string | Sí | Debe existir en `topics`. |
-| `code` | string | Sí | Número visible; puede ser vacío. No se exige único. |
+| `code` | string | Sí | Número visible. El panel usa `unidad.subtema.lección` (p. ej. `1.1.1`); puede ser vacío y no se exige único. |
 | `title` | string | Sí | No vacío. |
 | `eyebrow` | string | Sí | Puede ser vacío. |
 | `body` | string | Sí | Puede ser vacío; respaldo si `content` está vacío. |

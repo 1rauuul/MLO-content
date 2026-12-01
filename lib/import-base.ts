@@ -1,10 +1,11 @@
 import type postgres from "postgres";
 
 import type { CoreCourse } from "./content/model";
+import { buildLessonCode } from "./content/lesson-code";
 
 type Sql = postgres.TransactionSql;
 
-function required(map: Map<string, string>, key: string, label: string): string {
+function required<T>(map: Map<string, T>, key: string, label: string): T {
   const value = map.get(key);
   if (!value) throw new Error(`Falta ${label}: ${key}`);
   return value;
@@ -72,6 +73,7 @@ export async function applyCourseContent(
 ): Promise<void> {
   validate(data);
 
+  const unitNumbers = new Map(data.units.map((unit) => [unit.content_id, unit.number]));
   const unitIds = new Map<string, string>();
   for (const unit of data.units) {
     const [row] = await tx<{ id: string }[]>`
@@ -113,14 +115,16 @@ export async function applyCourseContent(
   const lessonIds = new Map<string, string>();
   for (const lesson of data.lessons) {
     const unitId = required(unitIds, lesson.unit_content_id, "unidad");
+    const unitNumber = required(unitNumbers, lesson.unit_content_id, "unidad");
     const topicId = required(topicIds, lesson.content_id, "subtema");
+    const code = buildLessonCode(unitNumber, lesson.position + 1, 1);
     const [row] = await tx<{ id: string }[]>`
       insert into lessons
         (course_id, unit_id, topic_id, content_id, code, title, eyebrow, body, code_sample,
          context_title, context_body, synthesis, content, position)
       values
         (${courseId}, ${unitId}, ${topicId},
-         ${lesson.content_id}, ${lesson.code}, ${lesson.title}, ${lesson.eyebrow},
+         ${lesson.content_id}, ${code}, ${lesson.title}, ${lesson.eyebrow},
          ${lesson.body}, ${lesson.code_sample}, ${lesson.context_title},
          ${lesson.context_body}, ${tx.json(lesson.synthesis as never)},
          ${tx.json(lesson.content as never)}, ${lesson.position})

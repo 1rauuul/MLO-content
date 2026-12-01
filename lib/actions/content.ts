@@ -2,11 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import type postgres from "postgres";
 
 import { getBaseCourseId, requireEditableCourse, resolveContentTargets } from "@/lib/access";
 import { requireTeacher } from "@/lib/auth";
 import { courseDescriptionError, parseBlocks } from "@/lib/content";
 import { DEFAULT_COURSE_ICON, isCourseIcon } from "@/lib/content/course-icons";
+import { buildLessonCode, renumberLessonCodes } from "@/lib/content/lesson-code";
 import { publishCourse } from "@/lib/content/publish";
 import { UNIT_COLORS } from "@/lib/content/unit-colors";
 import { editorCourseIds } from "@/lib/content/x03";
@@ -17,6 +19,34 @@ import { newCourseKey } from "@/lib/ids";
 
 export type ActionResult = { error?: string; ok?: boolean; warning?: string };
 export type LessonResult = ActionResult;
+
+type Transaction = postgres.TransactionSql;
+
+async function renumberTopicCodes(
+  tx: Transaction,
+  topicId: string,
+  unitNumber: number,
+  topicPosition: number,
+): Promise<void> {
+  const lessons = await tx<{ id: string; position: number; code: string }[]>`
+    select id, position, code
+      from lessons
+     where topic_id = ${topicId}`;
+  for (const lesson of renumberLessonCodes(lessons, unitNumber, topicPosition + 1)) {
+    await tx`update lessons set code = ${lesson.code} where id = ${lesson.id}`;
+  }
+}
+
+async function renumberUnitCodes(tx: Transaction, unitId: string): Promise<void> {
+  const [unit] = await tx<{ number: number }[]>`
+    select number from units where id = ${unitId}`;
+  if (!unit) return;
+  const topics = await tx<{ id: string; position: number }[]>`
+    select id, position from topics where unit_id = ${unitId}`;
+  for (const topic of topics) {
+    await renumberTopicCodes(tx, topic.id, unit.number, topic.position);
+  }
+}
 
 export async function createCourse(
   _prev: ActionResult,
@@ -159,15 +189,27 @@ export async function createLesson(
           target.course.id,
           baseId,
         );
+        const [positions] = await tx<{ position: number }[]>`
+          select coalesce(max(position), -1) + 1 as position
+            from lessons
+           where topic_id = ${target.topicId}`;
+        const [total] = await tx<{ count: number }[]>`
+          select count(*)::int as count
+            from lessons
+           where topic_id = ${target.topicId}`;
         const existingCodes = await tx<{ code: string }[]>`
           select code
             from lessons
-           where course_id in ${tx(scope)}`;
-        const prefix = `${target.unitNumber}.`;
+           where topic_id = ${target.topicId}`;
+        const prefix = `${target.unitNumber}.${target.topicPosition + 1}.`;
         const usedCodes = new Set(existingCodes.map((lesson) => lesson.code));
-        let sequence = 1;
-        while (usedCodes.has(`${prefix}${sequence}`)) sequence += 1;
-        const code = `${prefix}${sequence}`;
+        let lessonNumber = total.count + 1;
+        while (usedCodes.has(`${prefix}${lessonNumber}`)) lessonNumber += 1;
+        const code = buildLessonCode(
+          target.unitNumber,
+          target.topicPosition + 1,
+          lessonNumber,
+        );
 
         const contentId = `l${code}`;
         const clash = await tx<{ id: string }[]>`
@@ -179,11 +221,6 @@ export async function createLesson(
         if (clash[0]) {
           throw new Error(`Ya existe una lección con el código ${code}.`);
         }
-
-        const [positions] = await tx<{ position: number }[]>`
-          select coalesce(max(position), -1) + 1 as position
-            from lessons
-           where topic_id = ${target.topicId}`;
 
         const [created] = await tx<{ id: string }[]>`insert into lessons
             (course_id, unit_id, topic_id, content_id, code, title, content, position)
@@ -380,6 +417,8 @@ export async function moveUnit(formData: FormData): Promise<void> {
   await db().begin(async (tx) => {
     await tx`update units set number = ${rows[target].number} where id = ${rows[index].id}`;
     await tx`update units set number = ${rows[index].number} where id = ${rows[target].id}`;
+    await renumberUnitCodes(tx, rows[index].id);
+    await renumberUnitCodes(tx, rows[target].id);
   });
   revalidatePath(`/cursos/${courseId}`);
 }
@@ -390,9 +429,11 @@ export async function moveTopic(formData: FormData): Promise<void> {
   const topicId = String(formData.get("topicId") ?? "");
   const course = await requireEditableCourse(teacher, courseId);
 
-  const [topic] = await db()<{ unit_id: string }[]>`
-    select unit_id from topics
-     where id = ${topicId} and course_id = ${course.id}
+  const [topic] = await db()<{ unit_id: string; unit_number: number }[]>`
+    select t.unit_id, u.number as unit_number
+      from topics t
+      join units u on u.id = t.unit_id
+     where t.id = ${topicId} and t.course_id = ${course.id}
      limit 1`;
   if (!topic) return;
 
@@ -409,6 +450,13 @@ export async function moveTopic(formData: FormData): Promise<void> {
   await db().begin(async (tx) => {
     await tx`update topics set position = ${rows[target].position} where id = ${rows[index].id}`;
     await tx`update topics set position = ${rows[index].position} where id = ${rows[target].id}`;
+    const updated = await tx<{ id: string; position: number }[]>`
+      select id, position
+        from topics
+       where id in (${rows[index].id}, ${rows[target].id})`;
+    for (const item of updated) {
+      await renumberTopicCodes(tx, item.id, topic.unit_number, item.position);
+    }
   });
   revalidatePath(`/cursos/${courseId}`);
 }
@@ -419,9 +467,16 @@ export async function moveLesson(formData: FormData): Promise<void> {
   const lessonId = String(formData.get("lessonId") ?? "");
   const course = await requireEditableCourse(teacher, courseId);
 
-  const [lesson] = await db()<{ topic_id: string }[]>`
-    select topic_id from lessons
-     where id = ${lessonId} and course_id = ${course.id}
+  const [lesson] = await db()<{
+    topic_id: string;
+    unit_number: number;
+    topic_position: number;
+  }[]>`
+    select l.topic_id, u.number as unit_number, t.position as topic_position
+      from lessons l
+      join topics t on t.id = l.topic_id
+      join units u on u.id = t.unit_id
+     where l.id = ${lessonId} and l.course_id = ${course.id}
      limit 1`;
   if (!lesson) return;
 
@@ -437,6 +492,7 @@ export async function moveLesson(formData: FormData): Promise<void> {
   await db().begin(async (tx) => {
     await tx`update lessons set position = ${rows[target].position} where id = ${rows[index].id}`;
     await tx`update lessons set position = ${rows[index].position} where id = ${rows[target].id}`;
+    await renumberTopicCodes(tx, lesson.topic_id, lesson.unit_number, lesson.topic_position);
   });
   revalidatePath(`/cursos/${courseId}`);
   revalidatePath(`/cursos/${courseId}/temas/${lesson.topic_id}`);
