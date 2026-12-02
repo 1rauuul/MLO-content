@@ -213,6 +213,10 @@ export function CreateUnitForm({ courseId }: { courseId: string }) {
             {pending ? "Agregando…" : "Crear unidad"}
           </button>
 
+          {state.ok && !hasDraft(draft) && (
+            <p className="form-ok" role="status">Unidad creada.</p>
+          )}
+
           <p className="text-xs text-ink-faint">* Campo obligatorio</p>
 
           {state.error && (
