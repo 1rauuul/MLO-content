@@ -49,7 +49,7 @@ En `app/(panel)/cursos/[id]/unit-form.tsx`, después del botón de submit y ante
 )}
 ```
 
-El formulario ya limpia `draft` y `localStorage` en el efecto de `state.ok`. No cambiar ese efecto.
+El formulario ya limpia `draft` y `localStorage` en el efecto de `state.ok`. La dependencia del efecto debe ser el objeto `state` completo: dos altas seguidas vuelven a devolver `{ ok: true }` y `state.ok` no cambia, así que una dependencia de solo `ok` no limpia la segunda.
 
 - [ ] **Step 2: Verificar lint**
 
@@ -360,14 +360,16 @@ En `app/(panel)/cursos/[id]/page.tsx`:
 />
 ```
 
+Renderizar el botón solo si `!course.is_base`; `MoveButtons` se conserva igual.
+
 - [ ] **Step 4: Mostrar el botón en la vista de estructura**
 
 En `app/(panel)/cursos/[id]/unit-edit-toggle.tsx`:
 
 1. Importar `DeleteUnitButton`.
-2. Añadir `topicCount` a las props.
-3. En la fila del botón `Editar`, envolver `Editar` y `DeleteUnitButton` en un contenedor `ml-auto flex flex-wrap items-center gap-2` y pasar `courseId`, `unit.id`, `unit.title` y `topicCount`.
-4. En `page.tsx`, pasar `topicCount={unitTopics.length}` al `UnitEditToggle`.
+2. Añadir `topicCount` y `canDelete` a las props.
+3. En la fila del botón `Editar`, envolver `Editar` y `DeleteUnitButton` en un contenedor `ml-auto flex flex-wrap items-center gap-2` y pasar `courseId`, `unit.id`, `unit.title` y `topicCount`; renderizar `DeleteUnitButton` solo si `canDelete`.
+4. En `page.tsx`, pasar `topicCount={unitTopics.length}` y `canDelete={!course.is_base}` al `UnitEditToggle`.
 
 - [ ] **Step 5: Verificar tipos, lint y tests**
 

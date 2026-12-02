@@ -19,8 +19,9 @@ junto con su contenido, desde la misma página.
 
 - El alta ya limpia los campos y el borrador de `localStorage`; solo falta el aviso visible.
 - El aviso `Unidad creada.` se muestra cuando la acción responde `ok` y el borrador está vacío; desaparece al escribir de nuevo.
+- El aviso debe funcionar en altas consecutivas: el efecto depende del resultado completo de la acción, no solo de `ok`, porque dos altas seguidas vuelven a devolver `{ ok: true }`.
 - Solo se pueden eliminar unidades de un curso editable y que pertenezcan a ese curso.
-- Las unidades del curso base (`is_base`) no se pueden eliminar desde aquí.
+- Las unidades del curso base (`is_base`) no se pueden eliminar desde aquí; el botón se oculta en ambas vistas y el servidor también lo rechaza.
 - El borrado es permanente y elimina evaluaciones, ejemplos, ejercicios, lecciones, subtemas y la unidad. Se confirma en un diálogo que indica cuántos subtemas se pierden.
 - El borrado se hace en una transacción y en orden de dependencias para respetar `lessons.unit_id on delete restrict`.
 - Las demás unidades conservan su número; si la eliminada no era la última, queda un hueco.
