@@ -9,10 +9,12 @@ export function UnitEditToggle({
   courseId,
   unit,
   topicCount,
+  canDelete,
 }: {
   courseId: string;
   unit: { id: string; title: string; description: string };
   topicCount: number;
+  canDelete: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -43,12 +45,14 @@ export function UnitEditToggle({
               <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <DeleteUnitButton
-            courseId={courseId}
-            unitId={unit.id}
-            unitTitle={unit.title}
-            topicCount={topicCount}
-          />
+          {canDelete && (
+            <DeleteUnitButton
+              courseId={courseId}
+              unitId={unit.id}
+              unitTitle={unit.title}
+              topicCount={topicCount}
+            />
+          )}
         </div>
       </div>
       {open && (

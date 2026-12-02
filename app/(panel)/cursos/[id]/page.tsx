@@ -244,6 +244,7 @@ export default async function CoursePage({
                           description: unit.description,
                         }}
                         topicCount={unitTopics.length}
+                        canDelete={!course.is_base}
                       />
                     ) : (
                       unit.description && (
@@ -261,12 +262,14 @@ export default async function CoursePage({
                             action={moveUnit}
                             fields={{ courseId: course.id, unitId: unit.id }}
                           />
-                          <DeleteUnitButton
-                            courseId={course.id}
-                            unitId={unit.id}
-                            unitTitle={unit.title}
-                            topicCount={unitTopics.length}
-                          />
+                          {!course.is_base && (
+                            <DeleteUnitButton
+                              courseId={course.id}
+                              unitId={unit.id}
+                              unitTitle={unit.title}
+                              topicCount={unitTopics.length}
+                            />
+                          )}
                         </div>
                       )}
                     </div>

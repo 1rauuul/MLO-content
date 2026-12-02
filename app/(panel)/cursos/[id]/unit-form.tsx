@@ -106,11 +106,12 @@ export function CreateUnitForm({ courseId }: { courseId: string }) {
   useEffect(() => {
     if (!state.ok) return;
     writeDraft(storageKey, EMPTY_DRAFT);
-    // Sincronización deliberada con el resultado del servidor.
+    // Sincronización deliberada con el resultado del servidor. Se depende del
+    // objeto completo: dos altas seguidas devuelven `ok: true` otra vez.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDraft(EMPTY_DRAFT);
     setRestored(false);
-  }, [state.ok, storageKey]);
+  }, [state, storageKey]);
 
   return (
     <section className="card overflow-hidden">
