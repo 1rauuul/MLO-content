@@ -17,6 +17,7 @@ import { StopPropagation } from "./stop-propagation";
 import { TopicContentLink } from "./topic-content-link";
 import { TopicEditForm } from "./temas/[topicId]/topic-edit-form";
 import { CreateUnitForm } from "./unit-form";
+import { DeleteUnitButton } from "./delete-unit-button";
 import { UnitEditToggle } from "./unit-edit-toggle";
 
 type UnitRow = {
@@ -242,6 +243,7 @@ export default async function CoursePage({
                           title: unit.title,
                           description: unit.description,
                         }}
+                        topicCount={unitTopics.length}
                       />
                     ) : (
                       unit.description && (
@@ -254,10 +256,18 @@ export default async function CoursePage({
                         <p className="text-sm text-ink-muted">{unit.description}</p>
                       )}
                       {canEdit && !isArchived && !isCore && (
-                        <MoveButtons
-                          action={moveUnit}
-                          fields={{ courseId: course.id, unitId: unit.id }}
-                        />
+                        <div className="flex flex-wrap items-center gap-2">
+                          <MoveButtons
+                            action={moveUnit}
+                            fields={{ courseId: course.id, unitId: unit.id }}
+                          />
+                          <DeleteUnitButton
+                            courseId={course.id}
+                            unitId={unit.id}
+                            unitTitle={unit.title}
+                            topicCount={unitTopics.length}
+                          />
+                        </div>
                       )}
                     </div>
                   )}

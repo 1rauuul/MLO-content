@@ -11,6 +11,7 @@ import { DEFAULT_COURSE_ICON, isCourseIcon } from "@/lib/content/course-icons";
 import { buildLessonCode, renumberLessonCodes } from "@/lib/content/lesson-code";
 import { publishCourse } from "@/lib/content/publish";
 import { UNIT_COLORS } from "@/lib/content/unit-colors";
+import { deleteUnitContent } from "@/lib/content/unit-delete";
 import { editorCourseIds } from "@/lib/content/x03";
 import { db } from "@/lib/db";
 import { saveBibliography } from "@/lib/bibliography";
@@ -397,6 +398,26 @@ export async function updateUnit(
 
   revalidatePath(`/cursos/${courseId}`);
   return { ok: true };
+}
+
+export async function deleteUnit(formData: FormData): Promise<void> {
+  const teacher = await requireTeacher();
+  const courseId = String(formData.get("courseId") ?? "");
+  const unitId = String(formData.get("unitId") ?? "");
+  const course = await requireEditableCourse(teacher, courseId);
+
+  if (course.is_base) return;
+
+  await db().begin(async (tx) => {
+    const [unit] = await tx<{ id: string }[]>`
+      select id from units
+       where id = ${unitId} and course_id = ${course.id}
+       limit 1`;
+    if (!unit) return;
+    await deleteUnitContent(tx, course.id, unitId);
+  });
+
+  revalidatePath(`/cursos/${courseId}`);
 }
 
 export async function moveUnit(formData: FormData): Promise<void> {
