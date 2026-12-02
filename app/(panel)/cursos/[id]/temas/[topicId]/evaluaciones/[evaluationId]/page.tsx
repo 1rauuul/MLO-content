@@ -5,6 +5,7 @@ import { BackLink } from "@/app/(panel)/back-link";
 import { deleteQuestion, moveQuestion } from "@/lib/actions/topics";
 import { requireTeacher } from "@/lib/auth";
 import type { CoreQuestion } from "@/lib/content/model";
+import { EVALUATION_QUESTION_COUNT } from "@/lib/content/evaluation-policy";
 import { db } from "@/lib/db";
 import { backTo } from "@/lib/navigation";
 
@@ -200,14 +201,21 @@ export default async function EvaluationPage({
         )}
 
         {canEdit && (
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-ink">Nueva pregunta</h3>
-            <QuestionForm
-              courseId={courseId}
-              topicId={topicId}
-              evaluationId={evaluation.id}
-            />
-          </div>
+          questions.length >= EVALUATION_QUESTION_COUNT ? (
+            <p className="hint">
+              Esta evaluación ya tiene las {EVALUATION_QUESTION_COUNT} preguntas permitidas.
+              Elimina una para agregar otra.
+            </p>
+          ) : (
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-ink">Nueva pregunta</h3>
+              <QuestionForm
+                courseId={courseId}
+                topicId={topicId}
+                evaluationId={evaluation.id}
+              />
+            </div>
+          )
         )}
       </section>
     </div>

@@ -35,8 +35,10 @@ export function EvaluationEditForm({
   const [exerciseIds, setExerciseIds] = useState(selected);
   const composition = evaluationComposition(exerciseIds);
   const questionBankReady = questionCount >= EVALUATION_QUESTION_COUNT;
+  const exercisesFull = exerciseIds.length >= EVALUATION_EXERCISE_COUNT;
 
   function toggle(contentId: string, checked: boolean) {
+    if (checked && exercisesFull) return;
     setExerciseIds((current) =>
       checked ? [...new Set([...current, contentId])] : current.filter((id) => id !== contentId),
     );
@@ -81,10 +83,10 @@ export function EvaluationEditForm({
 
         <fieldset className="space-y-2 rounded-xl border border-line p-4">
           <legend className="px-1 text-sm font-medium text-ink-soft">
-            Banco de ejercicios para la evaluación
+            Banco de ejercicios para la evaluación ({exerciseIds.length}/{EVALUATION_EXERCISE_COUNT})
           </legend>
           <p className="text-xs text-ink-muted">
-            Elige al menos {EVALUATION_EXERCISE_COUNT}. MLO seleccionará cinco sin repetir en cada intento.
+            Elige exactamente {EVALUATION_EXERCISE_COUNT}. MLO los usará todos en cada intento.
           </p>
           {exercises.length === 0 ? (
             <p className="text-sm text-ink-muted">El subtema todavía no tiene ejercicios.</p>
@@ -97,6 +99,7 @@ export function EvaluationEditForm({
                     name="exerciseIds"
                     value={exercise.content_id}
                     checked={exerciseIds.includes(exercise.content_id)}
+                    disabled={!exerciseIds.includes(exercise.content_id) && exercisesFull}
                     onChange={(event) => toggle(exercise.content_id, event.target.checked)}
                     className="size-4"
                   />
@@ -110,7 +113,7 @@ export function EvaluationEditForm({
 
         {!composition.isReady && (
           <p className="form-error" role="status">
-            Agrega al menos {EVALUATION_EXERCISE_COUNT} ejercicios al banco para publicar una evaluación de 15 reactivos.
+            Agrega {EVALUATION_EXERCISE_COUNT} ejercicios al banco para publicar una evaluación de 15 reactivos.
           </p>
         )}
 

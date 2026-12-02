@@ -129,6 +129,9 @@ export async function updateEvaluation(
   const requested = [
     ...new Set(formData.getAll("exerciseIds").map(String).filter(Boolean)),
   ];
+  if (requested.length > EVALUATION_EXERCISE_COUNT) {
+    return { error: `Selecciona como máximo ${EVALUATION_EXERCISE_COUNT} ejercicios para la evaluación.` };
+  }
   const available = requested.length
     ? await db()<{ id: string; content_id: string }[]>`
         select id, content_id from exercises
@@ -203,6 +206,12 @@ export async function saveQuestion(
                explanation = ${input.explanation}
          where id = ${existing.id}`;
     } else {
+      const [questionTotal] = await db()<{ count: number }[]>`
+        select count(*)::int as count from questions
+         where evaluation_id = ${evaluation.id} and archived_at is null`;
+      if (questionTotal.count >= EVALUATION_QUESTION_COUNT) {
+        return { error: `Esta evaluación ya tiene ${EVALUATION_QUESTION_COUNT} preguntas; elimina una para agregar otra.` };
+      }
       const ids = await db()<{ content_id: string }[]>`
         select content_id from questions where evaluation_id = ${evaluation.id}`;
       const [next] = await db()<{ position: number }[]>`
