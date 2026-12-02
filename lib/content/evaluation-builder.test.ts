@@ -29,10 +29,25 @@ test("exige seleccionar explícitamente la opción correcta", () => {
 test("valida también las preguntas interactivas nuevas", () => {
   assert.ok("error" in parseCompleteEvaluation({ ...input(), questions: [{ ...question, type: "fill", options: [], config: { sentences: ["Sin espacios"], bank: [] } }] }));
 });
-test("acepta bancos mayores al cupo y no habilita guardar al banco por un string", () => {
-  const result = parseCompleteEvaluation({ ...input(), questionIds: Array.from({ length: 12 }, (_, i) => `q${i}`), saveToBank: "true" });
+test("no habilita guardar al banco por un string", () => {
+  const result = parseCompleteEvaluation({ ...input(), saveToBank: "true" });
   assert.ok("value" in result);
   assert.equal(result.value.saveToBank, false);
+});
+test("rechaza más de 10 preguntas y más de 5 ejercicios", () => {
+  const tooManyQuestions = parseCompleteEvaluation({
+    ...input(),
+    questionIds: Array.from({ length: 10 }, (_, i) => `bank:q${i}`),
+  });
+  assert.ok("error" in tooManyQuestions);
+  assert.match(tooManyQuestions.error, /10 preguntas/);
+
+  const tooManyExercises = parseCompleteEvaluation({
+    ...input(),
+    exerciseIds: ["x1", "x2", "x3", "x4", "x5", "x6"],
+  });
+  assert.ok("error" in tooManyExercises);
+  assert.match(tooManyExercises.error, /5 ejercicios/);
 });
 test("rechaza datos malformados y cargas ilimitadas", () => {
   for (const value of [null, [], "x", { ...input(), questions: null }, { ...input(), questionIds: [1] }, { ...input(), title: "" }, { ...input(), questions: Array(201).fill(question) }]) {

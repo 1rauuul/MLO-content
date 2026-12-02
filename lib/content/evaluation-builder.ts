@@ -27,8 +27,11 @@ export function parseCompleteEvaluation(raw: unknown): { value: CompleteEvaluati
     return { error: "No puedes repetir una pregunta o un ejercicio en la selección." };
   }
   if (!Array.isArray(data.questions)) return { error: "Las preguntas deben ser una lista." };
-  if (questionIds.length + data.questions.length > 200 || exerciseIds.length > 200) {
-    return { error: "Selecciona como máximo 200 preguntas y 200 ejercicios." };
+  if (questionIds.length + data.questions.length > EVALUATION_QUESTION_COUNT) {
+    return { error: `Selecciona como máximo ${EVALUATION_QUESTION_COUNT} preguntas.` };
+  }
+  if (exerciseIds.length > EVALUATION_EXERCISE_COUNT) {
+    return { error: `Selecciona como máximo ${EVALUATION_EXERCISE_COUNT} ejercicios.` };
   }
   const questions: QuestionInput[] = [];
   for (const [index, question] of data.questions.entries()) {
