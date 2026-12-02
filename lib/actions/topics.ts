@@ -210,7 +210,7 @@ export async function saveQuestion(
         select count(*)::int as count from questions
          where evaluation_id = ${evaluation.id} and archived_at is null`;
       if (questionTotal.count >= EVALUATION_QUESTION_COUNT) {
-        return { error: `Esta evaluación ya tiene ${EVALUATION_QUESTION_COUNT} preguntas; elimina una para agregar otra.` };
+        return { error: `Esta evaluación tiene ${questionTotal.count} preguntas; el máximo es ${EVALUATION_QUESTION_COUNT}. Elimina ${questionTotal.count - EVALUATION_QUESTION_COUNT + 1} para agregar otra.` };
       }
       const ids = await db()<{ content_id: string }[]>`
         select content_id from questions where evaluation_id = ${evaluation.id}`;

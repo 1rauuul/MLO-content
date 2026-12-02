@@ -203,8 +203,8 @@ export default async function EvaluationPage({
         {canEdit && (
           questions.length >= EVALUATION_QUESTION_COUNT ? (
             <p className="hint">
-              Esta evaluación ya tiene las {EVALUATION_QUESTION_COUNT} preguntas permitidas.
-              Elimina una para agregar otra.
+              Esta evaluación tiene {questions.length} preguntas; el máximo es {EVALUATION_QUESTION_COUNT}.
+              Elimina {questions.length - EVALUATION_QUESTION_COUNT + 1} para agregar otra.
             </p>
           ) : (
             <div>
