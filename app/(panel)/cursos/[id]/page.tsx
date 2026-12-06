@@ -149,7 +149,21 @@ export default async function CoursePage({
                   Estos grupos dependen de este curso para su contenido.
                 </p>
               </div>
-              <span className="ml-auto flex shrink-0 items-center gap-2 pt-0.5 text-xs tabular-nums text-ink-muted">
+              {canEdit && !isArchived && (
+                <StopPropagation className="ml-auto">
+                  <Link
+                    href={`/grupos?courseId=${encodeURIComponent(course.id)}`}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Crear grupo
+                  </Link>
+                </StopPropagation>
+              )}
+              <span
+                className={`flex shrink-0 items-center gap-2 pt-0.5 text-xs tabular-nums text-ink-muted ${
+                  canEdit && !isArchived ? "" : "ml-auto"
+                }`}
+              >
                 {assignedGroups.length}{" "}
                 {assignedGroups.length === 1 ? "grupo" : "grupos"}
                 <svg
@@ -169,7 +183,17 @@ export default async function CoursePage({
 
             <div className="border-t border-line px-5 pb-5">
               {assignedGroups.length === 0 ? (
-                <p className="empty mt-3">Todavía no hay grupos asignados a este curso.</p>
+                <div className="empty mt-3">
+                  <p>Todavía no hay grupos asignados a este curso.</p>
+                  {canEdit && !isArchived && (
+                    <Link
+                      href={`/grupos?courseId=${encodeURIComponent(course.id)}`}
+                      className="btn btn-primary btn-sm mt-3"
+                    >
+                      Crear grupo
+                    </Link>
+                  )}
+                </div>
               ) : (
                 <ul className="mt-1 max-h-64 divide-y divide-line overflow-y-auto">
                   {assignedGroups.map((group) => (
@@ -206,7 +230,11 @@ export default async function CoursePage({
             const colorSwatch = UNIT_COLOR_SWATCH[unit.color] ?? UNIT_COLOR_SWATCH.blue;
 
             return (
-              <details key={unit.id} className="card group overflow-hidden">
+              <details
+                key={unit.id}
+                className="card group overflow-hidden"
+                open={canEdit && !isArchived && !isCore && unitTopics.length === 0 ? true : undefined}
+              >
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
                   <span className="text-ink-faint transition-transform group-open:rotate-90" aria-hidden="true">
                     ▸
@@ -341,6 +369,7 @@ export default async function CoursePage({
                               {canEdit && !isArchived && contentGroup && !isStructure && (
                                 <TopicContentLink
                                   topicId={topic.id}
+                                  topicTitle={topic.title}
                                   classId={contentGroup.id}
                                 />
                               )}
@@ -357,6 +386,11 @@ export default async function CoursePage({
                     </ul>
                   )}
 
+                  {unitTopics.length === 0 && canEdit && !isArchived && !isCore && (
+                    <p className="mt-3 text-xs text-ink-muted">
+                      Esta unidad no tiene subtemas; usa el formulario de abajo.
+                    </p>
+                  )}
                   {canEdit && !isArchived && !isStructure && <CreateTopicForm courseId={course.id} unitId={unit.id} />}
                 </div>
               </details>

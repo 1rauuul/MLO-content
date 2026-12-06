@@ -16,7 +16,7 @@ const TYPE_LABEL: Record<ExerciseType, string> = {
 
 const ACTIVITY_HINT: Record<ExerciseType, string> = {
   order: "Secuencia correcta: los elementos que el alumno debe reordenar.",
-  fill: "Oraciones con {{palabras}} entre llaves y Palabras extra: el banco que elige el alumno.",
+  fill: "Selecciona las palabras que serán respuestas y agrega las palabras extra que verá el alumno.",
   match: "Pares: la columna izquierda y la derecha de cada relación.",
   crossword:
     "Cuadrícula y entradas: cada entrada es palabra + pista + fila/columna/dirección.",
@@ -121,7 +121,7 @@ export function SampleDialog({
         ) : (
           <>
             <LegendItem marker="①">Título: el nombre de la explicación guiada.</LegendItem>
-            <LegendItem marker="②">Enunciado: la actividad que se explica.</LegendItem>
+            <LegendItem marker="②">Consigna: la actividad que se explica en la fase 2.</LegendItem>
             <LegendItem marker="③">{ACTIVITY_HINT[type]}</LegendItem>
             <LegendItem marker="④">Pasos: qué se hace y por qué, en orden.</LegendItem>
             <LegendItem marker="⑤">Pistas: ayuda opcional antes de resolver.</LegendItem>

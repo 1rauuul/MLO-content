@@ -7,7 +7,13 @@ import { RequiredMark } from "@/app/(panel)/required-mark";
 
 type CourseOption = { id: string; title: string };
 
-export function CreateClassForm({ courses }: { courses: CourseOption[] }) {
+export function CreateClassForm({
+  courses,
+  defaultCourseId,
+}: {
+  courses: CourseOption[];
+  defaultCourseId?: string;
+}) {
   const [state, action, pending] = useActionState<ClassResult, FormData>(createClass, {});
 
   return (
@@ -48,7 +54,7 @@ export function CreateClassForm({ courses }: { courses: CourseOption[] }) {
           <select
             name="courseId"
             required
-            defaultValue=""
+            defaultValue={defaultCourseId ?? ""}
             aria-invalid={Boolean(state.error)}
             aria-describedby={state.error ? "class-form-error" : undefined}
             className="field"

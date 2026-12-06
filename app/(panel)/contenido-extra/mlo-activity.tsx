@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import type { ExerciseConfig, ExerciseType } from "@/lib/content/model";
+import { Marker } from "../cursos/[id]/lecciones/[lessonId]/fields";
 import {
   checkCrossword,
   checkFill,
@@ -15,16 +16,20 @@ import {
 
 const COLORS = ["#ee6f7d", "#45d39a", "#f3bc61", "#4d7cfe"];
 
-const DEFAULT_INSTRUCTIONS: Record<ExerciseType, string> = {
+export const DEFAULT_INSTRUCTIONS: Record<ExerciseType, string> = {
   order:
     "Ordena las actividades según la secuencia estudiada. Arrastra las tarjetas o usa las flechas.",
   fill:
     "Toca una palabra y después un espacio. Toca una respuesta para devolverla al banco.",
   match:
-    "Toca un concepto y después la definición que le corresponde. Cada par se marca con su color.",
+    "Toca un concepto y después su definición. Los números identifican cada par.",
   crossword:
     "Toca una celda y escribe la palabra que corresponde a la pista. Escribe sin tildes.",
 };
+
+export type MloActivityMarkers = Partial<
+  Record<"prompt" | "instructions" | "hint" | "solution" | "explanation", string>
+>;
 
 function ChevronUp() {
   return (
@@ -123,17 +128,20 @@ function ActivityHeader({
   title,
   instructions,
   progress,
+  markers,
 }: {
   eyebrow: string;
   title: string;
   instructions: string;
   progress?: string;
+  markers?: MloActivityMarkers;
 }) {
   return (
     <div className="space-y-3">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-balance text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f4f7fb]">
+            {markers?.prompt && <Marker>{markers.prompt}</Marker>}
             {title}
           </h3>
           <p className="mt-2 text-[10px] text-[#a9bdd7]">{eyebrow}</p>
@@ -155,7 +163,10 @@ function ActivityHeader({
       )}
 
       {instructions && (
-        <p className="text-xs leading-relaxed text-[#9cabbc]">{instructions}</p>
+        <p className="text-xs leading-relaxed text-[#9cabbc]">
+          {markers?.instructions && <Marker>{markers.instructions}</Marker>}
+          {instructions}
+        </p>
       )}
     </div>
   );
@@ -224,6 +235,9 @@ export function MloExerciseActivity({
   correctOrder,
   config,
   explanation,
+  hints = [],
+  markers,
+  eyebrow,
 }: {
   type: ExerciseType;
   prompt: string;
@@ -231,6 +245,9 @@ export function MloExerciseActivity({
   correctOrder: string[];
   config: ExerciseConfig;
   explanation: string;
+  hints?: string[];
+  markers?: MloActivityMarkers;
+  eyebrow?: string;
 }) {
   if (type === "order") {
     return (
@@ -239,6 +256,9 @@ export function MloExerciseActivity({
         instructions={instructions}
         correctOrder={correctOrder}
         explanation={explanation}
+        hints={hints}
+        markers={markers}
+        eyebrow={eyebrow}
       />
     );
   }
@@ -250,6 +270,9 @@ export function MloExerciseActivity({
         instructions={instructions}
         config={config}
         explanation={explanation}
+        hints={hints}
+        markers={markers}
+        eyebrow={eyebrow}
       />
     );
   }
@@ -261,6 +284,9 @@ export function MloExerciseActivity({
         instructions={instructions}
         config={config}
         explanation={explanation}
+        hints={hints}
+        markers={markers}
+        eyebrow={eyebrow}
       />
     );
   }
@@ -271,6 +297,9 @@ export function MloExerciseActivity({
       instructions={instructions}
       config={config}
       explanation={explanation}
+      hints={hints}
+      markers={markers}
+      eyebrow={eyebrow}
     />
   );
 }
@@ -280,11 +309,17 @@ function MloOrderActivity({
   instructions,
   correctOrder,
   explanation,
+  hints = [],
+  markers,
+  eyebrow,
 }: {
   prompt: string;
   instructions: string;
   correctOrder: string[];
   explanation: string;
+  hints?: string[];
+  markers?: MloActivityMarkers;
+  eyebrow?: string;
 }) {
   const [order, setOrder] = useState(() =>
     correctOrder.length > 1 ? [...correctOrder].reverse() : correctOrder,
@@ -305,9 +340,10 @@ function MloOrderActivity({
   return (
     <div className="space-y-4">
       <ActivityHeader
-        eyebrow="EJERCICIO · ORDENA"
+        eyebrow={eyebrow ?? "EJERCICIO · ORDENA"}
         title={prompt || "Ejercicio de ordenar"}
         instructions={instructions || DEFAULT_INSTRUCTIONS.order}
+        markers={markers}
       />
 
       {order.length === 0 ? (
@@ -370,11 +406,12 @@ function MloOrderActivity({
         <ActionButton
           variant="secondary"
           onClick={() => {
-            setHint("Fíjate en el orden cronológico de los elementos.");
+            setHint(hints[0] ?? "Fíjate en el orden cronológico de los elementos.");
             setResult(null);
           }}
         >
           <SearchIcon />
+          {markers?.hint && <Marker>{markers.hint}</Marker>}
           Ver pista
         </ActionButton>
         <ActionButton
@@ -385,12 +422,14 @@ function MloOrderActivity({
             setHint(null);
           }}
         >
+          {markers?.solution && <Marker>{markers.solution}</Marker>}
           Ver solución
         </ActionButton>
       </div>
 
       {explanation && (
         <p className="rounded-xl bg-[#263447] p-3 text-xs leading-relaxed text-[#9cabbc]">
+          {markers?.explanation && <Marker>{markers.explanation}</Marker>}
           {explanation}
         </p>
       )}
@@ -403,11 +442,17 @@ function MloFillActivity({
   instructions,
   config,
   explanation,
+  hints = [],
+  markers,
+  eyebrow,
 }: {
   prompt: string;
   instructions: string;
   config: ExerciseConfig;
   explanation: string;
+  hints?: string[];
+  markers?: MloActivityMarkers;
+  eyebrow?: string;
 }) {
   const sentences = config.sentences ?? [];
   const holes = fillHoles(sentences);
@@ -456,9 +501,10 @@ function MloFillActivity({
   return (
     <div className="space-y-4">
       <ActivityHeader
-        eyebrow="EJERCICIO · COMPLETA"
+        eyebrow={eyebrow ?? "EJERCICIO · COMPLETA"}
         title={prompt || "Ejercicio para completar"}
         instructions={instructions || DEFAULT_INSTRUCTIONS.fill}
+        markers={markers}
       />
 
       {sentences.length === 0 ? (
@@ -534,11 +580,12 @@ function MloFillActivity({
         <ActionButton
           variant="secondary"
           onClick={() => {
-            setHint("Las respuestas están en las palabras disponibles.");
+            setHint(hints[0] ?? "Las respuestas están en las palabras disponibles.");
             setResult(null);
           }}
         >
           <SearchIcon />
+          {markers?.hint && <Marker>{markers.hint}</Marker>}
           Ver pista
         </ActionButton>
         <ActionButton
@@ -549,12 +596,14 @@ function MloFillActivity({
             setHint(null);
           }}
         >
+          {markers?.solution && <Marker>{markers.solution}</Marker>}
           Ver solución
         </ActionButton>
       </div>
 
       {explanation && (
         <p className="rounded-xl bg-[#263447] p-3 text-xs leading-relaxed text-[#9cabbc]">
+          {markers?.explanation && <Marker>{markers.explanation}</Marker>}
           {explanation}
         </p>
       )}
@@ -567,11 +616,17 @@ function MloMatchActivity({
   instructions,
   config,
   explanation,
+  hints = [],
+  markers,
+  eyebrow,
 }: {
   prompt: string;
   instructions: string;
   config: ExerciseConfig;
   explanation: string;
+  hints?: string[];
+  markers?: MloActivityMarkers;
+  eyebrow?: string;
 }) {
   const pairs = config.pairs ?? [];
   const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
@@ -598,9 +653,10 @@ function MloMatchActivity({
   return (
     <div className="space-y-4">
       <ActivityHeader
-        eyebrow="EJERCICIO · ENLAZA"
+        eyebrow={eyebrow ?? "EJERCICIO · ENLAZA"}
         title={prompt || "Ejercicio para relacionar"}
         instructions={instructions || DEFAULT_INSTRUCTIONS.match}
+        markers={markers}
       />
 
       {pairs.length === 0 ? (
@@ -689,11 +745,12 @@ function MloMatchActivity({
         <ActionButton
           variant="secondary"
           onClick={() => {
-            setHint("Asigna cada concepto a la definición que le corresponde.");
+            setHint(hints[0] ?? "Asigna cada concepto a la definición que le corresponde.");
             setResult(null);
           }}
         >
           <SearchIcon />
+          {markers?.hint && <Marker>{markers.hint}</Marker>}
           Ver pista
         </ActionButton>
         <ActionButton
@@ -709,12 +766,14 @@ function MloMatchActivity({
             setHint(null);
           }}
         >
+          {markers?.solution && <Marker>{markers.solution}</Marker>}
           Ver solución
         </ActionButton>
       </div>
 
       {explanation && (
         <p className="rounded-xl bg-[#263447] p-3 text-xs leading-relaxed text-[#9cabbc]">
+          {markers?.explanation && <Marker>{markers.explanation}</Marker>}
           {explanation}
         </p>
       )}
@@ -727,11 +786,17 @@ function MloCrosswordActivity({
   instructions,
   config,
   explanation,
+  hints = [],
+  markers,
+  eyebrow,
 }: {
   prompt: string;
   instructions: string;
   config: ExerciseConfig;
   explanation: string;
+  hints?: string[];
+  markers?: MloActivityMarkers;
+  eyebrow?: string;
 }) {
   const solution = crosswordSolution(config);
   const entries = config.crossword?.entries ?? [];
@@ -743,9 +808,10 @@ function MloCrosswordActivity({
     return (
       <div className="space-y-4">
         <ActivityHeader
-          eyebrow="EJERCICIO · CRUCIGRAMA"
+          eyebrow={eyebrow ?? "EJERCICIO · CRUCIGRAMA"}
           title={prompt || "Ejercicio de crucigrama"}
           instructions={instructions || DEFAULT_INSTRUCTIONS.crossword}
+          markers={markers}
         />
         <EmptyActivity text="Completa la cuadrícula del crucigrama para verlo aquí." />
       </div>
@@ -780,9 +846,10 @@ function MloCrosswordActivity({
   return (
     <div className="space-y-4">
       <ActivityHeader
-        eyebrow="EJERCICIO · CRUCIGRAMA"
+        eyebrow={eyebrow ?? "EJERCICIO · CRUCIGRAMA"}
         title={prompt || "Ejercicio de crucigrama"}
         instructions={instructions || DEFAULT_INSTRUCTIONS.crossword}
+        markers={markers}
       />
 
       <div className="mx-auto grid w-full max-w-[300px] gap-px" style={{ gridTemplateColumns: `repeat(${solution.cols}, minmax(0, 1fr))` }}>
@@ -875,11 +942,12 @@ function MloCrosswordActivity({
         <ActionButton
           variant="secondary"
           onClick={() => {
-            setHint("Usa las pistas y el banco de palabras.");
+            setHint(hints[0] ?? "Usa las pistas y el banco de palabras.");
             setResult(null);
           }}
         >
           <SearchIcon />
+          {markers?.hint && <Marker>{markers.hint}</Marker>}
           Ver pista
         </ActionButton>
         <ActionButton
@@ -890,12 +958,14 @@ function MloCrosswordActivity({
             setHint(null);
           }}
         >
+          {markers?.solution && <Marker>{markers.solution}</Marker>}
           Ver solución
         </ActionButton>
       </div>
 
       {explanation && (
         <p className="rounded-xl bg-[#263447] p-3 text-xs leading-relaxed text-[#9cabbc]">
+          {markers?.explanation && <Marker>{markers.explanation}</Marker>}
           {explanation}
         </p>
       )}

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseCompleteEvaluation } from "./evaluation-builder";
+import { hasQuestionContent, parseCompleteEvaluation } from "./evaluation-builder";
 
-const question = { type: "mcq", prompt: "¿Qué describe un requisito funcional?", options: ["Una acción", "Una cualidad"], answer: 0, config: {}, explanation: "Describe lo que hace el sistema." };
+const question = { type: "mcq" as const, prompt: "¿Qué describe un requisito funcional?", options: ["Una acción", "Una cualidad"], answer: 0, config: {}, explanation: "Describe lo que hace el sistema." };
 const input = () => ({ title: "Requisitos del sistema", description: "Repaso", questionIds: Array.from({ length: 9 }, (_, i) => `bank:q${i}`), questions: [question], exerciseIds: ["x1", "x2", "x3", "x4", "x5"], saveToBank: true });
 
 test("permite construir una evaluación combinando preguntas del banco y nuevas", () => {
@@ -53,4 +53,41 @@ test("rechaza datos malformados y cargas ilimitadas", () => {
   for (const value of [null, [], "x", { ...input(), questions: null }, { ...input(), questionIds: [1] }, { ...input(), title: "" }, { ...input(), questions: Array(201).fill(question) }]) {
     assert.ok("error" in parseCompleteEvaluation(value));
   }
+});
+
+test("hasQuestionContent ignora dimensiones y entradas vacías del crucigrama", () => {
+  const emptyCrossword = {
+    type: "crossword" as const,
+    prompt: "",
+    options: [],
+    answer: 0,
+    config: {
+      crossword: {
+        rows: 15,
+        cols: 15,
+        entries: [{ word: "", clue: "", row: 0, col: 0, direction: "across" as const }],
+      },
+    },
+    explanation: "",
+  };
+
+  assert.equal(hasQuestionContent(emptyCrossword), false);
+  assert.equal(
+    hasQuestionContent({
+      ...emptyCrossword,
+      config: {
+        crossword: {
+          ...emptyCrossword.config.crossword,
+          entries: [{ ...emptyCrossword.config.crossword.entries[0], word: "SOLID" }],
+        },
+      },
+    }),
+    true,
+  );
+});
+
+test("hasQuestionContent reconoce opciones y texto real", () => {
+  const empty = { ...question, prompt: "", options: ["", ""], explanation: "" };
+  assert.equal(hasQuestionContent(empty), false);
+  assert.equal(hasQuestionContent({ ...empty, options: ["Una acción", ""] }), true);
 });

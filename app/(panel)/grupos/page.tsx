@@ -6,8 +6,14 @@ import { db } from "@/lib/db";
 
 import { CreateClassForm } from "./create-class-form";
 
-export default async function GruposPage() {
+export default async function GruposPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ courseId?: string | string[] }>;
+}) {
   const teacher = await requireTeacher();
+  const { courseId: rawCourseId } = await searchParams;
+  const defaultCourseId = Array.isArray(rawCourseId) ? rawCourseId[0] : rawCourseId;
   const [classes, courses] = await Promise.all([
     listClasses(teacher),
     db()<{ id: string; title: string }[]>`
@@ -29,7 +35,7 @@ export default async function GruposPage() {
         </p>
       </header>
 
-      <CreateClassForm courses={courses} />
+      <CreateClassForm courses={courses} defaultCourseId={defaultCourseId} />
 
       {classes.length === 0 ? (
         <p className="empty">

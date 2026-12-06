@@ -152,7 +152,10 @@ export function BlockEditor({
     editor.focus();
     const current = window.getSelection();
     const range = selection.current;
-    const html = `${htmlFromMediaBlock(block)}<p><br></p>`;
+    const hasContent = blocksFromEditor(editor).length > 0;
+    const html = hasContent
+      ? htmlFromMediaBlock(block)
+      : `${htmlFromMediaBlock(block)}<p><br></p>`;
 
     // Insertar dentro de una lista, tabla o párrafo rompe el parseo: el bloque
     // debe quedar como hijo directo del editor.

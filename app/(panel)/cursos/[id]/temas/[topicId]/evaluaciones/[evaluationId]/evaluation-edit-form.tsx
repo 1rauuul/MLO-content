@@ -83,7 +83,7 @@ export function EvaluationEditForm({
 
         <fieldset className="space-y-2 rounded-xl border border-line p-4">
           <legend className="px-1 text-sm font-medium text-ink-soft">
-            Banco de ejercicios para la evaluación ({exerciseIds.length}/{EVALUATION_EXERCISE_COUNT})
+            Ejercicios de la evaluación ({exerciseIds.length}/{EVALUATION_EXERCISE_COUNT})
           </legend>
           <p className="text-xs text-ink-muted">
             Elige exactamente {EVALUATION_EXERCISE_COUNT}. MLO los usará todos en cada intento.
@@ -113,7 +113,7 @@ export function EvaluationEditForm({
 
         {!composition.isReady && (
           <p className="form-error" role="status">
-            Agrega {EVALUATION_EXERCISE_COUNT} ejercicios al banco para publicar una evaluación de 15 reactivos.
+            Agrega {EVALUATION_EXERCISE_COUNT} ejercicios a la evaluación para publicar los 15 reactivos.
           </p>
         )}
 
@@ -151,7 +151,7 @@ export function EvaluationEditForm({
             <p className={questionBankReady ? "preview-note" : "form-error"}>
               {questionBankReady
                 ? `${questionCount} preguntas disponibles · MLO seleccionará ${EVALUATION_QUESTION_COUNT}`
-                : `Faltan ${EVALUATION_QUESTION_COUNT - questionCount} preguntas para completar el banco de 10.`}
+                : `Faltan ${EVALUATION_QUESTION_COUNT - questionCount} preguntas para completar las 10 de la evaluación.`}
             </p>
           </article>
         </PreviewFrame>

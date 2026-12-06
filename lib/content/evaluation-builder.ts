@@ -11,6 +11,26 @@ export type CompleteEvaluationInput = {
   saveToBank: boolean;
 };
 
+/**
+ * Una pregunta está en borrador solo cuando tiene contenido pedagógico real.
+ * Las dimensiones por defecto del crucigrama y las entradas vacías no cuentan.
+ */
+export function hasQuestionContent(question: QuestionInput): boolean {
+  const hasText = (value: string | undefined) => Boolean(value?.trim());
+  const hasAnyText = (values: string[] | undefined) =>
+    Boolean(values?.some((value) => value.trim()));
+  const config = question.config;
+
+  return Boolean(
+    hasText(question.prompt) ||
+      hasAnyText(question.options) ||
+      hasText(question.explanation) ||
+      hasAnyText(config.sentences) ||
+      config.pairs?.some((pair) => hasText(pair.left) || hasText(pair.right)) ||
+      config.crossword?.entries.some((entry) => hasText(entry.word) || hasText(entry.clue)),
+  );
+}
+
 export function parseCompleteEvaluation(raw: unknown): { value: CompleteEvaluationInput } | { error: string } {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { error: "La evaluación tiene un formato inválido." };
   const data = raw as Record<string, unknown>;

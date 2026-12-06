@@ -7,7 +7,7 @@ import { saveQuestion, type TopicResult } from "@/lib/actions/topics";
 import type { CoreQuestion, ExerciseConfig } from "@/lib/content/model";
 import { parseQuestionInput } from "@/lib/content/validate";
 
-import { EntriesEditor, PairsEditor, TextList } from "../../../../lecciones/[lessonId]/fields";
+import { ActivityConfigEditor } from "../../../../../../contenido-extra/activity-config-editor";
 import { QuestionPreview } from "../../../../lecciones/[lessonId]/preview";
 
 type Draft = {
@@ -70,8 +70,12 @@ export function QuestionForm({
   onDone?: () => void;
 }) {
   const [draft, setDraft] = useState<Draft>(draftFrom(question));
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [state, action, pending] = useActionState<TopicResult, FormData>(saveQuestion, {});
-  const patch = (values: Partial<Draft>) => setDraft((current) => ({ ...current, ...values }));
+  const patch = (values: Partial<Draft>) => {
+    setDraft((current) => ({ ...current, ...values }));
+    setSubmitError(null);
+  };
   const isChoice = draft.type === "mcq";
   const isOrder = draft.type === "order";
   const options = draft.options.map((item) => item.trim()).filter(Boolean);
@@ -79,7 +83,11 @@ export function QuestionForm({
     type: draft.type,
     prompt: draft.prompt,
     options: isChoice || isOrder ? options : [],
-    answer: isChoice ? Math.max(0, options.indexOf(draft.correctOption)) : 0,
+    answer: isChoice
+      ? draft.correctOption
+        ? options.indexOf(draft.correctOption)
+        : -1
+      : 0,
     config: draft.config,
     explanation: draft.explanation,
   };
@@ -96,7 +104,18 @@ export function QuestionForm({
   };
 
   return (
-    <form action={action} className="card space-y-4 border-line-strong p-5">
+    <form
+      action={action}
+      noValidate
+      onSubmit={(event) => {
+        const result = parseQuestionInput(data, { normalize: true, strict: true });
+        if ("error" in result) {
+          event.preventDefault();
+          setSubmitError(result.error);
+        }
+      }}
+      className="card space-y-4 border-line-strong p-5"
+    >
       <input type="hidden" name="courseId" value={courseId} />
       <input type="hidden" name="topicId" value={topicId} />
       <input type="hidden" name="evaluationId" value={evaluationId} />
@@ -142,29 +161,29 @@ export function QuestionForm({
             </label>
           ))}
           <button type="button" onClick={() => patch({ options: [...draft.options, ""] })} className="btn btn-secondary btn-sm">Agregar opción</button>
+          {submitError && (
+            <p className="form-error" role="alert" aria-live="polite">
+              {submitError}
+            </p>
+          )}
         </fieldset>
       )}
 
-      {isOrder && <TextList label="Secuencia correcta" values={draft.options} onChange={(options: string[]) => patch({ options })} placeholder="Elemento en orden" hint="Escribe los elementos en el orden que el alumno debe formar." />}
-
-      {draft.type === "fill" && (
-        <div className="space-y-4">
-          <TextList label="Oraciones" values={draft.config.sentences ?? []} onChange={(sentences: string[]) => patch({ config: { ...draft.config, sentences } })} placeholder="El {{software}} se mantiene." hint="Cada espacio va entre dobles llaves: {{palabra}}." />
-          <TextList label="Palabras extra" values={draft.config.bank ?? []} onChange={(bank: string[]) => patch({ config: { ...draft.config, bank } })} placeholder="Distractor" />
-        </div>
+      {draft.type !== "mcq" && (
+        <ActivityConfigEditor
+          type={draft.type}
+          config={draft.config}
+          order={draft.options}
+          marker="③"
+          onConfigChange={(config) => patch({ config })}
+          onOrderChange={(options) => patch({ options })}
+        />
       )}
 
-      {draft.type === "match" && <PairsEditor pairs={draft.config.pairs ?? []} onChange={(pairs) => patch({ config: { ...draft.config, pairs } })} />}
-
-      {draft.type === "crossword" && (
-        <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="space-y-1 text-sm text-ink-soft"><span>Filas</span><input type="number" min={1} value={draft.config.crossword?.rows ?? 8} onChange={(event) => patch({ config: { ...draft.config, crossword: { rows: Number(event.target.value), cols: draft.config.crossword?.cols ?? 8, entries: draft.config.crossword?.entries ?? [] } } })} className="field" /></label>
-            <label className="space-y-1 text-sm text-ink-soft"><span>Columnas</span><input type="number" min={1} value={draft.config.crossword?.cols ?? 8} onChange={(event) => patch({ config: { ...draft.config, crossword: { rows: draft.config.crossword?.rows ?? 8, cols: Number(event.target.value), entries: draft.config.crossword?.entries ?? [] } } })} className="field" /></label>
-          </div>
-          <EntriesEditor entries={draft.config.crossword?.entries ?? []} onChange={(entries) => patch({ config: { ...draft.config, crossword: { rows: draft.config.crossword?.rows ?? 8, cols: draft.config.crossword?.cols ?? 8, entries } } })} />
-          <TextList label="Palabras extra" values={draft.config.bank ?? []} onChange={(bank: string[]) => patch({ config: { ...draft.config, bank } })} placeholder="PALABRA" />
-        </div>
+      {!isChoice && submitError && (
+        <p className="form-error" role="alert" aria-live="polite">
+          {submitError}
+        </p>
       )}
 
       <label className="field-label">

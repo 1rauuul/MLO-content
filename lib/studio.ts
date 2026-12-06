@@ -6,6 +6,13 @@ export type StudioTopic = {
   unitTitle: string;
 };
 
+export type StudioUnit = {
+  id: string;
+  title: string;
+  number: number;
+  courseId: string;
+};
+
 export type StudioGroup = {
   id: string;
   name: string;
@@ -14,6 +21,9 @@ export type StudioGroup = {
   /** Curso que se muestra y cuyos subtemas se usan como destino. */
   sourceCourseId: string | null;
   courseTitle: string | null;
+  /** El docente puede crear unidades y subtemas en el curso compartido. */
+  canEditStructure: boolean;
+  units: StudioUnit[];
   topics: StudioTopic[];
 };
 

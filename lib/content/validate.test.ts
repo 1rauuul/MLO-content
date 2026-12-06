@@ -327,6 +327,15 @@ test("parseQuestionInput acepta mcq, order, fill, match y crossword", () => {  c
 });
 
 test("parseQuestionInput bloquea preguntas inválidas", () => {
+  const missingAnswer = parseQuestionInput({
+    type: "mcq",
+    prompt: "¿Cuál es la respuesta?",
+    options: ["A", "B"],
+    answer: -1,
+  });
+  assert.ok("error" in missingAnswer);
+  assert.match(missingAnswer.error, /opción correcta/);
+
   assert.ok("error" in parseQuestionInput({ type: "mcq", prompt: "x", options: ["A"], answer: 0 }));
   assert.ok(
     "error" in parseQuestionInput({ type: "mcq", prompt: "x", options: ["A", "A"], answer: 0 }),

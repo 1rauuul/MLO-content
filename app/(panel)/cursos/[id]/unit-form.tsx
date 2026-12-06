@@ -77,7 +77,13 @@ function writeDraft(storageKey: string, draft: UnitDraft) {
   }
 }
 
-export function CreateUnitForm({ courseId }: { courseId: string }) {
+export function CreateUnitForm({
+  courseId,
+  onCreated,
+}: {
+  courseId: string;
+  onCreated?: () => void;
+}) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(createUnit, {});
   const [open, setOpen] = useState(false);
   const [restored, setRestored] = useState(false);
@@ -111,7 +117,8 @@ export function CreateUnitForm({ courseId }: { courseId: string }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDraft(EMPTY_DRAFT);
     setRestored(false);
-  }, [state, storageKey]);
+    onCreated?.();
+  }, [state, storageKey, onCreated]);
 
   return (
     <section className="card overflow-hidden">

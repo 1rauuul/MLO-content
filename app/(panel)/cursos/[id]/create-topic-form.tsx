@@ -1,12 +1,24 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 import { createTopic, type ActionResult } from "@/lib/actions/content";
 
-export function CreateTopicForm({ courseId, unitId }: { courseId: string; unitId: string }) {
+export function CreateTopicForm({
+  courseId,
+  unitId,
+  onCreated,
+}: {
+  courseId: string;
+  unitId: string;
+  onCreated?: () => void;
+}) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(createTopic, {});
   const errorId = `topic-form-error-${unitId}`;
+
+  useEffect(() => {
+    if (state.ok) onCreated?.();
+  }, [state, onCreated]);
 
   return (
     <form

@@ -29,6 +29,7 @@ import {
 } from "@/lib/content/preview";
 
 import { MloExerciseActivity } from "../../../../contenido-extra/mlo-activity";
+import { ExamplePlayerPreview } from "../../../../example-player-preview";
 
 import { Marker } from "./fields";
 
@@ -447,43 +448,18 @@ export function ExamplePreview({
   markers?: PreviewMarkers;
 }) {
   return (
-    <div className="space-y-3 card p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge type={type} />
-        <p className="font-medium text-ink">
-          {markers?.title && <Marker>{markers.title}</Marker>}
-          {title || "Título del ejemplo"}
-        </p>
-      </div>
-      <p className="text-sm text-ink-soft">
-        {markers?.prompt && <Marker>{markers.prompt}</Marker>}
-        {prompt}
-      </p>
-      {error && <p className="form-error">{error}</p>}
-      <div className="space-y-1">
-        {markers?.activity && <Marker>{markers.activity}</Marker>}
-        <ActivityRunner
-          type={type}
-          config={config}
-          correctOrder={correctOrder}
-          options={[]}
-          answer={0}
-        />
-      </div>
-      <Steps steps={steps} marker={markers?.steps} />
-      {hints.length > 0 && (
-        <p className="text-xs text-ink-muted">
-          {markers?.hints && <Marker>{markers.hints}</Marker>}
-          Pistas: {hints.join(" · ")}
-        </p>
-      )}
-      {explanation && (
-        <p className="text-sm text-ink-muted">
-          {markers?.explanation && <Marker>{markers.explanation}</Marker>}
-          {explanation}
-        </p>
-      )}
-    </div>
+    <ExamplePlayerPreview
+      type={type}
+      title={title}
+      prompt={prompt}
+      correctOrder={correctOrder}
+      config={config}
+      steps={steps}
+      hints={hints}
+      explanation={explanation}
+      showMarkers={Boolean(markers)}
+      error={error}
+    />
   );
 }
 

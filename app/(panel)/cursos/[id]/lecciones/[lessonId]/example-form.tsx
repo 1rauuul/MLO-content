@@ -11,8 +11,13 @@ import { ContentSavedDialog } from "@/app/(panel)/content-saved-dialog";
 import type { BibliographyEntry } from "@/lib/content/bibliography";
 import { PreviewFrame } from "@/app/(panel)/preview-frame";
 
-import { EntriesEditor, Field, PairsEditor, StepsEditor, TextList, fieldClass } from "./fields";
-import { ExamplePreview } from "./preview";
+import { ActivityConfigEditor } from "../../../../contenido-extra/activity-config-editor";
+import {
+  ExamplePlayerPreview,
+  type ExamplePreviewFocus,
+} from "../../../../example-player-preview";
+
+import { Field, StepsEditor, TextList, fieldClass } from "./fields";
 import { SampleDialog } from "./sample-dialog";
 
 export type ExampleDraft = {
@@ -99,6 +104,7 @@ export function ExampleForm({
   const [draft, setDraft] = useState<ExampleDraft>(initial ? draftFrom(initial) : emptyDraft());
   const [alsoExercise, setAlsoExercise] = useState(false);
   const [sampleOpen, setSampleOpen] = useState(false);
+  const [focusedField, setFocusedField] = useState<ExamplePreviewFocus>(null);
   const [state, action, pending] = useActionState<EditorResult, FormData>(saveExample, {});
 
   useEffect(() => {
@@ -209,138 +215,63 @@ export function ExampleForm({
           </button>
         </div>
 
-        <Field label="Título" marker="①">
-          <input
-            value={draft.title}
-            onChange={(event) => patch({ title: event.target.value })}
-            className={fieldClass}
-          />
-        </Field>
+        <div
+          onFocusCapture={() => setFocusedField("title")}
+          onBlurCapture={() => setFocusedField(null)}
+        >
+          <Field label="Título" marker="①">
+            <input
+              value={draft.title}
+              onChange={(event) => patch({ title: event.target.value })}
+              className={fieldClass}
+            />
+          </Field>
+        </div>
 
-        <Field label="Enunciado" marker="②">
-          <input
-            value={draft.prompt}
-            onChange={(event) => patch({ prompt: event.target.value })}
-            className={fieldClass}
-          />
-        </Field>
+        <div
+          onFocusCapture={() => setFocusedField("prompt")}
+          onBlurCapture={() => setFocusedField(null)}
+        >
+          <Field
+            label="Consigna"
+            marker="②"
+            hint="Se muestra en la fase 2, debajo del título."
+          >
+            <input
+              value={draft.prompt}
+              onChange={(event) => patch({ prompt: event.target.value })}
+              className={fieldClass}
+            />
+          </Field>
+        </div>
 
-        <Field label="Explicación" marker="⑥" hint="Opcional; se muestra al terminar.">
-          <input
-            value={draft.explanation}
-            onChange={(event) => patch({ explanation: event.target.value })}
-            className={fieldClass}
-          />
-        </Field>
+        <div
+          onFocusCapture={() => setFocusedField("explanation")}
+          onBlurCapture={() => setFocusedField(null)}
+        >
+          <Field label="Explicación" marker="⑥" hint="Opcional; se muestra al terminar.">
+            <input
+              value={draft.explanation}
+              onChange={(event) => patch({ explanation: event.target.value })}
+              className={fieldClass}
+            />
+          </Field>
+        </div>
       </div>
 
-      {draft.type === "order" && (
-        <TextList
-          label="Secuencia resuelta"
+      <div
+        onFocusCapture={() => setFocusedField("activity")}
+        onBlurCapture={() => setFocusedField(null)}
+      >
+        <ActivityConfigEditor
+          type={draft.type}
+          config={draft.config}
+          order={draft.correctOrder}
           marker="③"
-          values={draft.correctOrder}
-          onChange={(correctOrder) => patch({ correctOrder })}
-          placeholder="Elemento en orden"
-          hint="Un ejemplo de ordenar se publica también como ejercicio con su resolución guiada."
+          onConfigChange={(config) => patch({ config })}
+          onOrderChange={(correctOrder) => patch({ correctOrder })}
         />
-      )}
-
-      {draft.type === "fill" && (
-        <div className="space-y-4">
-          <TextList
-            label="Oraciones"
-            marker="③"
-            values={draft.config.sentences ?? []}
-            onChange={(sentences) => patch({ config: { ...draft.config, sentences } })}
-            placeholder="El {{software}} se mantiene."
-            hint="Cada espacio va entre dobles llaves: {{palabra}}."
-          />
-          <TextList
-            label="Palabras extra (distractores)"
-            values={draft.config.bank ?? []}
-            onChange={(bank) => patch({ config: { ...draft.config, bank } })}
-            placeholder="Distractor"
-            hint="Las respuestas se extraen de las oraciones; aquí van solo las palabras de más."
-          />
-        </div>
-      )}
-
-      {draft.type === "match" && (
-        <PairsEditor
-          marker="③"
-          pairs={draft.config.pairs ?? []}
-          onChange={(pairs) => patch({ config: { ...draft.config, pairs } })}
-        />
-      )}
-
-      {draft.type === "crossword" && (
-        <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Filas">
-              <input
-                type="number"
-                min={1}
-                value={draft.config.crossword?.rows ?? 8}
-                onChange={(event) =>
-                  patch({
-                    config: {
-                      ...draft.config,
-                      crossword: {
-                        rows: Number(event.target.value),
-                        cols: draft.config.crossword?.cols ?? 8,
-                        entries: draft.config.crossword?.entries ?? [],
-                      },
-                    },
-                  })
-                }
-                className={fieldClass}
-              />
-            </Field>
-            <Field label="Columnas">
-              <input
-                type="number"
-                min={1}
-                value={draft.config.crossword?.cols ?? 8}
-                onChange={(event) =>
-                  patch({
-                    config: {
-                      ...draft.config,
-                      crossword: {
-                        rows: draft.config.crossword?.rows ?? 8,
-                        cols: Number(event.target.value),
-                        entries: draft.config.crossword?.entries ?? [],
-                      },
-                    },
-                  })
-                }
-                className={fieldClass}
-              />
-            </Field>
-          </div>
-          <EntriesEditor
-            marker="③"
-            entries={draft.config.crossword?.entries ?? []}
-            onChange={(entries) =>
-              patch({
-                config: {
-                  ...draft.config,
-                  crossword: {
-                    rows: draft.config.crossword?.rows ?? 8,
-                    cols: draft.config.crossword?.cols ?? 8,
-                    entries,
-                  },
-                },
-              })
-            }
-          />
-          <TextList
-            label="Palabras extra (distractores)"
-            values={draft.config.bank ?? []}
-            onChange={(bank) => patch({ config: { ...draft.config, bank } })}
-            placeholder="PALABRA"
-          />
-        </div>
-      )}
+      </div>
 
       {!initial && (
         <fieldset className="space-y-2 rounded-xl border border-line bg-surface-soft p-4">
@@ -379,16 +310,26 @@ export function ExampleForm({
         </fieldset>
       )}
 
-      <StepsEditor marker="④" steps={draft.steps} onChange={(steps) => patch({ steps })} />
+      <div
+        onFocusCapture={() => setFocusedField("steps")}
+        onBlurCapture={() => setFocusedField(null)}
+      >
+        <StepsEditor marker="④" steps={draft.steps} onChange={(steps) => patch({ steps })} />
+      </div>
 
-      <TextList
-        label="Pistas"
-        marker="⑤"
-        values={draft.hints}
-        onChange={(hints) => patch({ hints })}
-        placeholder="Pista"
-        hint="Opcional; pueden quedar vacías."
-      />
+      <div
+        onFocusCapture={() => setFocusedField("hints")}
+        onBlurCapture={() => setFocusedField(null)}
+      >
+        <TextList
+          label="Pistas"
+          marker="⑤"
+          values={draft.hints}
+          onChange={(hints) => patch({ hints })}
+          placeholder="Pista"
+          hint="Opcional; pueden quedar vacías."
+        />
+      </div>
 
       {!showPreview && previewError && (
         <p className="form-error" role="alert">
@@ -399,7 +340,7 @@ export function ExampleForm({
       {showPreview && (
         <div className="space-y-2">
           <PreviewFrame label="MLO · Ejemplo">
-            <ExamplePreview
+            <ExamplePlayerPreview
               key={`${draft.type}-${JSON.stringify(draft.config)}`}
               type={draft.type}
               title={draft.title}
@@ -409,6 +350,7 @@ export function ExampleForm({
               steps={draft.steps}
               hints={draft.hints}
               explanation={draft.explanation}
+              focusedField={focusedField}
               error={previewError}
             />
           </PreviewFrame>

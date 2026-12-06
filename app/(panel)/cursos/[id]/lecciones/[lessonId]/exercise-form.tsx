@@ -16,7 +16,9 @@ import { ContentSavedDialog } from "@/app/(panel)/content-saved-dialog";
 import type { BibliographyEntry } from "@/lib/content/bibliography";
 import { PreviewFrame } from "@/app/(panel)/preview-frame";
 
-import { EntriesEditor, Field, PairsEditor, StepsEditor, TextList, fieldClass } from "./fields";
+import { ActivityConfigEditor } from "../../../../contenido-extra/activity-config-editor";
+
+import { Field, StepsEditor, TextList, fieldClass } from "./fields";
 import { ExercisePreview } from "./preview";
 import { SampleDialog } from "./sample-dialog";
 
@@ -229,114 +231,14 @@ export function ExerciseForm({
         </Field>
       </div>
 
-      {draft.type === "order" && (
-        <TextList
-          label="Secuencia correcta"
-          marker="③"
-          values={draft.correctOrder}
-          onChange={(correctOrder) => patch({ correctOrder })}
-          placeholder="Elemento en orden"
-          hint="Escribe los elementos en el orden correcto."
-        />
-      )}
-
-      {draft.type === "fill" && (
-        <div className="space-y-4">
-          <TextList
-            label="Oraciones"
-            marker="③"
-            values={draft.config.sentences ?? []}
-            onChange={(sentences) => patch({ config: { ...draft.config, sentences } })}
-            placeholder="El {{software}} se mantiene."
-            hint="Cada espacio va entre dobles llaves: {{palabra}}."
-          />
-          <TextList
-            label="Palabras extra (distractores)"
-            values={draft.config.bank ?? []}
-            onChange={(bank) => patch({ config: { ...draft.config, bank } })}
-            placeholder="Distractor"
-            hint="Las respuestas se extraen de las oraciones; aquí van solo las palabras de más."
-          />
-        </div>
-      )}
-
-      {draft.type === "match" && (
-        <PairsEditor
-          marker="③"
-          pairs={draft.config.pairs ?? []}
-          onChange={(pairs) => patch({ config: { ...draft.config, pairs } })}
-        />
-      )}
-
-      {draft.type === "crossword" && (
-        <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Filas">
-              <input
-                type="number"
-                min={1}
-                value={draft.config.crossword?.rows ?? 8}
-                onChange={(event) =>
-                  patch({
-                    config: {
-                      ...draft.config,
-                      crossword: {
-                        rows: Number(event.target.value),
-                        cols: draft.config.crossword?.cols ?? 8,
-                        entries: draft.config.crossword?.entries ?? [],
-                      },
-                    },
-                  })
-                }
-                className={fieldClass}
-              />
-            </Field>
-            <Field label="Columnas">
-              <input
-                type="number"
-                min={1}
-                value={draft.config.crossword?.cols ?? 8}
-                onChange={(event) =>
-                  patch({
-                    config: {
-                      ...draft.config,
-                      crossword: {
-                        rows: draft.config.crossword?.rows ?? 8,
-                        cols: Number(event.target.value),
-                        entries: draft.config.crossword?.entries ?? [],
-                      },
-                    },
-                  })
-                }
-                className={fieldClass}
-              />
-            </Field>
-          </div>
-          <EntriesEditor
-            marker="③"
-            entries={draft.config.crossword?.entries ?? []}
-            onChange={(entries) =>
-              patch({
-                config: {
-                  ...draft.config,
-                  crossword: {
-                    rows: draft.config.crossword?.rows ?? 8,
-                    cols: draft.config.crossword?.cols ?? 8,
-                    entries,
-                  },
-                },
-              })
-            }
-          />
-          <TextList
-            label="Palabras extra (distractores)"
-            values={draft.config.bank ?? []}
-            onChange={(bank) => patch({ config: { ...draft.config, bank } })}
-            placeholder="PALABRA"
-            hint="Opcional; aparecen en el banco del ejemplo."
-          />
-        </div>
-      )}
+      <ActivityConfigEditor
+        type={draft.type}
+        config={draft.config}
+        order={draft.correctOrder}
+        marker="③"
+        onConfigChange={(config) => patch({ config })}
+        onOrderChange={(correctOrder) => patch({ correctOrder })}
+      />
 
       <div className="space-y-3 rounded-xl border border-line bg-surface-soft p-4">
         <label className="flex items-center gap-2 text-sm font-medium text-ink-soft">

@@ -29,6 +29,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
 
           <div className="order-2 ml-auto flex items-center gap-3 sm:order-3">
             <span className="hidden text-sm text-ink-muted sm:inline">{teacher.name}</span>
+            <span className="hidden rounded-md bg-surface-soft px-2 py-1 text-[10px] font-medium text-ink-faint ring-1 ring-line sm:inline">
+              {teacher.role === "admin" ? "Administrador" : "Maestro"}
+            </span>
             <form action={logout}>
               <button className="btn btn-secondary btn-sm">Salir</button>
             </form>

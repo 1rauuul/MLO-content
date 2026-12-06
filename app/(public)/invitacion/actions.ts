@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { createSession } from "@/lib/auth";
+import { createSession, destroySession } from "@/lib/auth";
 import { acceptTeacherInvitation } from "@/lib/teacher-accounts";
 
 export type AcceptInvitationState = { error?: string };
@@ -33,6 +33,8 @@ export async function acceptInvitation(
     return { error: ERRORS[result.error] ?? ERRORS.storage };
   }
 
+  // Una sola sesión por navegador: la advertencia de la página explica el reemplazo.
+  await destroySession();
   await createSession(result.teacherId);
   redirect("/mis-cursos");
 }

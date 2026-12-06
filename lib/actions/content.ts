@@ -155,6 +155,7 @@ export async function createUnit(
   }
 
   revalidatePath(`/cursos/${courseId}`);
+  revalidatePath("/contenido-extra");
   return { ok: true };
 }
 
@@ -340,7 +341,8 @@ export async function createTopic(
        ${title}, ${summary}, ${next.position})`;
 
   revalidatePath(`/cursos/${courseId}`);
-  return {};
+  revalidatePath("/contenido-extra");
+  return { ok: true };
 }
 
 export async function updateTopic(

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { getSession } from "@/lib/auth";
 import {
   getTeacherTokenPreview,
   isTeacherToken,
@@ -89,6 +90,9 @@ export default async function TeacherInvitationPage({
     );
   }
 
+  const session = await getSession();
+  const replacesAnotherSession = Boolean(session && session.email !== preview.email);
+
   return (
     <>
       <p className="eyebrow">Invitación de maestro</p>
@@ -96,6 +100,17 @@ export default async function TeacherInvitationPage({
       <p className="page-lead mt-2">
         Crea tu contraseña para activar tu cuenta de maestro en MLO.
       </p>
+      {replacesAnotherSession && (
+        <div className="mt-5 rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm text-ink-soft" role="alert">
+          <p className="font-medium text-ink">
+            Ya hay una sesión abierta como {session?.name}.
+          </p>
+          <p className="mt-1 text-xs leading-relaxed">
+            Al activar esta cuenta se cerrará la sesión actual. Para conservar ambos roles, abre
+            este enlace en una ventana privada.
+          </p>
+        </div>
+      )}
       <AcceptInvitationForm token={token} email={preview.email} />
     </>
   );
