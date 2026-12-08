@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MLO · Maestros",
+  title: "OAM · Maestros",
   description: "Contenido adicional para el curso de Ingeniería de Software.",
 };
 

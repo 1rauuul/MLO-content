@@ -40,7 +40,7 @@ export function CreateCourseForm() {
         <BackLink href="/mis-cursos">Mis cursos</BackLink>
         <h1 className="page-title mt-1">Crea un curso desde cero</h1>
         <p className="page-lead">
-          Define el curso que tus alumnos descargarán desde MLO. Se publica
+          Define el curso que tus alumnos descargarán desde OAM. Se publica
           automáticamente al crearlo; puedes empezar vacío o cargar el contenido base.
         </p>
       </header>
@@ -137,7 +137,7 @@ export function CreateCourseForm() {
                 <span className="min-w-0">
                   <span className="block text-sm font-medium text-ink">Icono del curso</span>
                   <span className="block truncate text-xs text-ink-muted">
-                    {selectedIcon.label} · Se verá en la tarjeta de MLO.
+                    {selectedIcon.label} · Se verá en la tarjeta de OAM.
                   </span>
                 </span>
                 <span className="ml-auto flex shrink-0 items-center gap-2 text-xs text-ink-muted">
@@ -204,15 +204,22 @@ export function CreateCourseForm() {
                   name="usesBase"
                   checked={usesBase}
                   onChange={(event) => setUsesBase(event.target.checked)}
+                  aria-describedby="course-base-help"
                   className="mt-0.5 size-4"
                 />
                 <span className="text-sm">
                   <span className="block font-medium text-ink">
-                    Cargar contenido base
+                    Incluir el contenido base
                   </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-ink-muted">
-                    Incluye el contenido base compartido como punto de partida. Si queda
-                    desactivado, el curso inicia totalmente vacío.
+                  <span
+                    id="course-base-help"
+                    className="mt-0.5 block text-xs leading-relaxed text-ink-muted"
+                  >
+                    El contenido base es el curso compartido de Ingeniería de Software que
+                    usa OAM como ejemplo. Si lo activas, tu curso parte de sus lecciones y
+                    actividades y puedes agregar contenido propio; el material base
+                    compartido no se edita desde aquí. Si lo desactivas, empiezas desde
+                    cero.
                   </span>
                 </span>
               </label>
@@ -236,7 +243,7 @@ export function CreateCourseForm() {
 
         <aside className="editor-preview-aside space-y-3">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-ink">Vista previa · MLO</h2>
+            <h2 className="text-sm font-semibold text-ink">Vista previa · OAM</h2>
             <span className="text-xs text-ink-faint">En vivo</span>
           </div>
 

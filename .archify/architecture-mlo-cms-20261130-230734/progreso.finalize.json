@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "dataflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-01T05:16:01.486Z",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.json",
+    "sha256": "e6fa9ea734245af57aeb70db1c0ebe89641de042b2ed40933e8df2c2e4eb4eef",
+    "bytes": 4846
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+    "sha256": "5ed7c14fb354bd330e562a4f7713ea26fc965f0bd171c7262f7747bcc23feb1c",
+    "bytes": 936978
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "dataflow",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\devvv\\MLO\\MLO-Ingenieria-software",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "e6fa9ea734245af57aeb70db1c0ebe89641de042b2ed40933e8df2c2e4eb4eef",
+          "bytes": 4846
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1773,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "dataflow",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\devvv\\MLO\\MLO-Ingenieria-software",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "f016f39b-f8fb-4b9a-a37f-e8f0967716f8",
+        "ok": true,
+        "command": "deliver",
+        "type": "dataflow",
+        "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.json",
+        "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+        "specification": {
+          "sha256": "e6fa9ea734245af57aeb70db1c0ebe89641de042b2ed40933e8df2c2e4eb4eef",
+          "bytes": 4846
+        },
+        "artifact": {
+          "sha256": "5ed7c14fb354bd330e562a4f7713ea26fc965f0bd171c7262f7747bcc23feb1c",
+          "bytes": 936978
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/1rauuul/MLO",
+          "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+          "references": 7
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 332,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+        "artifact": {
+          "sha256": "5ed7c14fb354bd330e562a4f7713ea26fc965f0bd171c7262f7747bcc23feb1c",
+          "bytes": 936978
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 23,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 50,
+            "minInteriorSegmentPx": 105,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "db"
+            },
+            "minimumSourceTextPx": 7,
+            "minimumProjectedTextPx": 7,
+            "semanticTextCount": 18
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "f016f39b-f8fb-4b9a-a37f-e8f0967716f8"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 720,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "f016f39b-f8fb-4b9a-a37f-e8f0967716f8",
+        "artifact": {
+          "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+          "sha256": "5ed7c14fb354bd330e562a4f7713ea26fc965f0bd171c7262f7747bcc23feb1c",
+          "bytes": 936978
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "progreso.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-01T05:16:06.208Z",
+  "durationMs": 4721,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

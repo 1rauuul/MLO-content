@@ -651,7 +651,7 @@ test("el correo de invitación incluye el enlace, el código de la clase y escap
   assert.match(content.text, /código de la clase/);
   assert.match(content.html, /Código de la clase/);
   assert.match(content.html, /Docente/);
-  assert.match(content.text, /MLO · Ingeniería de Software/);
+  assert.match(content.text, /OAM · Ingeniería de Software/);
   assert.ok(content.html.includes("&lt;Grupo &amp; Cía&gt;"));
   assert.ok(!content.html.includes("<Grupo"));
 });

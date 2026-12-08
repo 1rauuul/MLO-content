@@ -1,0 +1,2853 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-01T05:19:52.977Z",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.json",
+    "sha256": "11847bc32b2f0fccc10df1bb0661c2e1e7af9d2e4c4c9e7a6d133390f359a7e3",
+    "bytes": 73151
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.html",
+    "sha256": "0b0f22b427a4e27018a90bafe7dca3bd8cc3d532520215aecc405283d50a6c9f",
+    "bytes": 1208502
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\devvv\\MLO-content\\mlo-teachers",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "18aa8d94-b687-419f-a46e-48c92e9a1612",
+        "stage": "render",
+        "type": "erd",
+        "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.json",
+        "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.html",
+        "error": "Entity-relationship layout validation failed:\n- [clean-flow/edge-through-node] erd relationships[42] id \"class_members_student_id_students\" \"class_members\" -> \"students\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [647, 1110] -> [272, 1110] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[42] id \"class_members_student_id_students\" \"class_members\" -> \"students\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 0 [1022, 2326] -> [647, 2326] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 0 [1022, 2302] -> [812, 2302] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 0 [1022, 2562] -> [812, 2562] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[45] id \"course_access_student_id_students\" \"course_access\" -> \"students\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [647, 1134] -> [272, 1134] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"units\" (unrelated to this relationship) on segment 2 [470, 1023] -> [470, 336] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"topics\" (unrelated to this relationship) on segment 2 [470, 1023] -> [470, 336] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"lessons\" (unrelated to this relationship) on segment 0 [482, 1710] -> [482, 1023] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"media\" (unrelated to this relationship) on segment 0 [482, 1710] -> [482, 1023] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"units\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"topics\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"media\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"releases_v3\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"class_releases_v3\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+        "diagnostics": [
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[42] id \"class_members_student_id_students\" \"class_members\" -> \"students\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [647, 1110] -> [272, 1110] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 42,
+              "id": "class_members_student_id_students",
+              "from": "class_members",
+              "to": "students"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "lessons",
+              "segmentIndex": 2,
+              "from": [
+                647,
+                1110
+              ],
+              "to": [
+                272,
+                1110
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[42] id \"class_members_student_id_students\" \"class_members\" -> \"students\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 0 [1022, 2326] -> [647, 2326] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 42,
+              "id": "class_members_student_id_students",
+              "from": "class_members",
+              "to": "students"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "student_auth_attempts",
+              "segmentIndex": 0,
+              "from": [
+                1022,
+                2326
+              ],
+              "to": [
+                647,
+                2326
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "examples",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluations",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "questions",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluation_exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "question_bank",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "auth_rate_limits",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2302
+              ],
+              "to": [
+                812,
+                248
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 0 [1022, 2302] -> [812, 2302] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 43,
+              "id": "class_members_course_id_courses",
+              "from": "class_members",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "student_auth_attempts",
+              "segmentIndex": 0,
+              "from": [
+                1022,
+                2302
+              ],
+              "to": [
+                812,
+                2302
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "examples",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluations",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "questions",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluation_exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "question_bank",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "auth_rate_limits",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "student_auth_attempts",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2562
+              ],
+              "to": [
+                812,
+                272
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 0 [1022, 2562] -> [812, 2562] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 44,
+              "id": "course_access_course_id_courses",
+              "from": "course_access",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "schema_migrations",
+              "segmentIndex": 0,
+              "from": [
+                1022,
+                2562
+              ],
+              "to": [
+                812,
+                2562
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[45] id \"course_access_student_id_students\" \"course_access\" -> \"students\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [647, 1134] -> [272, 1134] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 45,
+              "id": "course_access_student_id_students",
+              "from": "course_access",
+              "to": "students"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "lessons",
+              "segmentIndex": 2,
+              "from": [
+                647,
+                1134
+              ],
+              "to": [
+                272,
+                1134
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "examples",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluations",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "questions",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluation_exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "question_bank",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "auth_rate_limits",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "student_auth_attempts",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 48,
+              "id": "class_invitations_course_id_courses",
+              "from": "class_invitations",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "schema_migrations",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                2912
+              ],
+              "to": [
+                812,
+                296
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluations",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "questions",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "evaluation_exercises",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "question_bank",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "auth_rate_limits",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "student_auth_attempts",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 51,
+              "id": "class_content_changes_topic_id_topics",
+              "from": "class_content_changes",
+              "to": "topics"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "schema_migrations",
+              "segmentIndex": 1,
+              "from": [
+                812,
+                3148
+              ],
+              "to": [
+                812,
+                902
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"units\" (unrelated to this relationship) on segment 2 [470, 1023] -> [470, 336] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 57,
+              "id": "releases_v3_course_id_courses",
+              "from": "releases_v3",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "units",
+              "segmentIndex": 2,
+              "from": [
+                470,
+                1023
+              ],
+              "to": [
+                470,
+                336
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"topics\" (unrelated to this relationship) on segment 2 [470, 1023] -> [470, 336] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 57,
+              "id": "releases_v3_course_id_courses",
+              "from": "releases_v3",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "topics",
+              "segmentIndex": 2,
+              "from": [
+                470,
+                1023
+              ],
+              "to": [
+                470,
+                336
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"lessons\" (unrelated to this relationship) on segment 0 [482, 1710] -> [482, 1023] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 57,
+              "id": "releases_v3_course_id_courses",
+              "from": "releases_v3",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "lessons",
+              "segmentIndex": 0,
+              "from": [
+                482,
+                1710
+              ],
+              "to": [
+                482,
+                1023
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"media\" (unrelated to this relationship) on segment 0 [482, 1710] -> [482, 1023] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 57,
+              "id": "releases_v3_course_id_courses",
+              "from": "releases_v3",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "media",
+              "segmentIndex": 0,
+              "from": [
+                482,
+                1710
+              ],
+              "to": [
+                482,
+                1023
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"units\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 61,
+              "id": "releases_course_id_courses",
+              "from": "releases",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "units",
+              "segmentIndex": 2,
+              "from": [
+                498,
+                2222
+              ],
+              "to": [
+                498,
+                16
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"topics\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 61,
+              "id": "releases_course_id_courses",
+              "from": "releases",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "topics",
+              "segmentIndex": 2,
+              "from": [
+                498,
+                2222
+              ],
+              "to": [
+                498,
+                16
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 61,
+              "id": "releases_course_id_courses",
+              "from": "releases",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "lessons",
+              "segmentIndex": 2,
+              "from": [
+                498,
+                2222
+              ],
+              "to": [
+                498,
+                16
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"media\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 61,
+              "id": "releases_course_id_courses",
+              "from": "releases",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "media",
+              "segmentIndex": 2,
+              "from": [
+                498,
+                2222
+              ],
+              "to": [
+                498,
+                16
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"releases_v3\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 61,
+              "id": "releases_course_id_courses",
+              "from": "releases",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "releases_v3",
+              "segmentIndex": 2,
+              "from": [
+                498,
+                2222
+              ],
+              "to": [
+                498,
+                16
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"class_releases_v3\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 61,
+              "id": "releases_course_id_courses",
+              "from": "releases",
+              "to": "courses"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "class_releases_v3",
+              "segmentIndex": 2,
+              "from": [
+                498,
+                2222
+              ],
+              "to": [
+                498,
+                16
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[42] id \"class_members_student_id_students\" \"class_members\" -> \"students\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [647, 1110] -> [272, 1110] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 42,
+        "id": "class_members_student_id_students",
+        "from": "class_members",
+        "to": "students"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "lessons",
+        "segmentIndex": 2,
+        "from": [
+          647,
+          1110
+        ],
+        "to": [
+          272,
+          1110
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[42] id \"class_members_student_id_students\" \"class_members\" -> \"students\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 0 [1022, 2326] -> [647, 2326] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 42,
+        "id": "class_members_student_id_students",
+        "from": "class_members",
+        "to": "students"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "student_auth_attempts",
+        "segmentIndex": 0,
+        "from": [
+          1022,
+          2326
+        ],
+        "to": [
+          647,
+          2326
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "examples",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluations",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "questions",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluation_exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "question_bank",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2302] -> [812, 248] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "auth_rate_limits",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2302
+        ],
+        "to": [
+          812,
+          248
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[43] id \"class_members_course_id_courses\" \"class_members\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 0 [1022, 2302] -> [812, 2302] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 43,
+        "id": "class_members_course_id_courses",
+        "from": "class_members",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "student_auth_attempts",
+        "segmentIndex": 0,
+        "from": [
+          1022,
+          2302
+        ],
+        "to": [
+          812,
+          2302
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "examples",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluations",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "questions",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluation_exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "question_bank",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "auth_rate_limits",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 2562] -> [812, 272] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "student_auth_attempts",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2562
+        ],
+        "to": [
+          812,
+          272
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[44] id \"course_access_course_id_courses\" \"course_access\" -> \"courses\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 0 [1022, 2562] -> [812, 2562] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 44,
+        "id": "course_access_course_id_courses",
+        "from": "course_access",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "schema_migrations",
+        "segmentIndex": 0,
+        "from": [
+          1022,
+          2562
+        ],
+        "to": [
+          812,
+          2562
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[45] id \"course_access_student_id_students\" \"course_access\" -> \"students\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [647, 1134] -> [272, 1134] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 45,
+        "id": "course_access_student_id_students",
+        "from": "course_access",
+        "to": "students"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "lessons",
+        "segmentIndex": 2,
+        "from": [
+          647,
+          1134
+        ],
+        "to": [
+          272,
+          1134
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"examples\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "examples",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"exercises\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluations",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "questions",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluation_exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "question_bank",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "auth_rate_limits",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "student_auth_attempts",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[48] id \"class_invitations_course_id_courses\" \"class_invitations\" -> \"courses\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 1 [812, 2912] -> [812, 296] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 48,
+        "id": "class_invitations_course_id_courses",
+        "from": "class_invitations",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "schema_migrations",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          2912
+        ],
+        "to": [
+          812,
+          296
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"evaluations\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluations",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"questions\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "questions",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"evaluation_exercises\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "evaluation_exercises",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"question_bank\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "question_bank",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"auth_rate_limits\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "auth_rate_limits",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"student_auth_attempts\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "student_auth_attempts",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[51] id \"class_content_changes_topic_id_topics\" \"class_content_changes\" -> \"topics\" crosses entity \"schema_migrations\" (unrelated to this relationship) on segment 1 [812, 3148] -> [812, 902] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 51,
+        "id": "class_content_changes_topic_id_topics",
+        "from": "class_content_changes",
+        "to": "topics"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "schema_migrations",
+        "segmentIndex": 1,
+        "from": [
+          812,
+          3148
+        ],
+        "to": [
+          812,
+          902
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"units\" (unrelated to this relationship) on segment 2 [470, 1023] -> [470, 336] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 57,
+        "id": "releases_v3_course_id_courses",
+        "from": "releases_v3",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "units",
+        "segmentIndex": 2,
+        "from": [
+          470,
+          1023
+        ],
+        "to": [
+          470,
+          336
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"topics\" (unrelated to this relationship) on segment 2 [470, 1023] -> [470, 336] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 57,
+        "id": "releases_v3_course_id_courses",
+        "from": "releases_v3",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "topics",
+        "segmentIndex": 2,
+        "from": [
+          470,
+          1023
+        ],
+        "to": [
+          470,
+          336
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"lessons\" (unrelated to this relationship) on segment 0 [482, 1710] -> [482, 1023] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 57,
+        "id": "releases_v3_course_id_courses",
+        "from": "releases_v3",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "lessons",
+        "segmentIndex": 0,
+        "from": [
+          482,
+          1710
+        ],
+        "to": [
+          482,
+          1023
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[57] id \"releases_v3_course_id_courses\" \"releases_v3\" -> \"courses\" crosses entity \"media\" (unrelated to this relationship) on segment 0 [482, 1710] -> [482, 1023] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 57,
+        "id": "releases_v3_course_id_courses",
+        "from": "releases_v3",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "media",
+        "segmentIndex": 0,
+        "from": [
+          482,
+          1710
+        ],
+        "to": [
+          482,
+          1023
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"units\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 61,
+        "id": "releases_course_id_courses",
+        "from": "releases",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "units",
+        "segmentIndex": 2,
+        "from": [
+          498,
+          2222
+        ],
+        "to": [
+          498,
+          16
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"topics\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 61,
+        "id": "releases_course_id_courses",
+        "from": "releases",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "topics",
+        "segmentIndex": 2,
+        "from": [
+          498,
+          2222
+        ],
+        "to": [
+          498,
+          16
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"lessons\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 61,
+        "id": "releases_course_id_courses",
+        "from": "releases",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "lessons",
+        "segmentIndex": 2,
+        "from": [
+          498,
+          2222
+        ],
+        "to": [
+          498,
+          16
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"media\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 61,
+        "id": "releases_course_id_courses",
+        "from": "releases",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "media",
+        "segmentIndex": 2,
+        "from": [
+          498,
+          2222
+        ],
+        "to": [
+          498,
+          16
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"releases_v3\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 61,
+        "id": "releases_course_id_courses",
+        "from": "releases",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "releases_v3",
+        "segmentIndex": 2,
+        "from": [
+          498,
+          2222
+        ],
+        "to": [
+          498,
+          16
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[61] id \"releases_course_id_courses\" \"releases\" -> \"courses\" crosses entity \"class_releases_v3\" (unrelated to this relationship) on segment 2 [498, 2222] -> [498, 16] (2px clearance) — if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 61,
+        "id": "releases_course_id_courses",
+        "from": "releases",
+        "to": "courses"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "class_releases_v3",
+        "segmentIndex": 2,
+        "from": [
+          498,
+          2222
+        ],
+        "to": [
+          498,
+          16
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "if the authored toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms-review-2\\db-cms.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms-review-2\\db-cms.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-01T05:19:56.172Z",
+  "durationMs": 3194,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

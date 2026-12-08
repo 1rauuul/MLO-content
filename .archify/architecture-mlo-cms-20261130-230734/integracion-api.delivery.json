@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a4009a7b-f3b2-4271-a7a9-7e9da73aa660",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\integracion-api.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\integracion-api.html",
+  "specification": {
+    "sha256": "bcfdcfb2f0ad4b8302002ac581106a4049414b2fba7621e6257e725493492d16",
+    "bytes": 5086
+  },
+  "artifact": {
+    "sha256": "30e5c3d88245580502b653499b2d5025f4543c6e190e8f6e7dff03c83fbfe703",
+    "bytes": 940686
+  }
+}

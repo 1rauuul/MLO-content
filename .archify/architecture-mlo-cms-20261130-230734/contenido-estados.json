@@ -1,0 +1,220 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "MLO · ciclo de actualización del contenido",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/contenido-estados.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO.git",
+      "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec"
+    }
+  },
+  "mainPath": [
+    "local",
+    "checking",
+    "staged",
+    "applying",
+    "current"
+  ],
+  "states": [
+    {
+      "id": "local",
+      "type": "start",
+      "label": "Copia local",
+      "sublabel": "Arranque sin esperar red",
+      "sources": [
+        {
+          "path": "src/shared/services/db/database.ts",
+          "line": 59,
+          "end_line": 80
+        }
+      ]
+    },
+    {
+      "id": "checking",
+      "type": "active",
+      "label": "Comprobando",
+      "sublabel": "Solo hybrid + API URL",
+      "sources": [
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 117,
+          "end_line": 150
+        }
+      ]
+    },
+    {
+      "id": "staged",
+      "type": "waiting",
+      "label": "Disponible",
+      "sublabel": "Cambio en caché",
+      "sources": [
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 77,
+          "end_line": 114
+        },
+        {
+          "path": "src/shared/services/content/remote/applyStagedContent.ts",
+          "line": 19,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "applying",
+      "type": "active",
+      "label": "Aplicando",
+      "sublabel": "Primero curso, luego grupo",
+      "sources": [
+        {
+          "path": "src/shared/services/content/remote/applyStagedContent.ts",
+          "line": 10,
+          "end_line": 16
+        },
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 152,
+          "end_line": 179
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "type": "success",
+      "label": "Vigente",
+      "sublabel": "applied_hash actualizado",
+      "sources": [
+        {
+          "path": "src/shared/services/content/applyV3Content.ts",
+          "line": 519,
+          "end_line": 536
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "type": "waiting",
+      "label": "Diferida",
+      "sublabel": "Actividad en curso",
+      "sources": [
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 152,
+          "end_line": 159
+        },
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 210,
+          "end_line": 215
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "type": "waiting",
+      "label": "Conservar copia",
+      "sublabel": "Error de red o validación",
+      "sources": [
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 88,
+          "end_line": 112
+        },
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 168,
+          "end_line": 178
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "local_checking",
+      "from": "local",
+      "to": "checking",
+      "label": "hybrid + URL"
+    },
+    {
+      "id": "checking_staged",
+      "from": "checking",
+      "to": "staged",
+      "label": "Hay cambios"
+    },
+    {
+      "id": "staged_applying",
+      "from": "staged",
+      "to": "applying",
+      "label": "Confirma; libre"
+    },
+    {
+      "id": "applying_current",
+      "from": "applying",
+      "to": "current",
+      "label": "Éxito"
+    },
+    {
+      "id": "checking_current",
+      "from": "checking",
+      "to": "current",
+      "label": "Igual / inicial"
+    },
+    {
+      "id": "staged_blocked",
+      "from": "staged",
+      "to": "blocked",
+      "label": "Confirma; bloqueado"
+    },
+    {
+      "id": "blocked_applying",
+      "from": "blocked",
+      "to": "applying",
+      "label": "Se libera"
+    },
+    {
+      "id": "checking_retry",
+      "from": "checking",
+      "to": "retry",
+      "label": "Error al consultar"
+    },
+    {
+      "id": "applying_retry",
+      "from": "applying",
+      "to": "retry",
+      "label": "Error al aplicar"
+    },
+    {
+      "id": "retry_checking",
+      "from": "retry",
+      "to": "checking",
+      "label": "Reintentar"
+    },
+    {
+      "id": "current_checking",
+      "from": "current",
+      "to": "checking",
+      "label": "Revisar de nuevo"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Estados derivados del código",
+      "items": [
+        "Esta vista abstrae checking, updateAvailable, applying, blocked y las hashes; no es una tabla de estados persistente.",
+        "La primera descarga no es una actualización pendiente. Los errores preservan lo ya aplicado; no se promete atomicidad entre todos los cursos y grupos."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dos relojes distintos",
+      "items": [
+        "Contenido se revisa cada hora con la app activa. Progreso usa su propio proveedor y frecuencia de un minuto.",
+        "En local o sin URL, checkNow termina sin red. Una actividad puede diferir la aplicación hasta que se libere el bloqueo."
+      ]
+    }
+  ]
+}

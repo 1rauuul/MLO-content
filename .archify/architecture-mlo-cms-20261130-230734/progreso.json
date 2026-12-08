@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "MLO · progreso local, respaldo y restauración",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/progreso.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO.git",
+      "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec"
+    }
+  },
+  "stages": [
+    {
+      "label": "Trabajo local"
+    },
+    {
+      "label": "Respaldo"
+    },
+    {
+      "label": "Transporte remoto"
+    },
+    {
+      "label": "Restauración"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "db",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Progreso por cuenta",
+      "sources": [
+        {
+          "path": "src/features/profile/model/backupRepository.ts",
+          "line": 73,
+          "end_line": 100
+        }
+      ],
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "snapshot",
+      "type": "backend",
+      "label": "Snapshot v5",
+      "sublabel": "Perfil de progreso exportable",
+      "sources": [
+        {
+          "path": "src/features/auth/model/accountRestore.ts",
+          "line": 105,
+          "end_line": 118
+        }
+      ],
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "remote",
+      "type": "external",
+      "label": "CMS · API v3",
+      "sublabel": "/students/me/progress",
+      "sources": [
+        {
+          "path": "src/shared/services/content/studentProgress.ts",
+          "line": 24,
+          "end_line": 55
+        }
+      ],
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "restore",
+      "type": "backend",
+      "label": "Validar respaldo",
+      "sublabel": "Identidad + contenido previo",
+      "sources": [
+        {
+          "path": "src/features/auth/model/accountRestore.ts",
+          "line": 37,
+          "end_line": 101
+        },
+        {
+          "path": "src/shared/services/content/studentProgress.ts",
+          "line": 31,
+          "end_line": 40
+        }
+      ],
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "session",
+      "type": "database",
+      "label": "remote_session",
+      "sublabel": "Hash y estado de sincronía",
+      "sources": [
+        {
+          "path": "src/features/auth/model/accountRestore.ts",
+          "line": 109,
+          "end_line": 117
+        }
+      ],
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "applied",
+      "type": "database",
+      "label": "SQLite restaurado",
+      "sublabel": "Progreso reemplazado por cuenta",
+      "sources": [
+        {
+          "path": "src/features/auth/model/accountRestore.ts",
+          "line": 78,
+          "end_line": 101
+        }
+      ],
+      "stage": 3,
+      "row": 1
+    }
+  ],
+  "flows": [
+    {
+      "id": "db_snapshot",
+      "from": "db",
+      "to": "snapshot",
+      "label": "Datos locales"
+    },
+    {
+      "id": "snapshot_remote",
+      "from": "snapshot",
+      "to": "remote",
+      "label": "PUT · si cambió"
+    },
+    {
+      "id": "remote_restore",
+      "from": "remote",
+      "to": "restore",
+      "label": "GET · respaldo"
+    },
+    {
+      "id": "restore_applied",
+      "from": "restore",
+      "to": "applied",
+      "label": "Reemplaza datos"
+    },
+    {
+      "id": "remote_session",
+      "from": "remote",
+      "to": "session",
+      "label": "updatedAt"
+    },
+    {
+      "id": "snapshot_session",
+      "from": "snapshot",
+      "to": "session",
+      "label": "Fingerprint"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Subida selectiva",
+      "items": [
+        "Con sesión vinculada y token, se sube si cambia el fingerprint y existe progreso o una sincronización previa. Un equipo vacío nuevo no sobrescribe la nube.",
+        "Se reintenta en primer plano, al pasar a background y cada minuto mientras la app está activa."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Orden de restauración",
+      "items": [
+        "Primero descarga membresías y contenido para que existan las lecciones. Después valida la identidad del respaldo y reemplaza progreso de esa cuenta.",
+        "Si hay cambios locales pendientes y forceRemote es falso, se elige subirlos. Con forceRemote puede prevalecer la copia remota."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Persistencia del lado CMS",
+      "items": [
+        "El CMS guarda el respaldo como JSONB en student_progress, ligado a students.external_key. No replica cada tabla SQLite en PostgreSQL.",
+        "Evidencia del productor: MLO-content/lib/student-progress.ts:41–58; consulta también el ERD del CMS."
+      ]
+    }
+  ]
+}

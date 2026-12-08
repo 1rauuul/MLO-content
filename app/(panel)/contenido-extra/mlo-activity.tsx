@@ -238,6 +238,7 @@ export function MloExerciseActivity({
   hints = [],
   markers,
   eyebrow,
+  hideHeader = false,
 }: {
   type: ExerciseType;
   prompt: string;
@@ -248,6 +249,7 @@ export function MloExerciseActivity({
   hints?: string[];
   markers?: MloActivityMarkers;
   eyebrow?: string;
+  hideHeader?: boolean;
 }) {
   if (type === "order") {
     return (
@@ -259,6 +261,7 @@ export function MloExerciseActivity({
         hints={hints}
         markers={markers}
         eyebrow={eyebrow}
+        hideHeader={hideHeader}
       />
     );
   }
@@ -273,6 +276,7 @@ export function MloExerciseActivity({
         hints={hints}
         markers={markers}
         eyebrow={eyebrow}
+        hideHeader={hideHeader}
       />
     );
   }
@@ -287,6 +291,7 @@ export function MloExerciseActivity({
         hints={hints}
         markers={markers}
         eyebrow={eyebrow}
+        hideHeader={hideHeader}
       />
     );
   }
@@ -300,6 +305,7 @@ export function MloExerciseActivity({
       hints={hints}
       markers={markers}
       eyebrow={eyebrow}
+      hideHeader={hideHeader}
     />
   );
 }
@@ -312,6 +318,7 @@ function MloOrderActivity({
   hints = [],
   markers,
   eyebrow,
+  hideHeader = false,
 }: {
   prompt: string;
   instructions: string;
@@ -320,6 +327,7 @@ function MloOrderActivity({
   hints?: string[];
   markers?: MloActivityMarkers;
   eyebrow?: string;
+  hideHeader?: boolean;
 }) {
   const [order, setOrder] = useState(() =>
     correctOrder.length > 1 ? [...correctOrder].reverse() : correctOrder,
@@ -339,12 +347,14 @@ function MloOrderActivity({
 
   return (
     <div className="space-y-4">
-      <ActivityHeader
-        eyebrow={eyebrow ?? "EJERCICIO · ORDENA"}
-        title={prompt || "Ejercicio de ordenar"}
-        instructions={instructions || DEFAULT_INSTRUCTIONS.order}
-        markers={markers}
-      />
+      {!hideHeader && (
+        <ActivityHeader
+          eyebrow={eyebrow ?? "EJERCICIO · ORDENA"}
+          title={prompt || "Ejercicio de ordenar"}
+          instructions={instructions || DEFAULT_INSTRUCTIONS.order}
+          markers={markers}
+        />
+      )}
 
       {order.length === 0 ? (
         <EmptyActivity text="Agrega al menos dos elementos para ver la actividad." />
@@ -445,6 +455,7 @@ function MloFillActivity({
   hints = [],
   markers,
   eyebrow,
+  hideHeader = false,
 }: {
   prompt: string;
   instructions: string;
@@ -453,6 +464,7 @@ function MloFillActivity({
   hints?: string[];
   markers?: MloActivityMarkers;
   eyebrow?: string;
+  hideHeader?: boolean;
 }) {
   const sentences = config.sentences ?? [];
   const holes = fillHoles(sentences);
@@ -500,12 +512,14 @@ function MloFillActivity({
 
   return (
     <div className="space-y-4">
-      <ActivityHeader
-        eyebrow={eyebrow ?? "EJERCICIO · COMPLETA"}
-        title={prompt || "Ejercicio para completar"}
-        instructions={instructions || DEFAULT_INSTRUCTIONS.fill}
-        markers={markers}
-      />
+      {!hideHeader && (
+        <ActivityHeader
+          eyebrow={eyebrow ?? "EJERCICIO · COMPLETA"}
+          title={prompt || "Ejercicio para completar"}
+          instructions={instructions || DEFAULT_INSTRUCTIONS.fill}
+          markers={markers}
+        />
+      )}
 
       {sentences.length === 0 ? (
         <EmptyActivity text="Agrega al menos una oración con espacios {{…}}." />
@@ -619,6 +633,7 @@ function MloMatchActivity({
   hints = [],
   markers,
   eyebrow,
+  hideHeader = false,
 }: {
   prompt: string;
   instructions: string;
@@ -627,6 +642,7 @@ function MloMatchActivity({
   hints?: string[];
   markers?: MloActivityMarkers;
   eyebrow?: string;
+  hideHeader?: boolean;
 }) {
   const pairs = config.pairs ?? [];
   const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
@@ -652,12 +668,14 @@ function MloMatchActivity({
 
   return (
     <div className="space-y-4">
-      <ActivityHeader
-        eyebrow={eyebrow ?? "EJERCICIO · ENLAZA"}
-        title={prompt || "Ejercicio para relacionar"}
-        instructions={instructions || DEFAULT_INSTRUCTIONS.match}
-        markers={markers}
-      />
+      {!hideHeader && (
+        <ActivityHeader
+          eyebrow={eyebrow ?? "EJERCICIO · ENLAZA"}
+          title={prompt || "Ejercicio para relacionar"}
+          instructions={instructions || DEFAULT_INSTRUCTIONS.match}
+          markers={markers}
+        />
+      )}
 
       {pairs.length === 0 ? (
         <EmptyActivity text="Agrega al menos dos pares para ver la actividad." />
@@ -789,6 +807,7 @@ function MloCrosswordActivity({
   hints = [],
   markers,
   eyebrow,
+  hideHeader = false,
 }: {
   prompt: string;
   instructions: string;
@@ -797,6 +816,7 @@ function MloCrosswordActivity({
   hints?: string[];
   markers?: MloActivityMarkers;
   eyebrow?: string;
+  hideHeader?: boolean;
 }) {
   const solution = crosswordSolution(config);
   const entries = config.crossword?.entries ?? [];
@@ -807,12 +827,14 @@ function MloCrosswordActivity({
   if (!solution) {
     return (
       <div className="space-y-4">
-        <ActivityHeader
-          eyebrow={eyebrow ?? "EJERCICIO · CRUCIGRAMA"}
-          title={prompt || "Ejercicio de crucigrama"}
-          instructions={instructions || DEFAULT_INSTRUCTIONS.crossword}
-          markers={markers}
-        />
+        {!hideHeader && (
+          <ActivityHeader
+            eyebrow={eyebrow ?? "EJERCICIO · CRUCIGRAMA"}
+            title={prompt || "Ejercicio de crucigrama"}
+            instructions={instructions || DEFAULT_INSTRUCTIONS.crossword}
+            markers={markers}
+          />
+        )}
         <EmptyActivity text="Completa la cuadrícula del crucigrama para verlo aquí." />
       </div>
     );
@@ -845,12 +867,14 @@ function MloCrosswordActivity({
 
   return (
     <div className="space-y-4">
-      <ActivityHeader
-        eyebrow={eyebrow ?? "EJERCICIO · CRUCIGRAMA"}
-        title={prompt || "Ejercicio de crucigrama"}
-        instructions={instructions || DEFAULT_INSTRUCTIONS.crossword}
-        markers={markers}
-      />
+      {!hideHeader && (
+        <ActivityHeader
+          eyebrow={eyebrow ?? "EJERCICIO · CRUCIGRAMA"}
+          title={prompt || "Ejercicio de crucigrama"}
+          instructions={instructions || DEFAULT_INSTRUCTIONS.crossword}
+          markers={markers}
+        />
+      )}
 
       <div className="mx-auto grid w-full max-w-[300px] gap-px" style={{ gridTemplateColumns: `repeat(${solution.cols}, minmax(0, 1fr))` }}>
         {Array.from({ length: solution.rows * solution.cols }, (_, index) => {

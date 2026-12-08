@@ -58,17 +58,17 @@ export function studentRecoveryEmailContent(input: {
   const expires = formatExpiry(input.expiresAt);
 
   return {
-    subject: "Recupera tu contraseña de MLO",
+    subject: "Recupera tu contraseña de OAM",
     text: [
       `Hola, ${username}:`,
       ``,
-      `Tu código para restablecer la contraseña de MLO es: ${input.code}`,
+      `Tu código para restablecer la contraseña de OAM es: ${input.code}`,
       ``,
       `Vence el ${expires}.`,
       `Tu usuario es ${username}.`,
       `Si no solicitaste este cambio, ignora este correo.`,
       ``,
-      `MLO · Ingeniería de Software`,
+      `OAM · Ingeniería de Software`,
     ].join("\n"),
     html: `<!doctype html>
 <html lang="es">
@@ -85,7 +85,7 @@ export function studentRecoveryEmailContent(input: {
         <td align="center" style="padding:32px 16px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
             <tr>
-              <td style="padding:0 4px 14px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">MLO</td>
+              <td style="padding:0 4px 14px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">OAM</td>
             </tr>
             <tr>
               <td style="background:#ffffff;border:1px solid #e4e8ee;border-radius:14px;padding:32px;font-family:Arial,Helvetica,sans-serif;">
@@ -98,7 +98,7 @@ export function studentRecoveryEmailContent(input: {
               </td>
             </tr>
             <tr>
-              <td style="padding:20px 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#667085;text-align:center;">MLO · Ingeniería de Software</td>
+              <td style="padding:20px 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#667085;text-align:center;">OAM · Ingeniería de Software</td>
             </tr>
           </table>
         </td>

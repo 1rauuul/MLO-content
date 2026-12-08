@@ -162,7 +162,7 @@ test("dos solicitudes concurrentes de alumno envían un solo correo", async () =
   assert.equal(rows.length, 1, "debe quedar un único código enviado");
 
   const match = sent[0].text.match(
-    /código para restablecer la contraseña de MLO es: (\d{6})/,
+    /código para restablecer la contraseña de OAM es: (\d{6})/,
   );
   assert.ok(match, "el correo debe contener el código");
   const code = match[1];

@@ -233,13 +233,14 @@ export function ExampleForm({
           onBlurCapture={() => setFocusedField(null)}
         >
           <Field
-            label="Consigna"
+            label="Indicación para el alumno"
             marker="②"
-            hint="Se muestra en la fase 2, debajo del título."
+            hint="Es la indicación específica de esta actividad. Se muestra en la fase 2, debajo del título, antes de la instrucción genérica."
           >
             <input
               value={draft.prompt}
               onChange={(event) => patch({ prompt: event.target.value })}
+              placeholder="Ej. Ordena los pasos del procedimiento"
               className={fieldClass}
             />
           </Field>
@@ -339,7 +340,7 @@ export function ExampleForm({
 
       {showPreview && (
         <div className="space-y-2">
-          <PreviewFrame label="MLO · Ejemplo">
+          <PreviewFrame label="OAM · Ejemplo">
             <ExamplePlayerPreview
               key={`${draft.type}-${JSON.stringify(draft.config)}`}
               type={draft.type}

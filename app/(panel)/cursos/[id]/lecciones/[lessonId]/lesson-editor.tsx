@@ -104,14 +104,14 @@ export function LessonEditor({
           )}
           {state.ok && (
             <p className="form-ok" role="status">
-              Cambios guardados. Publica el grupo para actualizar MLO.
+              Cambios guardados. Publica el grupo para actualizar OAM.
             </p>
           )}
         </div>
       </form>
 
       <aside className="editor-preview-aside">
-        <PreviewFrame label="MLO · Lección">
+        <PreviewFrame label="OAM · Lección">
           <LessonReadingPreview
             title={draft.title}
             eyebrow={lesson.eyebrow}

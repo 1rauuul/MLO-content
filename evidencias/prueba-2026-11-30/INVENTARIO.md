@@ -396,3 +396,18 @@ La carga original se ejecutó con las acciones del CMS, pero no se capturó el i
 | `BD/BD-ESTUDIO-05-evaluacion-composicion.png`, `UI/UI-ESTUDIO-05-evaluacion-composicion.png` | Composición de evaluación con 14 preguntas del banco, 8 ejercicios y revisión |
 
 Estas capturas prueban el flujo de alta desde `/contenido-extra` y la vista previa, pero **no son el momento exacto de guardado** del contenido ya cargado. El CMS no ofrece borrado de lecciones y solo permite revocar invitaciones; rehacer el alta completa desde la UI requeriría decidir antes qué hacer con el contenido actual para no duplicarlo.
+
+## 16. Pruebas automatizadas (2026-12-02)
+
+Se ejecutaron las suites automatizadas de ambos proyectos. La evidencia completa está en `../test-automatizados-2026-12-01/`.
+
+| Proyecto | Comando | Resultado |
+|---|---|---|
+| CMS | `npm test` | 205/205 pruebas |
+| CMS | `npx tsc --noEmit` | exit 0 |
+| CMS | `npm run lint` | exit 0 |
+| MLO | `npm test -- --runInBand` | 95 suites / 652 pruebas |
+| MLO | `npx tsc --noEmit` | exit 0 |
+| MLO | `npm run lint` | exit 0 |
+
+No se ejecutaron `test:db` ni E2E del CMS. Los logs íntegros están en `../test-automatizados-2026-12-01/cms/` y `../test-automatizados-2026-12-01/mlo/`; las capturas, en `../test-automatizados-2026-12-01/capturas/`. El capítulo 4 del reporte aún cita 59 suites / 383 pruebas: este corte es 95 / 652.

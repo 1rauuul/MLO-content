@@ -11,7 +11,7 @@ export function ReferencesEditor({ entries, onChange, collapsible = true }: {
   const id = useId();
   const fields = <div className="bibliography-fields">
     <input type="hidden" name="bibliography" value={JSON.stringify(entries)} />
-    <p className="hint">Pega cada referencia bibliográfica completa en un campo. MLO mostrará el texto tal como lo escribas. Puedes añadirlas o corregirlas después.</p>
+    <p className="hint">Pega cada referencia bibliográfica completa en un campo. OAM mostrará el texto tal como lo escribas. Puedes añadirlas o corregirlas después.</p>
     {entries.map((entry, index) => <div key={index} className="bibliography-entry">
       <label className="field-label" htmlFor={`${id}-${index}`}>
         Referencia {index + 1}

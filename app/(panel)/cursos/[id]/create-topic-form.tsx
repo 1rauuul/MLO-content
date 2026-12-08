@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
 
 import { createTopic, type ActionResult } from "@/lib/actions/content";
 
@@ -14,14 +14,19 @@ export function CreateTopicForm({
   onCreated?: () => void;
 }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(createTopic, {});
+  const formRef = useRef<HTMLFormElement>(null);
   const errorId = `topic-form-error-${unitId}`;
 
   useEffect(() => {
-    if (state.ok) onCreated?.();
+    if (!state.ok) return;
+    formRef.current?.reset();
+    formRef.current?.querySelector<HTMLInputElement>('input[name="title"]')?.focus();
+    onCreated?.();
   }, [state, onCreated]);
 
   return (
     <form
+      ref={formRef}
       action={action}
       className="mt-4 grid w-full max-w-3xl gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_auto] sm:items-end"
     >
@@ -53,6 +58,16 @@ export function CreateTopicForm({
         <p id={errorId} className="form-error w-full" role="alert">
           {state.error}
         </p>
+      )}
+      {state.ok && (
+        <div
+          className="w-full rounded-lg border border-positive/30 bg-positive/5 px-3 py-2 text-sm text-positive"
+          role="status"
+          aria-live="polite"
+        >
+          <strong className="font-semibold">Subtema creado.</strong> Ya puedes agregar
+          contenido.
+        </div>
       )}
     </form>
   );

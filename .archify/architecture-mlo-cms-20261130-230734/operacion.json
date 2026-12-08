@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Operación · CMS, servicios y dispositivo MLO",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/operacion.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Navegador docente",
+      "sublabel": "Sesión por cookie HttpOnly",
+      "sources": [
+        {
+          "path": "lib/auth.ts",
+          "line": 17,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "CMS · Next.js",
+      "sublabel": "Servidor y rutas de API",
+      "sources": [
+        {
+          "path": "lib/db.ts",
+          "line": 10,
+          "end_line": 25
+        },
+        {
+          "path": "app/api/mlo/v3/courses/route.ts",
+          "line": 1,
+          "end_line": 31
+        }
+      ],
+      "href": "arquitectura.html"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Supabase PostgreSQL",
+      "sublabel": "Pooler SQL · TLS",
+      "sources": [
+        {
+          "path": "lib/db.ts",
+          "line": 12,
+          "end_line": 25
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 1,
+          "end_line": 7
+        }
+      ],
+      "href": "db-cms.html"
+    },
+    {
+      "id": "mail",
+      "type": "cloud",
+      "label": "Proveedor de correo",
+      "sublabel": "Resend · si está configurado",
+      "sources": [
+        {
+          "path": "lib/email.ts",
+          "line": 24,
+          "end_line": 28
+        },
+        {
+          "path": "lib/email.ts",
+          "line": 40,
+          "end_line": 74
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "external",
+      "label": "Dispositivo MLO",
+      "sublabel": "Cliente móvil del CMS",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 1,
+          "end_line": 6
+        }
+      ],
+      "href": "mlo-mvvm.html"
+    },
+    {
+      "id": "images",
+      "type": "backend",
+      "label": "Medios del CMS",
+      "sublabel": "Imágenes guardadas como bytea",
+      "sources": [
+        {
+          "path": "app/api/media/[id]/route.ts",
+          "line": 25,
+          "end_line": 37
+        },
+        {
+          "path": "supabase/migrations/20261117000000_media.sql",
+          "line": 3,
+          "end_line": 12
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser_server",
+      "from": "browser",
+      "to": "server",
+      "label": "HTTP + cookie"
+    },
+    {
+      "id": "server_db",
+      "from": "server",
+      "to": "db",
+      "label": "postgres · TLS"
+    },
+    {
+      "id": "server_mail",
+      "from": "server",
+      "to": "mail",
+      "label": "Credenciales configuradas",
+      "variant": "dashed"
+    },
+    {
+      "id": "app_server",
+      "from": "app",
+      "to": "server",
+      "label": "HTTP API · hybrid"
+    },
+    {
+      "id": "app_images",
+      "from": "app",
+      "to": "images",
+      "label": "GET URL firmada"
+    },
+    {
+      "id": "images_db",
+      "from": "images",
+      "to": "db",
+      "label": "Consulta media"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Topología implementada",
+      "items": [
+        "El servidor usa postgres.js directo al pooler: no se ha inferido un cliente Supabase Auth ni acceso de MLO a PostgreSQL.",
+        "RLS habilitada sin políticas públicas; la aplicación conecta con el rol de servidor descrito en la migración inicial."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Configuración móvil verificada",
+      "items": [
+        "MLO/eas.json configura preview y production en hybrid con el CMS en Vercel; el modo local es el valor por defecto en código.",
+        "No se verificó la disponibilidad de un despliegue real. Esta vista representa dependencias de ejecución, no un inventario de infraestructura en vivo."
+      ]
+    }
+  ]
+}

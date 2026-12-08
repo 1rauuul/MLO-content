@@ -68,7 +68,7 @@ export async function POST(request: Request) {
   if (rawExternalKey) {
     return errorResponse(
       "external_key_not_allowed",
-      "Actualiza MLO para vincular una cuenta antigua con un código.",
+      "Actualiza OAM para vincular una cuenta antigua con un código.",
       400,
     );
   }

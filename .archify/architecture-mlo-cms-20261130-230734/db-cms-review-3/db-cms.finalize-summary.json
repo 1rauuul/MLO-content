@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.json",
+    "sha256": "99c3e45a6563a65ba553486a82ac6efda2d017b330b2568eb01302dd71b8c59b",
+    "bytes": 73151
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.html",
+    "sha256": "b06138f9d3b5f8eec6d0995758d33e68c9b6b49c870068af7d683e0e71150e48",
+    "bytes": 1208712
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms-review-3\\db-cms.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms-review-3\\db-cms.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms-review-3\\db-cms.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+    "count": 94
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 16176,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 32,
+      "routesOverSuggestedStretch": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "topics_course_id_courses",
+            "from": "topics",
+            "to": "courses",
+            "label": "",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1.075,
+          "directCorridorBlockers": [
+            {
+              "id": "units",
+              "label": "units",
+              "box": [
+                362,
+                398,
+                240,
+                236
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "lessons_course_id_courses",
+            "from": "lessons",
+            "to": "courses",
+            "label": "",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "bends": 4,
+          "stretch": 1.304,
+          "directCorridorBlockers": [
+            {
+              "id": "units",
+              "label": "units",
+              "box": [
+                362,
+                398,
+                240,
+                236
+              ]
+            },
+            {
+              "id": "topics",
+              "label": "topics",
+              "box": [
+                362,
+                756,
+                240,
+                196
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "lessons_unit_id_units",
+            "from": "lessons",
+            "to": "units",
+            "label": "",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 3,
+          "stretch": 1.073,
+          "directCorridorBlockers": [
+            {
+              "id": "topics",
+              "label": "topics",
+              "box": [
+                362,
+                756,
+                240,
+                196
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "evaluations_course_id_courses",
+            "from": "evaluations",
+            "to": "courses",
+            "label": "",
+            "collectionIndex": 17,
+            "artifactIndex": 18
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "questions_course_id_courses",
+            "from": "questions",
+            "to": "courses",
+            "label": "",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "bends": 3,
+          "stretch": 1.037
+        },
+        {
+          "relationship": {
+            "id": "evaluation_exercises_exercise_id_exercises",
+            "from": "evaluation_exercises",
+            "to": "exercises",
+            "label": "",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "bends": 4,
+          "stretch": 1.361,
+          "directCorridorBlockers": [
+            {
+              "id": "evaluations",
+              "label": "evaluations",
+              "box": [
+                692,
+                756,
+                240,
+                256
+              ]
+            },
+            {
+              "id": "questions",
+              "label": "questions",
+              "box": [
+                692,
+                1054,
+                240,
+                296
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "content_references_course_id_courses",
+            "from": "content_references",
+            "to": "courses",
+            "label": "",
+            "collectionIndex": 27,
+            "artifactIndex": 28
+          },
+          "bends": 4,
+          "stretch": 1.369
+        },
+        {
+          "relationship": {
+            "id": "lesson_references_lesson_id_lessons",
+            "from": "lesson_references",
+            "to": "lessons",
+            "label": "",
+            "collectionIndex": 28,
+            "artifactIndex": 29
+          },
+          "bends": 3,
+          "stretch": 1.036
+        }
+      ],
+      "truncated": true
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

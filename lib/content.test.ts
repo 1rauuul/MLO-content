@@ -100,6 +100,7 @@ test("requiere contenido de lectura además de subtítulos", () => {
   const result = parseBlocks(JSON.stringify([{ type: "h", text: "Solo un encabezado" }]));
 
   assert.deepEqual(result, {
-    error: "Agrega al menos un párrafo, una lista, una tabla, una imagen o un video.",
+    error:
+      "El contenido solo tiene títulos. Agrega al menos un párrafo, una lista, una tabla, una imagen o un video.",
   });
 });

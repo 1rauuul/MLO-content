@@ -1,5 +1,10 @@
 # Modelo de base de datos
 
+> **Documento histórico.** Se conserva como referencia de la evolución del esquema,
+> pero algunas secciones anteriores al modelo de subtemas y releases v3 ya no
+> describen el estado actual. Para la entrega usa
+> [`docs/base-de-datos.md`](docs/base-de-datos.md).
+
 Fuente de verdad: `supabase/migrations/` (aplicar en orden).
 PostgreSQL de Supabase. La app conecta con el rol `postgres` (salta RLS); la API pública
 (`anon`) no puede leer ni escribir: todas las tablas tienen RLS activado y **sin políticas**.

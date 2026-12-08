@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f01c8712-4e0b-436f-a061-97549d2e3320",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.html",
+  "specification": {
+    "sha256": "c9eb2927faf0f0bfdc64662237fbb10105ac6d64ff99d812597f32c055823538",
+    "bytes": 6996
+  },
+  "artifact": {
+    "sha256": "5b22608dd1dfbf266dc6f9aeda360915d7f040d75075dd8cf07650d38732dbd0",
+    "bytes": 944977
+  }
+}

@@ -203,7 +203,10 @@ export function parseBlocks(raw: string): { blocks: ContentBlock[] } | { error: 
   }
 
   if (!blocks.some((block) => block.type !== "h")) {
-    return { error: "Agrega al menos un párrafo, una lista, una tabla, una imagen o un video." };
+    return {
+      error:
+        "El contenido solo tiene títulos. Agrega al menos un párrafo, una lista, una tabla, una imagen o un video.",
+    };
   }
 
   return { blocks };

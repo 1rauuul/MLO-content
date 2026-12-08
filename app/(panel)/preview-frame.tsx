@@ -1,6 +1,6 @@
 export function PreviewFrame({
   children,
-  label = "MLO",
+  label = "OAM",
 }: {
   children: React.ReactNode;
   label?: string;

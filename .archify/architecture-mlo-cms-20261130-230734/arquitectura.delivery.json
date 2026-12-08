@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "11078e39-903d-42aa-acc2-6710f60ed785",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\arquitectura.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\arquitectura.html",
+  "specification": {
+    "sha256": "db0b8ef81d9d36a3c8a1a55672d0f47950daa811ba8da07829e12173fa5eded3",
+    "bytes": 7276
+  },
+  "artifact": {
+    "sha256": "46fcbf73802bb0f0bfbdce9c552254fc5a1d2dd632d95a725db3f2c4c57addf2",
+    "bytes": 958337
+  }
+}

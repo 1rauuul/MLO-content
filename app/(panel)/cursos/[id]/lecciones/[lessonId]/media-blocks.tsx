@@ -55,9 +55,10 @@ export function htmlFromMediaBlock(block: ImageBlock | VideoBlock): string {
 export function mediaBlockFromFigure(figure: HTMLElement): ImageBlock | VideoBlock | null {
   if (figure.dataset.block === "image") {
     const { mediaId, mime } = figure.dataset;
-    const width = Number(figure.dataset.width);
-    const height = Number(figure.dataset.height);
-    const alt = figure.dataset.alt?.trim() ?? "";
+    const image = figure.querySelector("img");
+    const width = Number(figure.dataset.width || image?.naturalWidth || 0);
+    const height = Number(figure.dataset.height || image?.naturalHeight || 0);
+    const alt = (figure.dataset.alt || image?.alt || "").trim();
     if (
       !mediaId ||
       !isImageMime(mime) ||

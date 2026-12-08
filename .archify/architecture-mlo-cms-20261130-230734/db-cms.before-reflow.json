@@ -1,0 +1,3085 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "DB del CMS · PostgreSQL",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/db-cms.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 42
+  },
+  "entities": [
+    {
+      "id": "teachers",
+      "label": "teachers",
+      "tag": "Identidad docente",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "password_hash",
+          "type": "text"
+        },
+        {
+          "name": "role",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "activated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 9,
+          "end_line": 16
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 148,
+          "end_line": 148
+        },
+        {
+          "path": "supabase/migrations/20261125000000_teacher_invitations.sql",
+          "line": 9,
+          "end_line": 10
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "label": "sessions",
+      "tag": "Identidad docente",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "token_hash",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "teacher_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 18,
+          "end_line": 23
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 149,
+          "end_line": 149
+        }
+      ]
+    },
+    {
+      "id": "teacher_tokens",
+      "label": "teacher_tokens",
+      "tag": "Identidad docente",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "teacher_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "teachers.id"
+        },
+        {
+          "name": "purpose",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "token_hash",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "used_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "sent_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "delivery_error",
+          "type": "text"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261125000000_teacher_invitations.sql",
+          "line": 12,
+          "end_line": 29
+        },
+        {
+          "path": "supabase/migrations/20261125000000_teacher_invitations.sql",
+          "line": 37,
+          "end_line": 37
+        }
+      ]
+    },
+    {
+      "id": "courses",
+      "label": "courses",
+      "tag": "Catálogo editorial",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "is_base",
+          "type": "boolean",
+          "key": "uk"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "uses_base",
+          "type": "boolean"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "is_group",
+          "type": "boolean"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "level",
+          "type": "text"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "icon",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 26,
+          "end_line": 36
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 150,
+          "end_line": 150
+        },
+        {
+          "path": "supabase/migrations/20261127000000_course_icon.sql",
+          "line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "label": "units",
+      "tag": "Catálogo editorial",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "number",
+          "type": "integer"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "difficulty",
+          "type": "text"
+        },
+        {
+          "name": "color",
+          "type": "text"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 39,
+          "end_line": 51
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 151,
+          "end_line": 151
+        },
+        {
+          "path": "supabase/migrations/20261111000003_course_archive_and_unit_colors.sql",
+          "line": 11,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "label": "topics",
+      "tag": "Catálogo editorial",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "units.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "summary",
+          "type": "text"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000001_x03_topics.sql",
+          "line": 5,
+          "end_line": 15
+        },
+        {
+          "path": "supabase/migrations/20261106000001_x03_topics.sql",
+          "line": 19,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "lessons",
+      "label": "lessons",
+      "tag": "Catálogo editorial",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "unit_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "units.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "code",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "eyebrow",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "type": "text"
+        },
+        {
+          "name": "code_sample",
+          "type": "text"
+        },
+        {
+          "name": "context_title",
+          "type": "text"
+        },
+        {
+          "name": "context_body",
+          "type": "text"
+        },
+        {
+          "name": "synthesis",
+          "type": "jsonb"
+        },
+        {
+          "name": "content",
+          "type": "jsonb"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "topic_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "topics.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 54,
+          "end_line": 71
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 152,
+          "end_line": 152
+        },
+        {
+          "path": "supabase/migrations/20261106000001_x03_topics.sql",
+          "line": 56,
+          "end_line": 56
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "media",
+      "tag": "Catálogo editorial",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "mime",
+          "type": "text"
+        },
+        {
+          "name": "bytes",
+          "type": "bytea"
+        },
+        {
+          "name": "byte_size",
+          "type": "integer"
+        },
+        {
+          "name": "sha256",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261117000000_media.sql",
+          "line": 3,
+          "end_line": 13
+        },
+        {
+          "path": "supabase/migrations/20261117000001_media_rls.sql",
+          "line": 3,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "label": "examples",
+      "tag": "Actividades",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "courses.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "lessons.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "prompt",
+          "type": "text"
+        },
+        {
+          "name": "config",
+          "type": "jsonb"
+        },
+        {
+          "name": "steps",
+          "type": "jsonb"
+        },
+        {
+          "name": "hints",
+          "type": "jsonb"
+        },
+        {
+          "name": "explanation",
+          "type": "text"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "topic_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "topics.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000001_examples.sql",
+          "line": 4,
+          "end_line": 18
+        },
+        {
+          "path": "supabase/migrations/20261027000001_examples.sql",
+          "line": 21,
+          "end_line": 21
+        },
+        {
+          "path": "supabase/migrations/20261111000001_topic_direct_activities.sql",
+          "line": 4,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "id": "exercises",
+      "label": "exercises",
+      "tag": "Actividades",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "courses.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "lessons.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "prompt",
+          "type": "text"
+        },
+        {
+          "name": "instructions",
+          "type": "text"
+        },
+        {
+          "name": "correct_order",
+          "type": "jsonb"
+        },
+        {
+          "name": "config",
+          "type": "jsonb"
+        },
+        {
+          "name": "explanation",
+          "type": "text"
+        },
+        {
+          "name": "example",
+          "type": "jsonb"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "topic_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "topics.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 88,
+          "end_line": 102
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 154,
+          "end_line": 154
+        },
+        {
+          "path": "supabase/migrations/20261111000001_topic_direct_activities.sql",
+          "line": 3,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "evaluations",
+      "label": "evaluations",
+      "tag": "Actividades",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "lessons.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "question_count",
+          "type": "integer"
+        },
+        {
+          "name": "exercise_count",
+          "type": "integer"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "topic_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "topics.id"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 74,
+          "end_line": 86
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 153,
+          "end_line": 153
+        },
+        {
+          "path": "supabase/migrations/20261111000001_topic_direct_activities.sql",
+          "line": 5,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "label": "questions",
+      "tag": "Actividades",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "courses.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "lessons.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "prompt",
+          "type": "text"
+        },
+        {
+          "name": "options",
+          "type": "jsonb"
+        },
+        {
+          "name": "answer",
+          "type": "integer"
+        },
+        {
+          "name": "config",
+          "type": "jsonb"
+        },
+        {
+          "name": "explanation",
+          "type": "text"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "evaluation_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "evaluations.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 105,
+          "end_line": 118
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 155,
+          "end_line": 155
+        },
+        {
+          "path": "supabase/migrations/20261111000001_topic_direct_activities.sql",
+          "line": 6,
+          "end_line": 6
+        }
+      ]
+    },
+    {
+      "id": "evaluation_exercises",
+      "label": "evaluation_exercises",
+      "tag": "Actividades",
+      "row": 4,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "evaluation_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "evaluations.id"
+        },
+        {
+          "name": "exercise_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "exercises.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000001_x03_topics.sql",
+          "line": 79,
+          "end_line": 83
+        },
+        {
+          "path": "supabase/migrations/20261106000001_x03_topics.sql",
+          "line": 100,
+          "end_line": 100
+        }
+      ]
+    },
+    {
+      "id": "question_bank",
+      "label": "question_bank",
+      "tag": "Actividades",
+      "row": 5,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "teacher_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "topic_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "topics.id"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "prompt",
+          "type": "text"
+        },
+        {
+          "name": "options",
+          "type": "jsonb"
+        },
+        {
+          "name": "answer",
+          "type": "integer"
+        },
+        {
+          "name": "config",
+          "type": "jsonb"
+        },
+        {
+          "name": "explanation",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261130000000_question_bank.sql",
+          "line": 2,
+          "end_line": 13
+        },
+        {
+          "path": "supabase/migrations/20261130000000_question_bank.sql",
+          "line": 15,
+          "end_line": 15
+        }
+      ]
+    },
+    {
+      "id": "content_references",
+      "label": "content_references",
+      "tag": "Bibliografía",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "content_id",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "authors",
+          "type": "jsonb"
+        },
+        {
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "edition",
+          "type": "text"
+        },
+        {
+          "name": "doi",
+          "type": "text"
+        },
+        {
+          "name": "url",
+          "type": "text"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "citation_text",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 5,
+          "end_line": 18
+        },
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 21,
+          "end_line": 21
+        },
+        {
+          "path": "supabase/migrations/20261130000001_bibliography_citations.sql",
+          "line": 2,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "id": "lesson_references",
+      "label": "lesson_references",
+      "tag": "Bibliografía",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "lessons.id"
+        },
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "content_references.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 24,
+          "end_line": 28
+        },
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 54,
+          "end_line": 54
+        }
+      ]
+    },
+    {
+      "id": "example_references",
+      "label": "example_references",
+      "tag": "Bibliografía",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "example_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "examples.id"
+        },
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "content_references.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 48,
+          "end_line": 52
+        },
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 58,
+          "end_line": 58
+        }
+      ]
+    },
+    {
+      "id": "exercise_references",
+      "label": "exercise_references",
+      "tag": "Bibliografía",
+      "row": 3,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "exercise_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "exercises.id"
+        },
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "content_references.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 42,
+          "end_line": 46
+        },
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 57,
+          "end_line": 57
+        }
+      ]
+    },
+    {
+      "id": "evaluation_references",
+      "label": "evaluation_references",
+      "tag": "Bibliografía",
+      "row": 4,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "evaluation_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "evaluations.id"
+        },
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "content_references.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 30,
+          "end_line": 34
+        },
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 55,
+          "end_line": 55
+        }
+      ]
+    },
+    {
+      "id": "question_references",
+      "label": "question_references",
+      "tag": "Bibliografía",
+      "row": 5,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "question_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "questions.id"
+        },
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "content_references.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 36,
+          "end_line": 40
+        },
+        {
+          "path": "supabase/migrations/20261106000004_x05_references.sql",
+          "line": 56,
+          "end_line": 56
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "label": "classes",
+      "tag": "Grupos y acceso",
+      "row": 0,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "teacher_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "join_code",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "courses.id"
+        },
+        {
+          "name": "content_course_id",
+          "type": "uuid",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "capacity",
+          "type": "integer"
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 5,
+          "end_line": 12
+        },
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 65,
+          "end_line": 65
+        },
+        {
+          "path": "supabase/migrations/20261106000003_x04_groups.sql",
+          "line": 19,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "class_members",
+      "label": "class_members",
+      "tag": "Grupos y acceso",
+      "row": 1,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "class_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "classes.id"
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk",
+            "uk"
+          ],
+          "references": "students.id"
+        },
+        {
+          "name": "joined_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 25,
+          "end_line": 30
+        },
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 67,
+          "end_line": 67
+        },
+        {
+          "path": "supabase/migrations/20261106000003_x04_groups.sql",
+          "line": 29,
+          "end_line": 29
+        }
+      ]
+    },
+    {
+      "id": "course_access",
+      "label": "course_access",
+      "tag": "Grupos y acceso",
+      "row": 2,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "students.id"
+        },
+        {
+          "name": "granted_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "granted_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000000_x02_courses_access_v3.sql",
+          "line": 25,
+          "end_line": 31
+        },
+        {
+          "path": "supabase/migrations/20261106000000_x02_courses_access_v3.sql",
+          "line": 34,
+          "end_line": 34
+        }
+      ]
+    },
+    {
+      "id": "class_invitations",
+      "label": "class_invitations",
+      "tag": "Grupos y acceso",
+      "row": 3,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "class_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "classes.id"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "courses.id"
+        },
+        {
+          "name": "email",
+          "type": "text"
+        },
+        {
+          "name": "token_hash",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "used_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "attempt_count",
+          "type": "integer"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "sent_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "delivery_error",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000005_x07_invitations.sql",
+          "line": 4,
+          "end_line": 28
+        },
+        {
+          "path": "supabase/migrations/20261106000005_x07_invitations.sql",
+          "line": 35,
+          "end_line": 35
+        },
+        {
+          "path": "supabase/migrations/20261116000000_invitation_delivery_rate.sql",
+          "line": 7,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "class_content_changes",
+      "label": "class_content_changes",
+      "tag": "Grupos y acceso",
+      "row": 4,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "class_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "classes.id"
+        },
+        {
+          "name": "topic_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "topics.id"
+        },
+        {
+          "name": "changed_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261118000000_class_content_changes.sql",
+          "line": 3,
+          "end_line": 8
+        },
+        {
+          "path": "supabase/migrations/20261118000001_class_content_changes_rls.sql",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "students",
+      "label": "students",
+      "tag": "Alumnado",
+      "row": 0,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "external_key",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 15,
+          "end_line": 23
+        },
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 66,
+          "end_line": 66
+        }
+      ]
+    },
+    {
+      "id": "student_accounts",
+      "label": "student_accounts",
+      "tag": "Alumnado",
+      "row": 1,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "students.id"
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "password_hash",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "key": "uk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261124000000_student_accounts.sql",
+          "line": 5,
+          "end_line": 11
+        },
+        {
+          "path": "supabase/migrations/20261124000000_student_accounts.sql",
+          "line": 29,
+          "end_line": 29
+        },
+        {
+          "path": "supabase/migrations/20261125000001_student_emails_recovery.sql",
+          "line": 5,
+          "end_line": 7
+        }
+      ]
+    },
+    {
+      "id": "student_sessions",
+      "label": "student_sessions",
+      "tag": "Alumnado",
+      "row": 2,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "token_hash",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "students.id"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261124000000_student_accounts.sql",
+          "line": 13,
+          "end_line": 18
+        },
+        {
+          "path": "supabase/migrations/20261124000000_student_accounts.sql",
+          "line": 30,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "student_progress",
+      "label": "student_progress",
+      "tag": "Alumnado",
+      "row": 3,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "students.id"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261118000003_student_progress.sql",
+          "line": 5,
+          "end_line": 9
+        },
+        {
+          "path": "supabase/migrations/20261118000003_student_progress.sql",
+          "line": 11,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "student_password_resets",
+      "label": "student_password_resets",
+      "tag": "Alumnado",
+      "row": 4,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "students.id"
+        },
+        {
+          "name": "code_hash",
+          "type": "text"
+        },
+        {
+          "name": "attempts",
+          "type": "integer"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "used_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "sent_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261125000001_student_emails_recovery.sql",
+          "line": 13,
+          "end_line": 24
+        },
+        {
+          "path": "supabase/migrations/20261125000001_student_emails_recovery.sql",
+          "line": 29,
+          "end_line": 29
+        },
+        {
+          "path": "supabase/migrations/20261125000005_recovery_delivery.sql",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "student_link_codes",
+      "label": "student_link_codes",
+      "tag": "Alumnado",
+      "row": 5,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "student_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "students.id"
+        },
+        {
+          "name": "code_hash",
+          "type": "text"
+        },
+        {
+          "name": "attempts",
+          "type": "integer"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "used_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261125000003_student_link_codes.sql",
+          "line": 5,
+          "end_line": 15
+        },
+        {
+          "path": "supabase/migrations/20261125000003_student_link_codes.sql",
+          "line": 23,
+          "end_line": 23
+        }
+      ]
+    },
+    {
+      "id": "releases_v3",
+      "label": "releases_v3",
+      "tag": "Publicación e historial",
+      "row": 0,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "key": "uk"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "published_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "snapshot",
+          "type": "jsonb"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000000_x02_courses_access_v3.sql",
+          "line": 45,
+          "end_line": 54
+        },
+        {
+          "path": "supabase/migrations/20261106000000_x02_courses_access_v3.sql",
+          "line": 57,
+          "end_line": 57
+        }
+      ]
+    },
+    {
+      "id": "class_releases_v3",
+      "label": "class_releases_v3",
+      "tag": "Publicación e historial",
+      "row": 1,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "class_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "classes.id"
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "key": "uk"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "published_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "snapshot",
+          "type": "jsonb"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261106000003_x04_groups.sql",
+          "line": 53,
+          "end_line": 62
+        },
+        {
+          "path": "supabase/migrations/20261106000003_x04_groups.sql",
+          "line": 65,
+          "end_line": 65
+        }
+      ]
+    },
+    {
+      "id": "releases",
+      "label": "releases",
+      "tag": "Publicación e historial",
+      "row": 2,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "course_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "courses.id"
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "key": "uk"
+        },
+        {
+          "name": "schema_version",
+          "type": "integer"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "published_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        },
+        {
+          "name": "snapshot",
+          "type": "jsonb"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 134,
+          "end_line": 145
+        },
+        {
+          "path": "supabase/migrations/20261027000000_init.sql",
+          "line": 157,
+          "end_line": 157
+        }
+      ]
+    },
+    {
+      "id": "class_releases",
+      "label": "class_releases",
+      "tag": "Publicación e historial",
+      "row": 3,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "class_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "classes.id"
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "key": "uk"
+        },
+        {
+          "name": "schema_version",
+          "type": "integer"
+        },
+        {
+          "name": "content_hash",
+          "type": "text"
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "published_by",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "snapshot",
+          "type": "jsonb"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 52,
+          "end_line": 62
+        },
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 70,
+          "end_line": 70
+        }
+      ]
+    },
+    {
+      "id": "lesson_extras",
+      "label": "lesson_extras",
+      "tag": "Publicación e historial",
+      "row": 4,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "teacher_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "teachers.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "uuid",
+          "key": "fk",
+          "references": "lessons.id"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 33,
+          "end_line": 41
+        },
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 68,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "extra_classes",
+      "label": "extra_classes",
+      "tag": "Publicación e historial",
+      "row": 5,
+      "col": 6,
+      "attributes": [
+        {
+          "name": "extra_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "lesson_extras.id"
+        },
+        {
+          "name": "class_id",
+          "type": "uuid",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "classes.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 45,
+          "end_line": 49
+        },
+        {
+          "path": "supabase/migrations/20261027000004_classes.sql",
+          "line": 69,
+          "end_line": 69
+        }
+      ]
+    },
+    {
+      "id": "auth_rate_limits",
+      "label": "auth_rate_limits",
+      "tag": "Operación",
+      "row": 0,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigserial",
+          "key": "pk"
+        },
+        {
+          "name": "scope",
+          "type": "text"
+        },
+        {
+          "name": "key",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261125000002_auth_rate_limits.sql",
+          "line": 5,
+          "end_line": 10
+        },
+        {
+          "path": "supabase/migrations/20261125000002_auth_rate_limits.sql",
+          "line": 15,
+          "end_line": 15
+        },
+        {
+          "path": "supabase/migrations/20261125000006_auth_rate_limits_class_join.sql",
+          "line": 2,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "student_auth_attempts",
+      "label": "student_auth_attempts",
+      "tag": "Operación",
+      "row": 1,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigserial",
+          "key": "pk"
+        },
+        {
+          "name": "username",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261124000000_student_accounts.sql",
+          "line": 22,
+          "end_line": 26
+        },
+        {
+          "path": "supabase/migrations/20261124000000_student_accounts.sql",
+          "line": 31,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "schema_migrations",
+      "label": "schema_migrations",
+      "tag": "Operación",
+      "row": 2,
+      "col": 7,
+      "attributes": [
+        {
+          "name": "filename",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "supabase/migrations/20261126000000_schema_migrations.sql",
+          "line": 2,
+          "end_line": 5
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "sessions_teacher_id_teachers",
+      "from": "sessions",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "teacher_tokens_teacher_id_teachers",
+      "from": "teacher_tokens",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "teacher_tokens_created_by_teachers",
+      "from": "teacher_tokens",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "courses_owner_id_teachers",
+      "from": "courses",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "units_course_id_courses",
+      "from": "units",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "topics_course_id_courses",
+      "from": "topics",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "topics_unit_id_units",
+      "from": "topics",
+      "to": "units",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "lessons_course_id_courses",
+      "from": "lessons",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "lessons_unit_id_units",
+      "from": "lessons",
+      "to": "units",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "lessons_topic_id_topics",
+      "from": "lessons",
+      "to": "topics",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "media_created_by_teachers",
+      "from": "media",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "examples_course_id_courses",
+      "from": "examples",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "examples_lesson_id_lessons",
+      "from": "examples",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "examples_topic_id_topics",
+      "from": "examples",
+      "to": "topics",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "exercises_course_id_courses",
+      "from": "exercises",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "exercises_lesson_id_lessons",
+      "from": "exercises",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "exercises_topic_id_topics",
+      "from": "exercises",
+      "to": "topics",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluations_course_id_courses",
+      "from": "evaluations",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluations_lesson_id_lessons",
+      "from": "evaluations",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "evaluations_topic_id_topics",
+      "from": "evaluations",
+      "to": "topics",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "questions_course_id_courses",
+      "from": "questions",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "questions_lesson_id_lessons",
+      "from": "questions",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "questions_evaluation_id_evaluations",
+      "from": "questions",
+      "to": "evaluations",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluation_exercises_evaluation_id_evaluations",
+      "from": "evaluation_exercises",
+      "to": "evaluations",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "evaluation_exercises_exercise_id_exercises",
+      "from": "evaluation_exercises",
+      "to": "exercises",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "question_bank_teacher_id_teachers",
+      "from": "question_bank",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "question_bank_topic_id_topics",
+      "from": "question_bank",
+      "to": "topics",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "content_references_course_id_courses",
+      "from": "content_references",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "lesson_references_lesson_id_lessons",
+      "from": "lesson_references",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "lesson_references_reference_id_content_references",
+      "from": "lesson_references",
+      "to": "content_references",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "example_references_example_id_examples",
+      "from": "example_references",
+      "to": "examples",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "example_references_reference_id_content_references",
+      "from": "example_references",
+      "to": "content_references",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "exercise_references_exercise_id_exercises",
+      "from": "exercise_references",
+      "to": "exercises",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "exercise_references_reference_id_content_references",
+      "from": "exercise_references",
+      "to": "content_references",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "evaluation_references_evaluation_id_evaluations",
+      "from": "evaluation_references",
+      "to": "evaluations",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "evaluation_references_reference_id_content_references",
+      "from": "evaluation_references",
+      "to": "content_references",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "question_references_question_id_questions",
+      "from": "question_references",
+      "to": "questions",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "question_references_reference_id_content_references",
+      "from": "question_references",
+      "to": "content_references",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "classes_teacher_id_teachers",
+      "from": "classes",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "classes_course_id_courses",
+      "from": "classes",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "classes_content_course_id_courses",
+      "from": "classes",
+      "to": "courses",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "class_members_class_id_classes",
+      "from": "class_members",
+      "to": "classes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "class_members_student_id_students",
+      "from": "class_members",
+      "to": "students",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "class_members_course_id_courses",
+      "from": "class_members",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "course_access_course_id_courses",
+      "from": "course_access",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "course_access_student_id_students",
+      "from": "course_access",
+      "to": "students",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "course_access_granted_by_teachers",
+      "from": "course_access",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "class_invitations_class_id_classes",
+      "from": "class_invitations",
+      "to": "classes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "class_invitations_course_id_courses",
+      "from": "class_invitations",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "class_invitations_created_by_teachers",
+      "from": "class_invitations",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "class_content_changes_class_id_classes",
+      "from": "class_content_changes",
+      "to": "classes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "class_content_changes_topic_id_topics",
+      "from": "class_content_changes",
+      "to": "topics",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "student_accounts_student_id_students",
+      "from": "student_accounts",
+      "to": "students",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "student_sessions_student_id_students",
+      "from": "student_sessions",
+      "to": "students",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "student_progress_student_id_students",
+      "from": "student_progress",
+      "to": "students",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "student_password_resets_student_id_students",
+      "from": "student_password_resets",
+      "to": "students",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "student_link_codes_student_id_students",
+      "from": "student_link_codes",
+      "to": "students",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "releases_v3_course_id_courses",
+      "from": "releases_v3",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "releases_v3_published_by_teachers",
+      "from": "releases_v3",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "class_releases_v3_class_id_classes",
+      "from": "class_releases_v3",
+      "to": "classes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "class_releases_v3_published_by_teachers",
+      "from": "class_releases_v3",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "releases_course_id_courses",
+      "from": "releases",
+      "to": "courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "releases_published_by_teachers",
+      "from": "releases",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "class_releases_class_id_classes",
+      "from": "class_releases",
+      "to": "classes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "class_releases_published_by_teachers",
+      "from": "class_releases",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": true,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "lesson_extras_teacher_id_teachers",
+      "from": "lesson_extras",
+      "to": "teachers",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false,
+      "toSide": "top"
+    },
+    {
+      "id": "lesson_extras_lesson_id_lessons",
+      "from": "lesson_extras",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "extra_classes_extra_id_lesson_extras",
+      "from": "extra_classes",
+      "to": "lesson_extras",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "extra_classes_class_id_classes",
+      "from": "extra_classes",
+      "to": "classes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lectura del modelo físico",
+      "items": [
+        "Se muestran todas las tablas y columnas declaradas en la revisión indicada; no se consultó una base remota.",
+        "Las líneas son solo FOREIGN KEY declaradas. Un sufijo _id sin REFERENCES no crea una relación SQL."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Claves e integridad",
+      "items": [
+        "PK y FK pueden compartir columna. UK también marca columnas que participan en claves compuestas o índices únicos parciales; no implica unicidad individual.",
+        "Los extremos opcionales reflejan nulabilidad; una fila padre puede tener cero dependientes. Las reglas completas quedan en schema-inventory.json."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Historial que sí existe",
+      "items": [
+        "releases y class_releases son tablas físicas conservadas de v2; la API móvil pública expone v3.",
+        "groups fue eliminada por una migración. class_members implementa la membresía; classes tiene curso padre y curso interno de contenido."
+      ]
+    }
+  ]
+}

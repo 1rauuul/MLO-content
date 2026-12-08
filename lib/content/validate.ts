@@ -152,6 +152,7 @@ function parseCrossword(raw: unknown, opts: Options): Parsed<ExerciseConfig> {
 
   const entries: NonNullable<ExerciseConfig["crossword"]>["entries"] = [];
   const letters = new Map<string, string>();
+  const directions = new Map<string, Set<"across" | "down">>();
 
   for (const item of raw.entries) {
     if (!isRecord(item)) return { error: "Una entrada tiene formato inválido." };
@@ -186,9 +187,19 @@ function parseCrossword(raw: unknown, opts: Options): Parsed<ExerciseConfig> {
       const letter = word[offset];
       const existing = letters.get(key);
       if (existing !== undefined && existing !== letter) {
-        return { error: `${word} choca en el cruce ${cellRow}-${cellCol}.` };
+        const row = cellRow + 1;
+        const col = cellCol + 1;
+        const overlaps = directions.get(key)?.has(direction);
+        return {
+          error: overlaps
+            ? `${word} se superpone con otra palabra en la fila ${row}, columna ${col}.`
+            : `${word} no coincide en el cruce fila ${row}, columna ${col}; revisa la letra o cambia la posición.`,
+        };
       }
       letters.set(key, letter);
+      const cellDirections = directions.get(key) ?? new Set<"across" | "down">();
+      cellDirections.add(direction);
+      directions.set(key, cellDirections);
     }
 
     entries.push({ word, clue, row, col, direction });

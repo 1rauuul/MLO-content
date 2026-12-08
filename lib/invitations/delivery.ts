@@ -37,26 +37,26 @@ export function invitationEmailContent(email: InvitationEmail): {
   const link = escapeHtml(email.link);
   const classCode = escapeHtml(email.classCode);
   const expires = formatExpiry(email.expiresAt);
-  const preheader = `${email.teacherName} te invitó a ${email.className} en MLO. Vence el ${expires}.`;
+  const preheader = `${email.teacherName} te invitó a ${email.className} en OAM. Vence el ${expires}.`;
 
   return {
     subject: `Invitación a ${email.className}`,
     text: [
       `Hola,`,
       ``,
-      `${email.teacherName} te invitó al grupo "${email.className}" del curso "${email.courseTitle}" en MLO.`,
+      `${email.teacherName} te invitó al grupo "${email.className}" del curso "${email.courseTitle}" en OAM.`,
       ``,
       `Abre este enlace para unirte:`,
       email.link,
       ``,
-      `Si el enlace no abre la aplicación, entra a MLO, elige "Unirme a una clase" y escribe el código de la clase:`,
+      `Si el enlace no abre la aplicación, entra a OAM, elige "Unirme a una clase" y escribe el código de la clase:`,
       email.classCode,
       ``,
       `El enlace de invitación vence el ${expires} y es de un solo uso.`,
       `El código de la clase no vence.`,
       `Si no esperabas esta invitación, ignora este correo.`,
       ``,
-      `MLO · Ingeniería de Software`,
+      `OAM · Ingeniería de Software`,
     ].join("\n"),
     html: `<!doctype html>
 <html lang="es">
@@ -79,7 +79,7 @@ export function invitationEmailContent(email: InvitationEmail): {
               <td style="padding:0 4px 14px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
-                    <td style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">MLO</td>
+                    <td style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">OAM</td>
                     <td align="right" style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5b6776;">Maestros</td>
                   </tr>
                 </table>
@@ -96,7 +96,7 @@ export function invitationEmailContent(email: InvitationEmail): {
                       <p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#315fec;">Invitación a un grupo</p>
                       <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">${group}</h1>
                       <p style="margin:12px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#475569;">
-                        ${teacher} te invitó al curso <strong style="color:#0f172a;">${course}</strong> en MLO.
+                        ${teacher} te invitó al curso <strong style="color:#0f172a;">${course}</strong> en OAM.
                       </p>
                     </td>
                   </tr>
@@ -147,7 +147,7 @@ export function invitationEmailContent(email: InvitationEmail): {
                         <tr>
                           <td style="padding-top:20px;">
                             <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#5b6776;">Código de la clase</p>
-                            <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5b6776;">Entra a MLO, elige “Unirme a una clase” y escribe este código:</p>
+                            <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#5b6776;">Entra a OAM, elige “Unirme a una clase” y escribe este código:</p>
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f8fafc;border:1px solid #e4e8ee;border-radius:8px;">
                               <tr>
                                 <td style="padding:12px 14px;font-family:'Courier New',Courier,monospace;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:0.16em;color:#0f172a;">${classCode}</td>
@@ -174,7 +174,7 @@ export function invitationEmailContent(email: InvitationEmail): {
             </tr>
             <tr>
               <td style="padding:20px 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#667085;text-align:center;">
-                MLO · Ingeniería de Software<br>
+                OAM · Ingeniería de Software<br>
                 Este correo se envió porque un docente te invitó a un grupo.
               </td>
             </tr>

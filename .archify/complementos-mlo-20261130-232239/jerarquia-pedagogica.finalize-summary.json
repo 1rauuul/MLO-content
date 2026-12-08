@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "tree",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.json",
+    "sha256": "ccb22ffc7bdc6b04064d83b0cff9f2e1014c426d5cb79d8e4ff67a10dfcc7051",
+    "bytes": 4204
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.html",
+    "sha256": "b083768554c1e9bf37e02c214f0589811242bd5b9a2167056bc7a2141f3930a4",
+    "bytes": 944304
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+    "count": 10
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6454,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

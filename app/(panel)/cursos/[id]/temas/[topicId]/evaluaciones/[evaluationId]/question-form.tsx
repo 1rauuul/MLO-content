@@ -191,7 +191,7 @@ export function QuestionForm({
         <input value={draft.explanation} onChange={(event) => patch({ explanation: event.target.value })} className="field" />
       </label>
 
-      <PreviewFrame label="MLO · Pregunta">
+      <PreviewFrame label="OAM · Pregunta">
         <QuestionPreview key={`${draft.type}-${JSON.stringify(data.config)}-${options.join("|")}-${data.answer}`} type={draft.type} prompt={draft.prompt} options={options} answer={data.answer} config={data.config} explanation={draft.explanation} error={previewError} />
       </PreviewFrame>
 

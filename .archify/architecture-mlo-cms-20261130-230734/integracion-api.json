@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "API v3 · unirse, descubrir y descargar contenido",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/integracion-api.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "participants": [
+    {
+      "id": "mobile",
+      "type": "external",
+      "label": "MLO",
+      "sublabel": "Alumno con identidad",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 1,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API v3",
+      "sublabel": "HTTP del CMS",
+      "sources": [
+        {
+          "path": "app/api/mlo/v3/classes/[code]/join/route.ts",
+          "line": 22,
+          "end_line": 85
+        },
+        {
+          "path": "app/api/mlo/v3/catalogs/[catalogId]/manifest/route.ts",
+          "line": 17,
+          "end_line": 43
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "type": "security",
+      "label": "Identidad",
+      "sublabel": "Bearer o llave legacy",
+      "sources": [
+        {
+          "path": "lib/student-auth.ts",
+          "line": 460,
+          "end_line": 492
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Acceso y snapshots",
+      "sources": [
+        {
+          "path": "lib/classes.ts",
+          "line": 435,
+          "end_line": 457
+        },
+        {
+          "path": "lib/content/v3-api.ts",
+          "line": 138,
+          "end_line": 175
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "join",
+      "from": "mobile",
+      "to": "api",
+      "y": 170,
+      "label": "POST /classes/:code/join",
+      "variant": "emphasis"
+    },
+    {
+      "id": "identity_check",
+      "from": "api",
+      "to": "identity",
+      "y": 220,
+      "label": "Validar identidad + studentKey",
+      "variant": "security"
+    },
+    {
+      "id": "identity_result",
+      "from": "identity",
+      "to": "api",
+      "y": 270,
+      "label": "externalKey autorizado",
+      "variant": "return"
+    },
+    {
+      "id": "member",
+      "from": "api",
+      "to": "sql",
+      "y": 320,
+      "label": "Membresía + course_access",
+      "note": "Solo si grupo publicado, no archivado, con cupo y sin otra clase activa del curso."
+    },
+    {
+      "id": "member_result",
+      "from": "sql",
+      "to": "api",
+      "y": 410,
+      "label": "Commit de membresía",
+      "variant": "return"
+    },
+    {
+      "id": "preview",
+      "from": "api",
+      "to": "mobile",
+      "y": 460,
+      "label": "joined + clase + curso",
+      "variant": "return"
+    },
+    {
+      "id": "courses",
+      "from": "mobile",
+      "to": "api",
+      "y": 510,
+      "label": "GET /courses"
+    },
+    {
+      "id": "query_list",
+      "from": "api",
+      "to": "sql",
+      "y": 560,
+      "label": "Cursos publicados y autorizados"
+    },
+    {
+      "id": "list_rows",
+      "from": "sql",
+      "to": "api",
+      "y": 610,
+      "label": "Metadata version / hash",
+      "variant": "return"
+    },
+    {
+      "id": "list_json",
+      "from": "api",
+      "to": "mobile",
+      "y": 660,
+      "label": "Lista de cursos v3",
+      "variant": "return"
+    },
+    {
+      "id": "manifest",
+      "from": "mobile",
+      "to": "api",
+      "y": 710,
+      "label": "GET /catalogs/:id/manifest"
+    },
+    {
+      "id": "query_snapshot",
+      "from": "api",
+      "to": "sql",
+      "y": 760,
+      "label": "Leer último release v3 autorizado"
+    },
+    {
+      "id": "snapshot",
+      "from": "sql",
+      "to": "api",
+      "y": 810,
+      "label": "snapshot.release",
+      "variant": "return"
+    },
+    {
+      "id": "release",
+      "from": "api",
+      "to": "mobile",
+      "y": 860,
+      "label": "Release completo schemaVersion=3",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Precondiciones",
+      "items": [
+        "La secuencia muestra el camino exitoso. Sin identidad: 400/401 según endpoint. Grupo sin publicar: 409. No disponible o acceso denegado al manifiesto: 404.",
+        "Si la membresía ya está activa se reutiliza; no se obliga a crear otra. Invitaciones tienen un endpoint de claim alternativo."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cliente MLO",
+      "items": [
+        "Después de esta respuesta MLO valida el contrato, guarda el manifiesto y aplica el contenido localmente. El diagrama de estados explica la confirmación de actualizaciones.",
+        "La API aplica su control de acceso por configuración; no se presupone activado en todos los entornos."
+      ]
+    }
+  ]
+}

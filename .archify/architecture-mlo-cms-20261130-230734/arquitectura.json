@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MLO Teachers ↔ MLO · arquitectura e integración",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/arquitectura.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "panel",
+      "type": "frontend",
+      "label": "Panel docente",
+      "sublabel": "Next.js · cursos y grupos",
+      "sources": [
+        {
+          "path": "app/(panel)/layout.tsx",
+          "line": 9,
+          "end_line": 39
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "publicacion.html",
+          "label": "Flujo de publicación"
+        },
+        {
+          "href": "operacion.html",
+          "label": "Operación y despliegue"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "type": "security",
+      "label": "Acciones del servidor",
+      "sublabel": "Sesión + permiso de edición",
+      "sources": [
+        {
+          "path": "lib/actions/publish.ts",
+          "line": 12,
+          "end_line": 28
+        },
+        {
+          "path": "lib/access.ts",
+          "line": 48,
+          "end_line": 55
+        },
+        {
+          "path": "lib/auth.ts",
+          "line": 33,
+          "end_line": 51
+        }
+      ]
+    },
+    {
+      "id": "publication",
+      "type": "backend",
+      "label": "Publicación",
+      "sublabel": "Valida y genera snapshots v3",
+      "sources": [
+        {
+          "path": "lib/content/publish.ts",
+          "line": 37,
+          "end_line": 70
+        },
+        {
+          "path": "lib/content/publish.ts",
+          "line": 304,
+          "end_line": 361
+        },
+        {
+          "path": "lib/classes.ts",
+          "line": 975,
+          "end_line": 995
+        }
+      ],
+      "href": "publicacion.html"
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Supabase · contenido y sesiones",
+      "sources": [
+        {
+          "path": "lib/db.ts",
+          "line": 10,
+          "end_line": 25
+        },
+        {
+          "path": "supabase/migrations/20261106000000_x02_courses_access_v3.sql",
+          "line": 25,
+          "end_line": 57
+        }
+      ],
+      "href": "db-cms.html"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API /api/mlo/v3",
+      "sublabel": "Cursos · clases · cuenta · progreso",
+      "sources": [
+        {
+          "path": "lib/content/v3-api.ts",
+          "line": 132,
+          "end_line": 175
+        },
+        {
+          "path": "app/api/mlo/v3/students/me/progress/route.ts",
+          "line": 23,
+          "end_line": 63
+        },
+        {
+          "path": "lib/classes.ts",
+          "line": 435,
+          "end_line": 457
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "integracion-api.html",
+          "label": "Secuencia de integración"
+        },
+        {
+          "href": "progreso.html",
+          "label": "Flujo de progreso"
+        }
+      ]
+    },
+    {
+      "id": "mlo",
+      "type": "external",
+      "label": "MLO · app del alumno",
+      "sublabel": "Cliente del contrato v3",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 1,
+          "end_line": 18
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "mlo-mvvm.html",
+          "label": "Arquitectura MVVM de MLO"
+        },
+        {
+          "href": "db-mlo.html",
+          "label": "Esquema SQLite de MLO"
+        },
+        {
+          "href": "contenido-estados.html",
+          "label": "Ciclo de actualización de contenido"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "type": "backend",
+      "label": "Entrega de imágenes",
+      "sublabel": "/api/media/:id · URL firmada",
+      "sources": [
+        {
+          "path": "app/api/media/[id]/route.ts",
+          "line": 18,
+          "end_line": 37
+        },
+        {
+          "path": "lib/media/signing.ts",
+          "line": 16,
+          "end_line": 28
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "panel_actions",
+      "from": "panel",
+      "to": "actions",
+      "label": "Formulario"
+    },
+    {
+      "id": "actions_publication",
+      "from": "actions",
+      "to": "publication",
+      "label": "Publicar si autoriza",
+      "variant": "security"
+    },
+    {
+      "id": "publication_postgres",
+      "from": "publication",
+      "to": "postgres",
+      "label": "Guarda release"
+    },
+    {
+      "id": "api_postgres",
+      "from": "api",
+      "to": "postgres",
+      "label": "Consulta / guarda"
+    },
+    {
+      "id": "mlo_api",
+      "from": "mlo",
+      "to": "api",
+      "label": "HTTP · petición v3",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api_mlo",
+      "from": "api",
+      "to": "mlo",
+      "label": "JSON · respuesta",
+      "variant": "emphasis"
+    },
+    {
+      "id": "mlo_media",
+      "from": "mlo",
+      "to": "media",
+      "label": "GET imagen firmada"
+    },
+    {
+      "id": "media_postgres",
+      "from": "media",
+      "to": "postgres",
+      "label": "Lee bytes"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dos fuentes de verdad",
+      "items": [
+        "El CMS administra contenido, permisos y cuentas remotas. MLO estudia y registra progreso sobre SQLite local.",
+        "La vista principal usa evidencia del CMS; la arquitectura MVVM y el ERD móvil enlazados fijan por separado la revisión de MLO."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Contrato y autenticación",
+      "items": [
+        "Cursos y grupos viajan como releases schemaVersion 3, con versión y hash. El alumno inicia las consultas; no se dibuja push.",
+        "Bearer identifica cuentas remotas. La llave X-MLO-Student-Key solo es alternativa legacy para identidades sin cuenta remota (lib/student-auth.ts:460–492)."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Navegación",
+      "items": [
+        "Abre PostgreSQL o MLO para consultar sus tablas. Las esquinas de los nodos llevan a diagramas complementarios.",
+        "En MLO, DATA_MODE=local desactiva la integración de contenido; hybrid la habilita. Consulta operación para ver la configuración de distribución."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Revisiones de las fuentes",
+      "items": [
+        "Las vistas de comportamiento fijan los commits del CMS y MLO indicados en Fuentes. El ERD SQLite v26 enlazado incluye el cambio local practice_results mediante una copia de evidencia aislada.",
+        "Los archivos modificados que ya existían al comenzar se registran en source-state.json. Ninguno de los diagramas acredita migraciones aplicadas en una base de producción."
+      ]
+    }
+  ]
+}

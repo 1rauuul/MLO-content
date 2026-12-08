@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "038e9969-0715-4d03-9933-b1a6ad1e6b85",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+  "specification": {
+    "sha256": "e6fa9ea734245af57aeb70db1c0ebe89641de042b2ed40933e8df2c2e4eb4eef",
+    "bytes": 4846
+  },
+  "artifact": {
+    "sha256": "5ed7c14fb354bd330e562a4f7713ea26fc965f0bd171c7262f7747bcc23feb1c",
+    "bytes": 936978
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Alumno · inicio de sesión y petición autenticada",
+    "locale": "es",
+    "output": ".archify/complementos-mlo-20261130-232239/sesion-alumno.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "participants": [
+    {
+      "id": "mlo",
+      "type": "external",
+      "label": "MLO",
+      "sublabel": "Cliente de la API",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 1,
+          "end_line": 18
+        },
+        {
+          "path": "app/api/mlo/v3/auth/login/route.ts",
+          "line": 21,
+          "end_line": 54
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API v3",
+      "sublabel": "Rutas y consulta",
+      "sources": [
+        {
+          "path": "app/api/mlo/v3/auth/login/route.ts",
+          "line": 21,
+          "end_line": 69
+        },
+        {
+          "path": "app/api/mlo/v3/students/me/classes/route.ts",
+          "line": 13,
+          "end_line": 24
+        },
+        {
+          "path": "lib/student-classes.ts",
+          "line": 10,
+          "end_line": 41
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Identidad",
+      "sublabel": "Servicio del CMS",
+      "sources": [
+        {
+          "path": "lib/student-auth.ts",
+          "line": 338,
+          "end_line": 405
+        },
+        {
+          "path": "lib/student-auth.ts",
+          "line": 141,
+          "end_line": 148
+        },
+        {
+          "path": "lib/student-auth.ts",
+          "line": 460,
+          "end_line": 471
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Cuentas y sesiones",
+      "sources": [
+        {
+          "path": "lib/student-auth.ts",
+          "line": 350,
+          "end_line": 380
+        },
+        {
+          "path": "lib/student-auth.ts",
+          "line": 141,
+          "end_line": 148
+        },
+        {
+          "path": "lib/student-classes.ts",
+          "line": 12,
+          "end_line": 35
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "login",
+      "from": "mlo",
+      "to": "api",
+      "y": 170,
+      "label": "POST /auth/login",
+      "variant": "emphasis",
+      "note": "Prefijo /api/mlo/v3. La API limita intentos por IP y global antes de loginStudent."
+    },
+    {
+      "id": "login_service",
+      "from": "api",
+      "to": "auth",
+      "y": 270,
+      "label": "loginStudent(usuario, clave)",
+      "variant": "security"
+    },
+    {
+      "id": "credentials",
+      "from": "auth",
+      "to": "db",
+      "y": 318,
+      "label": "Consultar intentos y cuenta",
+      "variant": "default"
+    },
+    {
+      "id": "credentials_result",
+      "from": "db",
+      "to": "auth",
+      "y": 366,
+      "label": "Contador + hash de contraseña",
+      "variant": "return",
+      "note": "El servicio compara la contraseña. Si falla, registra el intento y devuelve invalid_credentials."
+    },
+    {
+      "id": "session",
+      "from": "auth",
+      "to": "db",
+      "y": 466,
+      "label": "Guardar token_hash + caducidad",
+      "variant": "security",
+      "note": "Solo con credenciales válidas y sin bloqueo por intentos. El token se genera en el servidor."
+    },
+    {
+      "id": "session_result",
+      "from": "db",
+      "to": "auth",
+      "y": 566,
+      "label": "Sesión guardada",
+      "variant": "return"
+    },
+    {
+      "id": "identity_result",
+      "from": "auth",
+      "to": "api",
+      "y": 614,
+      "label": "token + identidad del alumno",
+      "variant": "return"
+    },
+    {
+      "id": "login_result",
+      "from": "api",
+      "to": "mlo",
+      "y": 662,
+      "label": "200 · token + student",
+      "variant": "return"
+    },
+    {
+      "id": "classes",
+      "from": "mlo",
+      "to": "api",
+      "y": 710,
+      "label": "GET /students/me/classes",
+      "variant": "emphasis",
+      "note": "Petición posterior, con Authorization: Bearer <token>."
+    },
+    {
+      "id": "resolve",
+      "from": "api",
+      "to": "auth",
+      "y": 810,
+      "label": "resolveStudentKey(request)",
+      "variant": "security"
+    },
+    {
+      "id": "check_session",
+      "from": "auth",
+      "to": "db",
+      "y": 858,
+      "label": "Buscar hash + sesión vigente",
+      "variant": "security"
+    },
+    {
+      "id": "check_result",
+      "from": "db",
+      "to": "auth",
+      "y": 906,
+      "label": "Identidad de la sesión",
+      "variant": "return"
+    },
+    {
+      "id": "resolve_result",
+      "from": "auth",
+      "to": "api",
+      "y": 954,
+      "label": "externalKey autorizado",
+      "variant": "return",
+      "note": "Si no se resuelve identidad, la ruta devuelve 401. El caso legacy sin Bearer se describe debajo."
+    },
+    {
+      "id": "memberships",
+      "from": "api",
+      "to": "db",
+      "y": 1054,
+      "label": "Consultar membresías activas",
+      "variant": "default"
+    },
+    {
+      "id": "memberships_result",
+      "from": "db",
+      "to": "api",
+      "y": 1102,
+      "label": "Grupos no archivados",
+      "variant": "return"
+    },
+    {
+      "id": "classes_result",
+      "from": "api",
+      "to": "mlo",
+      "y": 1150,
+      "label": "200 · { classes }",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Identificación remota",
+      "items": [
+        "La vista describe el camino exitoso del servidor y dos peticiones separadas. No especifica cómo MLO almacena el token en el dispositivo.",
+        "El token es opaco: PostgreSQL guarda su hash y vencimiento. No se representa JWT ni Supabase Auth."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Errores y alternativa legacy",
+      "items": [
+        "Login devuelve 401 por credenciales incorrectas y 429 por límites de intentos. La consulta de clases devuelve 401 cuando no resuelve identidad.",
+        "X-MLO-Student-Key solo se admite sin Bearer y para una identidad sin cuenta remota. Un Bearer inválido no cae a esa alternativa (lib/student-auth.ts:460–471)."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Sesión docente y cierre",
+      "items": [
+        "El panel docente usa otra sesión: cookie HttpOnly y tabla sessions (lib/auth.ts:17–45). No comparte la sesión del alumno.",
+        "POST /auth/logout elimina la sesión por hash del token y devuelve 204 (lib/student-auth.ts:495–499; app/api/mlo/v3/auth/logout/route.ts:12–14)."
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { getInvitationPreview } from "@/lib/invitations/invitations";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Invitación · MLO",
+  title: "Invitación · OAM",
   robots: { index: false, follow: false },
 };
 
@@ -35,12 +35,12 @@ function Shell({ children }: { children: ReactNode }) {
     <main className="grid flex-1 place-items-center bg-canvas px-5 py-10">
       <div className="w-full max-w-md">
         <div className="mb-5 flex items-baseline justify-between px-1">
-          <span className="text-xl font-semibold tracking-tight text-ink">MLO</span>
+          <span className="text-xl font-semibold tracking-tight text-ink">OAM</span>
           <span className="eyebrow">Invitación</span>
         </div>
         <section className="card p-6">{children}</section>
         <p className="mt-4 text-center text-xs text-ink-faint">
-          MLO · Ingeniería de Software
+          OAM · Ingeniería de Software
         </p>
       </div>
     </main>
@@ -119,7 +119,7 @@ export default async function JoinPage({
           href={buildInvitationLink(token)}
           className="btn btn-primary mt-5 w-full"
         >
-          Abrir MLO y unirme
+          Abrir OAM y unirme
         </a>
       ) : (
         <p className="mt-5 rounded-xl border border-line bg-surface-soft p-3 text-sm text-ink-muted">
@@ -132,7 +132,7 @@ export default async function JoinPage({
           href={buildMloLocalLink(localUrl, token)}
           className="btn btn-secondary mt-2 w-full"
         >
-          Abrir MLO local (desarrollo)
+          Abrir OAM local (desarrollo)
         </a>
       ) : null}
 
@@ -140,8 +140,8 @@ export default async function JoinPage({
 
       <p className="mt-3 text-xs leading-relaxed text-ink-muted">
         {canOpen
-          ? `Si el botón no abre la app, abre MLO, entra a “Unirme a una clase” y escribe el código. El enlace vence el ${expires}; el código de la clase no vence.`
-          : "También puedes abrir MLO, entrar a “Unirme a una clase” y escribir el código de la clase."}
+          ? `Si el botón no abre la app, abre OAM, entra a “Unirme a una clase” y escribe el código. El enlace vence el ${expires}; el código de la clase no vence.`
+          : "También puedes abrir OAM, entrar a “Unirme a una clase” y escribir el código de la clase."}
       </p>
     </Shell>
   );

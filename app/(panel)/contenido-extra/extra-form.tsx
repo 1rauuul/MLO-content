@@ -341,7 +341,7 @@ export function ExtraForm({
                 className={fieldClass}
               />
             </Field>
-            <Field label="Instrucciones" hint="Opcional; MLO las muestra bajo el enunciado.">
+            <Field label="Instrucciones" hint="Opcional; OAM las muestra bajo el enunciado.">
               <input
                 value={exercise.instructions}
                 onChange={(event) =>

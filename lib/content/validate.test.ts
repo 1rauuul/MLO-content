@@ -109,6 +109,26 @@ test("rechaza los casos inválidos de cada tipo", () => {
   assert.ok("error" in cross);
 });
 
+test("explica el choque del crucigrama con filas y columnas en base uno", () => {
+  const result = parseExerciseInput({
+    type: "crossword",
+    prompt: "Crucigrama",
+    config: {
+      crossword: {
+        rows: 5,
+        cols: 5,
+        entries: [
+          { word: "SOL", clue: "Uno", row: 0, col: 0, direction: "across" },
+          { word: "SAL", clue: "Otro", row: 0, col: 1, direction: "down" },
+        ],
+      },
+    },
+  });
+
+  assert.ok("error" in result);
+  assert.match(result.error, /fila 1, columna 2/);
+});
+
 test("normaliza el crucigrama al guardar y lo exige en mayúsculas al publicar", () => {
   const raw = {
     type: "crossword",

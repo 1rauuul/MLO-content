@@ -1,0 +1,1574 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "DB de MLO · SQLite v25 (HEAD)",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/db-mlo.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO.git",
+      "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 42
+  },
+  "entities": [
+    {
+      "id": "accounts",
+      "label": "accounts",
+      "tag": "Cuenta y sesión",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "username",
+          "type": "TEXT",
+          "key": "uk"
+        },
+        {
+          "name": "external_key",
+          "type": "TEXT",
+          "key": "uk"
+        },
+        {
+          "name": "display_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "email",
+          "type": "TEXT"
+        },
+        {
+          "name": "password_hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "salt",
+          "type": "TEXT"
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 4,
+          "end_line": 13
+        }
+      ]
+    },
+    {
+      "id": "auth_session",
+      "label": "auth_session",
+      "tag": "Cuenta y sesión",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "accounts.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 15,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "remote_session",
+      "label": "remote_session",
+      "tag": "Cuenta y sesión",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "token",
+          "type": "TEXT"
+        },
+        {
+          "name": "expires_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "last_uploaded_hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "last_synced_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "pending_restore",
+          "type": "INTEGER"
+        },
+        {
+          "name": "force_remote",
+          "type": "INTEGER"
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 22,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "learner_profile",
+      "label": "learner_profile",
+      "tag": "Cuenta y sesión",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "learning_style",
+          "type": "TEXT"
+        },
+        {
+          "name": "dark_mode",
+          "type": "INTEGER"
+        },
+        {
+          "name": "large_text",
+          "type": "INTEGER"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 227,
+          "end_line": 233
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "label": "units",
+      "tag": "Contenido local",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "number",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "difficulty",
+          "type": "TEXT"
+        },
+        {
+          "name": "color",
+          "type": "TEXT"
+        },
+        {
+          "name": "catalog_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "archived_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 33,
+          "end_line": 43
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "label": "topics",
+      "tag": "Contenido local",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "unit_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "units.id"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "summary",
+          "type": "TEXT"
+        },
+        {
+          "name": "position",
+          "type": "INTEGER"
+        },
+        {
+          "name": "catalog_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "archived_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 45,
+          "end_line": 54
+        }
+      ]
+    },
+    {
+      "id": "lessons",
+      "label": "lessons",
+      "tag": "Contenido local",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "unit_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "units.id"
+        },
+        {
+          "name": "topic_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "code",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "eyebrow",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "code_sample",
+          "type": "TEXT"
+        },
+        {
+          "name": "context_title",
+          "type": "TEXT"
+        },
+        {
+          "name": "context_body",
+          "type": "TEXT"
+        },
+        {
+          "name": "synthesis",
+          "type": "TEXT"
+        },
+        {
+          "name": "content",
+          "type": "TEXT"
+        },
+        {
+          "name": "position",
+          "type": "INTEGER"
+        },
+        {
+          "name": "catalog_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "archived_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "reference_ids",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 56,
+          "end_line": 74
+        }
+      ]
+    },
+    {
+      "id": "content_references",
+      "label": "content_references",
+      "tag": "Contenido local",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "catalog_id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "text",
+          "type": "TEXT"
+        },
+        {
+          "name": "url",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 195,
+          "end_line": 202
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "label": "examples",
+      "tag": "Actividades",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "lessons.id"
+        },
+        {
+          "name": "topic_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "type",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "prompt",
+          "type": "TEXT"
+        },
+        {
+          "name": "config",
+          "type": "TEXT"
+        },
+        {
+          "name": "steps",
+          "type": "TEXT"
+        },
+        {
+          "name": "hints",
+          "type": "TEXT"
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT"
+        },
+        {
+          "name": "position",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "reference_ids",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 129,
+          "end_line": 143
+        }
+      ]
+    },
+    {
+      "id": "exercises",
+      "label": "exercises",
+      "tag": "Actividades",
+      "row": 5,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "lessons.id"
+        },
+        {
+          "name": "topic_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "type",
+          "type": "TEXT"
+        },
+        {
+          "name": "prompt",
+          "type": "TEXT"
+        },
+        {
+          "name": "instructions",
+          "type": "TEXT"
+        },
+        {
+          "name": "correct_order",
+          "type": "TEXT"
+        },
+        {
+          "name": "config",
+          "type": "TEXT"
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT"
+        },
+        {
+          "name": "position",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "reference_ids",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 145,
+          "end_line": 158
+        }
+      ]
+    },
+    {
+      "id": "evaluations",
+      "label": "evaluations",
+      "tag": "Actividades",
+      "row": 6,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "lessons.id"
+        },
+        {
+          "name": "topic_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "description",
+          "type": "TEXT"
+        },
+        {
+          "name": "question_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "exercise_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "archived_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "position",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "reference_ids",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 160,
+          "end_line": 172
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "label": "questions",
+      "tag": "Actividades",
+      "row": 7,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "evaluation_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "evaluations.id"
+        },
+        {
+          "name": "order_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "type",
+          "type": "TEXT"
+        },
+        {
+          "name": "config",
+          "type": "TEXT"
+        },
+        {
+          "name": "prompt",
+          "type": "TEXT"
+        },
+        {
+          "name": "options",
+          "type": "TEXT"
+        },
+        {
+          "name": "answer",
+          "type": "INTEGER"
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT"
+        },
+        {
+          "name": "reference_ids",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 174,
+          "end_line": 185
+        }
+      ]
+    },
+    {
+      "id": "evaluation_exercises",
+      "label": "evaluation_exercises",
+      "tag": "Actividades",
+      "row": 8,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "evaluation_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "evaluations.id"
+        },
+        {
+          "name": "exercise_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "exercises.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 187,
+          "end_line": 191
+        }
+      ]
+    },
+    {
+      "id": "module_progress",
+      "label": "module_progress",
+      "tag": "Progreso personal",
+      "row": 5,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "lessons.id"
+        },
+        {
+          "name": "completed",
+          "type": "INTEGER"
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 235,
+          "end_line": 241
+        }
+      ]
+    },
+    {
+      "id": "attempts",
+      "label": "attempts",
+      "tag": "Progreso personal",
+      "row": 6,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "accounts.id"
+        },
+        {
+          "name": "source",
+          "type": "TEXT"
+        },
+        {
+          "name": "item_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "item_type",
+          "type": "TEXT"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "correct",
+          "type": "INTEGER"
+        },
+        {
+          "name": "score_correct",
+          "type": "INTEGER"
+        },
+        {
+          "name": "score_total",
+          "type": "INTEGER"
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 204,
+          "end_line": 215
+        }
+      ]
+    },
+    {
+      "id": "evaluation_results",
+      "label": "evaluation_results",
+      "tag": "Progreso personal",
+      "row": 7,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "accounts.id"
+        },
+        {
+          "name": "evaluation_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "evaluations.id"
+        },
+        {
+          "name": "score",
+          "type": "INTEGER"
+        },
+        {
+          "name": "correct_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "total_count",
+          "type": "INTEGER"
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 217,
+          "end_line": 225
+        }
+      ]
+    },
+    {
+      "id": "example_state",
+      "label": "example_state",
+      "tag": "Progreso personal",
+      "row": 8,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "lessons.id"
+        },
+        {
+          "name": "payload",
+          "type": "TEXT"
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 252,
+          "end_line": 258
+        }
+      ]
+    },
+    {
+      "id": "last_location",
+      "label": "last_location",
+      "tag": "Progreso personal",
+      "row": 9,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "unit_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "lesson_code",
+          "type": "TEXT"
+        },
+        {
+          "name": "section",
+          "type": "TEXT"
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 243,
+          "end_line": 250
+        }
+      ]
+    },
+    {
+      "id": "remote_courses",
+      "label": "remote_courses",
+      "tag": "Cursos y clases",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "catalog_id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "uses_base",
+          "type": "INTEGER"
+        },
+        {
+          "name": "version",
+          "type": "TEXT"
+        },
+        {
+          "name": "hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "published_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "empty",
+          "type": "INTEGER"
+        },
+        {
+          "name": "is_base",
+          "type": "INTEGER"
+        },
+        {
+          "name": "manifest",
+          "type": "TEXT"
+        },
+        {
+          "name": "icon",
+          "type": "TEXT"
+        },
+        {
+          "name": "level",
+          "type": "TEXT"
+        },
+        {
+          "name": "applied_hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 267,
+          "end_line": 282
+        }
+      ]
+    },
+    {
+      "id": "account_courses",
+      "label": "account_courses",
+      "tag": "Cursos y clases",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "fk",
+            "pk",
+            "uk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "catalog_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "remote_courses.catalog_id"
+        },
+        {
+          "name": "active",
+          "type": "INTEGER"
+        },
+        {
+          "name": "added_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 284,
+          "end_line": 290
+        }
+      ]
+    },
+    {
+      "id": "class_cache",
+      "label": "class_cache",
+      "tag": "Cursos y clases",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "class_id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "class_code",
+          "type": "TEXT",
+          "key": "uk"
+        },
+        {
+          "name": "class_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "teacher_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "version",
+          "type": "INTEGER"
+        },
+        {
+          "name": "hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "published_at",
+          "type": "TEXT"
+        },
+        {
+          "name": "course_catalog_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "archived",
+          "type": "INTEGER"
+        },
+        {
+          "name": "release_v3",
+          "type": "TEXT"
+        },
+        {
+          "name": "applied_hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 78,
+          "end_line": 91
+        }
+      ]
+    },
+    {
+      "id": "account_classes",
+      "label": "account_classes",
+      "tag": "Cursos y clases",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": [
+            "fk",
+            "pk",
+            "uk"
+          ],
+          "references": "accounts.id"
+        },
+        {
+          "name": "class_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "class_cache.class_id"
+        },
+        {
+          "name": "class_code",
+          "type": "TEXT",
+          "key": "uk"
+        },
+        {
+          "name": "course_catalog_id",
+          "type": "TEXT",
+          "key": "uk"
+        },
+        {
+          "name": "active",
+          "type": "INTEGER"
+        },
+        {
+          "name": "joined_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 115,
+          "end_line": 123
+        }
+      ]
+    },
+    {
+      "id": "class_extras_cache",
+      "label": "class_extras_cache",
+      "tag": "Cursos y clases",
+      "row": 4,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "class_id",
+          "type": "TEXT",
+          "key": [
+            "fk",
+            "pk"
+          ],
+          "references": "class_cache.class_id"
+        },
+        {
+          "name": "extra_id",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "lesson_id",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "lessons.id"
+        },
+        {
+          "name": "type",
+          "type": "TEXT"
+        },
+        {
+          "name": "payload",
+          "type": "TEXT"
+        },
+        {
+          "name": "position",
+          "type": "INTEGER"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 103,
+          "end_line": 111
+        }
+      ]
+    },
+    {
+      "id": "media_cache",
+      "label": "media_cache",
+      "tag": "Caché y control",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "url",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "local_uri",
+          "type": "TEXT"
+        },
+        {
+          "name": "mime",
+          "type": "TEXT"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 96,
+          "end_line": 101
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "label": "meta",
+      "tag": "Caché y control",
+      "row": 5,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "key",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "value",
+          "type": "TEXT"
+        }
+      ],
+      "sources": [
+        {
+          "path": "src/shared/services/db/schema.ts",
+          "line": 260,
+          "end_line": 263
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "auth_session_account_id_accounts",
+      "from": "auth_session",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "remote_session_account_id_accounts",
+      "from": "remote_session",
+      "to": "accounts",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "learner_profile_account_id_accounts",
+      "from": "learner_profile",
+      "to": "accounts",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "topics_unit_id_units",
+      "from": "topics",
+      "to": "units",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "lessons_unit_id_units",
+      "from": "lessons",
+      "to": "units",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "examples_lesson_id_lessons",
+      "from": "examples",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "exercises_lesson_id_lessons",
+      "from": "exercises",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluations_lesson_id_lessons",
+      "from": "evaluations",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "questions_evaluation_id_evaluations",
+      "from": "questions",
+      "to": "evaluations",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluation_exercises_evaluation_id_evaluations",
+      "from": "evaluation_exercises",
+      "to": "evaluations",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "evaluation_exercises_exercise_id_exercises",
+      "from": "evaluation_exercises",
+      "to": "exercises",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "module_progress_account_id_accounts",
+      "from": "module_progress",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "module_progress_lesson_id_lessons",
+      "from": "module_progress",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "attempts_account_id_accounts",
+      "from": "attempts",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluation_results_account_id_accounts",
+      "from": "evaluation_results",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "evaluation_results_evaluation_id_evaluations",
+      "from": "evaluation_results",
+      "to": "evaluations",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "example_state_account_id_accounts",
+      "from": "example_state",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "example_state_lesson_id_lessons",
+      "from": "example_state",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "last_location_account_id_accounts",
+      "from": "last_location",
+      "to": "accounts",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "account_courses_account_id_accounts",
+      "from": "account_courses",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "account_courses_catalog_id_remote_courses",
+      "from": "account_courses",
+      "to": "remote_courses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "account_classes_account_id_accounts",
+      "from": "account_classes",
+      "to": "accounts",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "account_classes_class_id_class_cache",
+      "from": "account_classes",
+      "to": "class_cache",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "class_extras_cache_class_id_class_cache",
+      "from": "class_extras_cache",
+      "to": "class_cache",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "class_extras_cache_lesson_id_lessons",
+      "from": "class_extras_cache",
+      "to": "lessons",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "toOptional": false,
+      "identifying": false
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lectura del modelo físico",
+      "items": [
+        "Se muestran todas las tablas y columnas declaradas en la revisión indicada; no se consultó una base remota.",
+        "Las líneas son solo FOREIGN KEY declaradas. Un sufijo _id sin REFERENCES no crea una relación SQL."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Claves e integridad",
+      "items": [
+        "PK y FK pueden compartir columna. UK también marca columnas que participan en claves compuestas o índices únicos parciales; no implica unicidad individual.",
+        "Los extremos opcionales reflejan nulabilidad; una fila padre puede tener cero dependientes. Las reglas completas quedan en schema-inventory.json."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Revisión y trabajo pendiente",
+      "items": [
+        "SQLite confirmado en HEAD: DATABASE_VERSION = 25. El árbol local declara v26 y añade practice_results; su DDL se conserva en mlo-schema-local.ts.",
+        "topic_id, catalog_id, group_id, reference_ids y attempts.item_id no siempre tienen FK SQL. reference_ids contiene JSON de referencias."
+      ]
+    }
+  ]
+}

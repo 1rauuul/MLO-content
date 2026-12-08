@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e3611487-1825-4493-8f56-957800e99e21",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\contenido-estados.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\contenido-estados.html",
+  "specification": {
+    "sha256": "d796b6113178577715423db80e863cd093fc070237d6f282a93810477d607c3d",
+    "bytes": 5557
+  },
+  "artifact": {
+    "sha256": "f691e20694d150ffe1a752623b4ac7bf24743606c0e06ee11dfbb6faefd4f487",
+    "bytes": 946425
+  }
+}

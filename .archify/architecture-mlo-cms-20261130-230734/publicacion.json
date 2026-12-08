@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CMS · de la edición a la publicación v3",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/publicacion.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "lanes": [
+    {
+      "id": "publish",
+      "label": "Publicación de curso autorizada"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "authorize",
+    "compose",
+    "validate",
+    "persist",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "type": "frontend",
+      "label": "Publicar curso",
+      "sublabel": "Formulario del docente",
+      "sources": [
+        {
+          "path": "lib/actions/publish.ts",
+          "line": 12,
+          "end_line": 18
+        }
+      ],
+      "lane": "publish",
+      "col": 0
+    },
+    {
+      "id": "authorize",
+      "type": "security",
+      "label": "Autorizar",
+      "sublabel": "Sesión + dueño o admin",
+      "sources": [
+        {
+          "path": "lib/actions/publish.ts",
+          "line": 16,
+          "end_line": 21
+        },
+        {
+          "path": "lib/access.ts",
+          "line": 48,
+          "end_line": 55
+        }
+      ],
+      "lane": "publish",
+      "col": 0
+    },
+    {
+      "id": "compose",
+      "type": "backend",
+      "label": "Componer contenido",
+      "sublabel": "Transacción + bloqueo del curso",
+      "sources": [
+        {
+          "path": "lib/content/publish.ts",
+          "line": 37,
+          "end_line": 70
+        },
+        {
+          "path": "lib/content/publish.ts",
+          "line": 72,
+          "end_line": 118
+        }
+      ],
+      "lane": "publish",
+      "col": 0
+    },
+    {
+      "id": "validate",
+      "type": "security",
+      "label": "Validar release",
+      "sublabel": "Versión + hash + contrato v3",
+      "sources": [
+        {
+          "path": "lib/content/publish.ts",
+          "line": 304,
+          "end_line": 350
+        }
+      ],
+      "lane": "publish",
+      "col": 0
+    },
+    {
+      "id": "persist",
+      "type": "database",
+      "label": "Guardar snapshot",
+      "sublabel": "releases_v3 + status publicado",
+      "sources": [
+        {
+          "path": "lib/content/publish.ts",
+          "line": 352,
+          "end_line": 361
+        }
+      ],
+      "lane": "publish",
+      "col": 0
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Confirmar resultado",
+      "sublabel": "Revalidar vistas del panel",
+      "sources": [
+        {
+          "path": "lib/actions/publish.ts",
+          "line": 20,
+          "end_line": 28
+        }
+      ],
+      "lane": "publish",
+      "col": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "request_authorize",
+      "from": "request",
+      "to": "authorize",
+      "label": "Enviar"
+    },
+    {
+      "id": "authorize_compose",
+      "from": "authorize",
+      "to": "compose",
+      "label": "Si tiene permiso",
+      "variant": "security"
+    },
+    {
+      "id": "compose_validate",
+      "from": "compose",
+      "to": "validate",
+      "label": "Contenido vigente"
+    },
+    {
+      "id": "validate_persist",
+      "from": "validate",
+      "to": "persist",
+      "label": "Solo si es válido",
+      "variant": "security"
+    },
+    {
+      "id": "persist_result",
+      "from": "persist",
+      "to": "result",
+      "label": "Commit"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Fallo y atomicidad",
+      "items": [
+        "Si falla la validación o la escritura, la transacción no publica el nuevo release. La acción devuelve el error al panel.",
+        "El curso puede componer contenido base cuando uses_base está activo. El contenido de grupos se publica mediante publishClassRelease."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Compatibilidad física",
+      "items": [
+        "Si hay lecciones publicables también se guarda un snapshot v2; la API pública móvil retirada no se reactiva.",
+        "Las ediciones no llegan automáticamente a MLO: la app consulta una versión publicada y valida el payload."
+      ]
+    }
+  ]
+}

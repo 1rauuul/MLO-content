@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.json",
+    "sha256": "c9eb2927faf0f0bfdc64662237fbb10105ac6d64ff99d812597f32c055823538",
+    "bytes": 6996
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.html",
+    "sha256": "5b22608dd1dfbf266dc6f9aeda360915d7f040d75075dd8cf07650d38732dbd0",
+    "bytes": 944977
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+    "count": 11
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8798,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -49,7 +49,7 @@ function layout(input: {
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
             <tr>
               <td style="padding:0 4px 14px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0f172a;">
-                MLO <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5b6776;">Maestros</span>
+                OAM <span style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5b6776;">Maestros</span>
               </td>
             </tr>
             <tr>
@@ -70,7 +70,7 @@ function layout(input: {
             </tr>
             <tr>
               <td style="padding:20px 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#667085;text-align:center;">
-                ${input.footer}<br>MLO · Ingeniería de Software
+                ${input.footer}<br>OAM · Ingeniería de Software
               </td>
             </tr>
           </table>
@@ -89,23 +89,23 @@ export function teacherInvitationEmailContent(email: TeacherInvitationEmail): {
   const name = escapeHtml(email.name);
   const inviter = email.invitedBy
     ? escapeHtml(email.invitedBy)
-    : "El administrador de MLO";
+    : "El administrador de OAM";
   const expires = escapeHtml(formatDate(email.expiresAt, false));
-  const intro = `Hola, ${name}. ${inviter} te invitó a MLO como maestro. Crea tu contraseña para activar tu cuenta.`;
+  const intro = `Hola, ${name}. ${inviter} te invitó a OAM como maestro. Crea tu contraseña para activar tu cuenta.`;
 
   return {
-    subject: "Activa tu cuenta de maestro en MLO",
+    subject: "Activa tu cuenta de maestro en OAM",
     text: [
       `Hola, ${email.name}:`,
       ``,
-      `${email.invitedBy ?? "El administrador de MLO"} te invitó a MLO como maestro.`,
+      `${email.invitedBy ?? "El administrador de OAM"} te invitó a OAM como maestro.`,
       `Crea tu contraseña para activar tu cuenta:`,
       email.link,
       ``,
       `El enlace vence el ${formatDate(email.expiresAt, false)} y es de un solo uso.`,
       `Si no esperabas esta invitación, ignora este correo.`,
       ``,
-      `MLO · Ingeniería de Software`,
+      `OAM · Ingeniería de Software`,
     ].join("\n"),
     html: layout({
       eyebrow: "Invitación de maestro",
@@ -126,7 +126,7 @@ export function teacherPasswordResetEmailContent(
   const intro = `Hola, ${escapeHtml(email.name)}. Recibimos una solicitud para restablecer tu contraseña. Elige una nueva para volver a entrar.`;
 
   return {
-    subject: "Restablece tu contraseña de MLO",
+    subject: "Restablece tu contraseña de OAM",
     text: [
       `Hola, ${email.name}:`,
       ``,
@@ -137,7 +137,7 @@ export function teacherPasswordResetEmailContent(
       `El enlace vence el ${formatDate(email.expiresAt, true)}.`,
       `Si no fuiste tú, ignora este correo: tu contraseña actual sigue funcionando.`,
       ``,
-      `MLO · Ingeniería de Software`,
+      `OAM · Ingeniería de Software`,
     ].join("\n"),
     html: layout({
       eyebrow: "Recuperación de contraseña",

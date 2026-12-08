@@ -5,7 +5,10 @@ import { useEffect, useState } from "react";
 import type { ExerciseConfig, ExerciseStep, ExerciseType } from "@/lib/content/model";
 
 import { Marker } from "./cursos/[id]/lecciones/[lessonId]/fields";
-import { MloExerciseActivity } from "./contenido-extra/mlo-activity";
+import {
+  DEFAULT_INSTRUCTIONS,
+  MloExerciseActivity,
+} from "./contenido-extra/mlo-activity";
 
 export type ExamplePreviewFocus =
   | "title"
@@ -158,22 +161,39 @@ export function ExamplePlayerPreview({
           </button>
         </div>
       ) : (
-        <div className={activityFocus ? "example-preview-focus" : ""}>
+        <div
+          className={`space-y-3 ${activityFocus ? "example-preview-focus" : ""}`}
+        >
+          <p
+            className={`text-sm text-ink-soft ${
+              focusedField === "prompt" ? "example-preview-focus rounded-md p-1" : ""
+            }`}
+          >
+            {showMarkers && <Marker>②</Marker>}
+            {prompt.trim() || (
+              <span className="text-ink-muted">
+                Sin indicación específica; se mostrará solo la instrucción genérica.
+              </span>
+            )}
+          </p>
+          <p className="text-xs text-ink-muted">
+            {showMarkers && <Marker>③</Marker>}
+            {DEFAULT_INSTRUCTIONS[type]}
+          </p>
           <MloExerciseActivity
             key={`${type}-${JSON.stringify(config)}-${correctOrder.join("|")}`}
             type={type}
-            prompt={prompt}
+            prompt=""
             instructions=""
             correctOrder={correctOrder}
             config={config}
             explanation={explanation}
             hints={hints}
             eyebrow={EXAMPLE_LABELS[type]}
+            hideHeader
             markers={
               showMarkers
                 ? {
-                    prompt: "②",
-                    instructions: "③",
                     hint: "⑤",
                     solution: "⑥",
                     explanation: "⑥",

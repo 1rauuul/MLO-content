@@ -86,7 +86,7 @@ export function EvaluationEditForm({
             Ejercicios de la evaluación ({exerciseIds.length}/{EVALUATION_EXERCISE_COUNT})
           </legend>
           <p className="text-xs text-ink-muted">
-            Elige exactamente {EVALUATION_EXERCISE_COUNT}. MLO los usará todos en cada intento.
+            Elige exactamente {EVALUATION_EXERCISE_COUNT}. OAM los usará todos en cada intento.
           </p>
           {exercises.length === 0 ? (
             <p className="text-sm text-ink-muted">El subtema todavía no tiene ejercicios.</p>
@@ -133,7 +133,7 @@ export function EvaluationEditForm({
       </form>
 
       <aside className="editor-preview-aside">
-        <PreviewFrame label="MLO · Evaluación">
+        <PreviewFrame label="OAM · Evaluación">
           <article className="space-y-3">
             <p className="preview-eyebrow">Evaluación</p>
             <h1 className="preview-title">{title || "Título de la evaluación"}</h1>
@@ -150,7 +150,7 @@ export function EvaluationEditForm({
             )}
             <p className={questionBankReady ? "preview-note" : "form-error"}>
               {questionBankReady
-                ? `${questionCount} preguntas disponibles · MLO seleccionará ${EVALUATION_QUESTION_COUNT}`
+                ? `${questionCount} preguntas disponibles · OAM seleccionará ${EVALUATION_QUESTION_COUNT}`
                 : `Faltan ${EVALUATION_QUESTION_COUNT - questionCount} preguntas para completar las 10 de la evaluación.`}
             </p>
           </article>

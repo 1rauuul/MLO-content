@@ -79,7 +79,7 @@ export function buildInvitationWebLink(baseUrl: string, token: string): string {
   return `${baseUrl.replace(/\/+$/, "")}/join?token=${encodeURIComponent(token)}`;
 }
 
-/** Enlace al servidor local de MLO (Expo web o Expo Go) para desarrollo. */
+/** Enlace al servidor local de OAM (Expo web o Expo Go) para desarrollo. */
 export function buildMloLocalLink(baseUrl: string, token: string): string {
   return `${baseUrl.replace(/\/+$/, "")}/join-class?token=${encodeURIComponent(token)}`;
 }

@@ -1,0 +1,267 @@
+{
+  "reviewed_at_local": "2026-11-30T23:26:33",
+  "thread_content_read": false,
+  "review_basis": "Archivos locales, fuentes del repositorio y recibos vigentes; read_thread no disponible.",
+  "artifacts": [
+    {
+      "name": "arquitectura",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\arquitectura.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\arquitectura-review-2\\arquitectura.finalize-summary.json",
+      "sha256": "46fcbf73802bb0f0bfbdce9c552254fc5a1d2dd632d95a725db3f2c4c57addf2",
+      "candidate_sha256": "db0b8ef81d9d36a3c8a1a55672d0f47950daa811ba8da07829e12173fa5eded3",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 15
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "jerarquia-pedagogica",
+      "new": true,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.finalize-summary.json",
+      "sha256": "b083768554c1e9bf37e02c214f0589811242bd5b9a2167056bc7a2141f3930a4",
+      "candidate_sha256": "ccb22ffc7bdc6b04064d83b0cff9f2e1014c426d5cb79d8e4ff67a10dfcc7051",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 10
+      },
+      "visual_review": "Capturas inspeccionadas para el complemento"
+    },
+    {
+      "name": "mlo-mvvm",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\mlo-mvvm.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\mlo-mvvm-review-2\\mlo-mvvm.finalize-summary.json",
+      "sha256": "dd978f8d0942fa22b9c027c161ed6dedab2760beceea58c3e17be977e53bf369",
+      "candidate_sha256": "b7bf171fcde6680984f776ef5cd4082373d7cac555ad461ac66aa251d0931746",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+        "count": 14
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "operacion",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\operacion.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\operacion.finalize-summary.json",
+      "sha256": "358a922b7316cd0106a2e5a342e42945e028e69a16e821c1dd09af63418ea727",
+      "candidate_sha256": "2cc49787818cd6f51a82045ca70d58b8574ea1d22192348e8adb495adc733c32",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 10
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "recorrido-docente-alumno",
+      "new": true,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.finalize-summary.json",
+      "sha256": "5180edfd13357820d53c223d741370904ba32be591d3689062836f2923b40865",
+      "candidate_sha256": "ce52c219a33073bc215f793b086450320300994710546efebf1a0ccbe3853157",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 11
+      },
+      "visual_review": "Capturas inspeccionadas para el complemento"
+    },
+    {
+      "name": "sesion-alumno",
+      "new": true,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\sesion-alumno.finalize-summary.json",
+      "sha256": "5b22608dd1dfbf266dc6f9aeda360915d7f040d75075dd8cf07650d38732dbd0",
+      "candidate_sha256": "c9eb2927faf0f0bfdc64662237fbb10105ac6d64ff99d812597f32c055823538",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 11
+      },
+      "visual_review": "Capturas inspeccionadas para el complemento"
+    },
+    {
+      "name": "publicacion",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\publicacion.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\publicacion-review-2\\publicacion.finalize-summary.json",
+      "sha256": "eacab2c485e39779c3791b9a952b86679069325e5f493faabb556cca5030147a",
+      "candidate_sha256": "c9962f981ce26caad0fb88000f4b029642c4365c850573cd567488da725d2fc6",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 8
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "integracion-api",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\integracion-api.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\integracion-api.finalize-summary.json",
+      "sha256": "30e5c3d88245580502b653499b2d5025f4543c6e190e8f6e7dff03c83fbfe703",
+      "candidate_sha256": "bcfdcfb2f0ad4b8302002ac581106a4049414b2fba7621e6257e725493492d16",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 6
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "contenido-estados",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\contenido-estados.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\contenido-estados.finalize-summary.json",
+      "sha256": "f691e20694d150ffe1a752623b4ac7bf24743606c0e06ee11dfbb6faefd4f487",
+      "candidate_sha256": "d796b6113178577715423db80e863cd093fc070237d6f282a93810477d607c3d",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+        "count": 11
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "progreso",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\progreso-review-2\\progreso.finalize-summary.json",
+      "sha256": "5ed7c14fb354bd330e562a4f7713ea26fc965f0bd171c7262f7747bcc23feb1c",
+      "candidate_sha256": "e6fa9ea734245af57aeb70db1c0ebe89641de042b2ed40933e8df2c2e4eb4eef",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+        "count": 7
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "db-cms",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-cms-review-3\\db-cms.finalize-summary.json",
+      "sha256": "b06138f9d3b5f8eec6d0995758d33e68c9b6b49c870068af7d683e0e71150e48",
+      "candidate_sha256": "99c3e45a6563a65ba553486a82ac6efda2d017b330b2568eb01302dd71b8c59b",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+        "count": 94
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "db-mlo",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-review-4\\db-mlo.finalize-summary.json",
+      "sha256": "2f2667f150e0edcd193907147810714ec7ef8a0a9900914b077164afcaf5d911",
+      "candidate_sha256": "7af0f4441f99736cd3780872a127cf2aa6fe4be3733aa12256fc39a73273c2bb",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+        "count": 25
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    },
+    {
+      "name": "db-mlo-actual",
+      "new": false,
+      "artifact": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.html",
+      "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.finalize-summary.json",
+      "sha256": "40dc5b3d2a6a20e5113802e8a18757ada22581edb71065a9556ad2f466ca2d8e",
+      "candidate_sha256": "2ce2cccd276f23bcb13c3deede7a036d09ad2ea4a3d39b09fff840f4930970a9",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "repositoryReferences": {
+        "status": "verified",
+        "revision": "debf968dac0ed96f24a9bf35c51ecd175e93b271",
+        "count": 26
+      },
+      "visual_review": "No se hizo inspección visual adicional del original"
+    }
+  ]
+}

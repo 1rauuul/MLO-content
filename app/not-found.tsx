@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Página no encontrada · MLO",
+  title: "Página no encontrada · OAM",
 };
 
 export default function NotFound() {
@@ -14,7 +14,7 @@ export default function NotFound() {
             M
           </span>
           <span className="text-base font-semibold tracking-tight text-ink">
-            MLO <span className="font-normal text-ink-faint">/ Maestros</span>
+            OAM <span className="font-normal text-ink-faint">/ Maestros</span>
           </span>
         </div>
 
@@ -29,7 +29,7 @@ export default function NotFound() {
         </section>
 
         <p className="mt-4 text-center text-xs text-ink-faint">
-          MLO · Ingeniería de Software
+          OAM · Ingeniería de Software
         </p>
       </div>
     </main>

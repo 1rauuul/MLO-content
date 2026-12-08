@@ -113,10 +113,12 @@ export function BlockEditor({
   onChange?: (blocks: ContentBlock[]) => void;
 }) {
   const editorRef = useRef<HTMLDivElement>(null);
+  const contentInputRef = useRef<HTMLInputElement>(null);
   const initialized = useRef(false);
   const selection = useRef<Range | null>(null);
   const [blocks, setBlocks] = useState<ContentBlock[]>(initial);
   const [picker, setPicker] = useState<"image" | "video" | null>(null);
+  const [parseWarning, setParseWarning] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialized.current || !editorRef.current) return;
@@ -129,8 +131,35 @@ export function BlockEditor({
   }, [blocks, onChange]);
 
   const syncBlocks = () => {
-    if (editorRef.current) setBlocks(blocksFromEditor(editorRef.current));
+    const editor = editorRef.current;
+    if (!editor) return;
+    const next = blocksFromEditor(editor);
+    setBlocks(next);
+    // El submit debe leer el DOM actual aunque React aún no haya vuelto a pintar.
+    if (contentInputRef.current) {
+      contentInputRef.current.value = JSON.stringify(next);
+    }
+    const hasMedia = Boolean(editor.querySelector("[data-block]"));
+    const hasReadableContent = next.some((block) => block.type !== "h");
+    setParseWarning(
+      hasMedia && !hasReadableContent
+        ? "Hay una imagen o video que no se pudo leer. Revisa que la imagen tenga texto alternativo y vuelve a insertarla."
+        : null,
+    );
   };
+
+  const syncBlocksRef = useRef(syncBlocks);
+  useEffect(() => {
+    syncBlocksRef.current = syncBlocks;
+  });
+
+  useEffect(() => {
+    const form = editorRef.current?.closest("form");
+    if (!form) return;
+    const syncBeforeSubmit = () => syncBlocksRef.current();
+    form.addEventListener("submit", syncBeforeSubmit, true);
+    return () => form.removeEventListener("submit", syncBeforeSubmit, true);
+  }, []);
 
   const saveSelection = () => {
     const current = window.getSelection();
@@ -246,7 +275,12 @@ export function BlockEditor({
 
   return (
     <section className="space-y-3">
-      <input type="hidden" name="content" value={JSON.stringify(blocks)} />
+      <input
+        ref={contentInputRef}
+        type="hidden"
+        name="content"
+        value={JSON.stringify(blocks)}
+      />
 
       <div className={compact ? "studio-block-toolbar" : "sticky top-14 z-20 -mx-1 space-y-2 rounded-xl border border-line bg-surface/95 p-2 shadow-sm backdrop-blur"}>
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Formato de texto">
@@ -295,13 +329,13 @@ export function BlockEditor({
 
       {!compact && <p className="text-xs text-ink-muted">
         Pega el texto y selecciona un párrafo o una lista para aplicarle formato. El texto se
-        pega sin estilos de Word para conservar el diseño de MLO.
+        pega sin estilos de Word para conservar el diseño de OAM.
       </p>}
 
       {allowMedia && !compact && (
         <p className="text-xs text-ink-muted">
           Las imágenes se guardan con la lección y se ven sin conexión. Los videos se
-          reproducen en MLO y requieren conexión.
+          reproducen en OAM y requieren conexión.
         </p>
       )}
 
@@ -321,6 +355,12 @@ export function BlockEditor({
         onClick={removeMedia}
         className="min-h-64 rounded-xl border border-line bg-white p-4 text-sm leading-7 text-ink shadow-[inset_0_1px_2px_#1720330a] outline-none empty:before:pointer-events-none empty:before:text-ink-faint empty:before:content-[attr(data-placeholder)] focus:border-accent focus:ring-2 focus:ring-accent-soft [&_h2]:mt-5 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:text-base [&_h3]:font-semibold [&_li]:text-justify [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-3 [&_p]:text-justify [&_table]:my-4 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-line [&_td]:p-2 [&_td]:text-justify [&_th]:border [&_th]:border-line [&_th]:bg-surface-soft [&_th]:p-2 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-6"
       />
+
+      {parseWarning && (
+        <p className="form-error" role="alert">
+          {parseWarning}
+        </p>
+      )}
 
       {blocks.length === 0 && (
         <p className="text-xs text-ink-faint">

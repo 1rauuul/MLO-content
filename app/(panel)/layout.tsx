@@ -8,6 +8,8 @@ import { NavLinks } from "./nav-links";
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   const teacher = await requireTeacher();
+  const roleLabel = teacher.role === "admin" ? "Administrador" : "Maestro";
+  const showRole = teacher.name.trim().toLocaleLowerCase("es") !== roleLabel.toLocaleLowerCase("es");
 
   return (
     <div className="panel-shell flex min-h-screen flex-col bg-canvas">
@@ -15,10 +17,10 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2.5">
           <Link href="/mis-cursos" className="flex items-center gap-2.5">
             <span className="grid size-7 place-items-center rounded-lg bg-brand text-[13px] font-semibold text-white">
-              M
+              O
             </span>
             <span className="text-sm font-semibold tracking-tight text-ink">
-              MLO{" "}
+              OAM{" "}
               <span className="hidden font-normal text-ink-faint sm:inline">
                 / Maestros
               </span>
@@ -29,9 +31,15 @@ export default async function PanelLayout({ children }: { children: ReactNode })
 
           <div className="order-2 ml-auto flex items-center gap-3 sm:order-3">
             <span className="hidden text-sm text-ink-muted sm:inline">{teacher.name}</span>
-            <span className="hidden rounded-md bg-surface-soft px-2 py-1 text-[10px] font-medium text-ink-faint ring-1 ring-line sm:inline">
-              {teacher.role === "admin" ? "Administrador" : "Maestro"}
-            </span>
+            {showRole && (
+              <span
+                title="Rol de la cuenta"
+                aria-label={`Rol: ${roleLabel}`}
+                className="hidden rounded-md bg-surface-soft px-2 py-1 text-[10px] font-medium text-ink-faint ring-1 ring-line sm:inline"
+              >
+                {roleLabel}
+              </span>
+            )}
             <form action={logout}>
               <button className="btn btn-secondary btn-sm">Salir</button>
             </form>

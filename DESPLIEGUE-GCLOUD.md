@@ -102,18 +102,21 @@ contener, como mínimo:
 
 ```text
 DATABASE_URL
-DATABASE_URL_DIRECT (opcional, tareas de administración)
-SESSION_SECRET / claves de firma de invitaciones
+DATABASE_URL_DIRECT (opcional para tareas manuales; el código actual no la lee)
 EMAIL_PROVIDER_API_KEY (Resend)
 EMAIL_FROM
 APP_BASE_URL
 MEDIA_SECRET (firma las URLs de /api/media)
 CORS_ALLOWED_ORIGIN (origen de Expo web o del panel)
-MLO_DEEP_LINK_BASE
+NEXT_SERVER_ACTIONS_ENCRYPTION_KEY (estable entre builds y réplicas)
 ```
 
 Cloud Run recibe estos valores como secretos o variables de entorno referenciadas
 desde Secret Manager.
+
+El código actual no usa `SESSION_SECRET` ni `MLO_DEEP_LINK_BASE`: las sesiones son
+tokens aleatorios hasheados y el esquema de deep link está fijo en
+`mloingenieriasoftware://join-class?token=...`.
 
 ## Invitaciones por correo
 

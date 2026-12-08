@@ -121,7 +121,7 @@ export function SampleDialog({
         ) : (
           <>
             <LegendItem marker="①">Título: el nombre de la explicación guiada.</LegendItem>
-            <LegendItem marker="②">Consigna: la actividad que se explica en la fase 2.</LegendItem>
+            <LegendItem marker="②">Indicación para el alumno: la consigna específica de la actividad en la fase 2.</LegendItem>
             <LegendItem marker="③">{ACTIVITY_HINT[type]}</LegendItem>
             <LegendItem marker="④">Pasos: qué se hace y por qué, en orden.</LegendItem>
             <LegendItem marker="⑤">Pistas: ayuda opcional antes de resolver.</LegendItem>

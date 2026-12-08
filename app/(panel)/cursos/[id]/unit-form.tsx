@@ -118,6 +118,14 @@ export function CreateUnitForm({
     setDraft(EMPTY_DRAFT);
     setRestored(false);
     onCreated?.();
+
+    const frame = requestAnimationFrame(() => {
+      const emptyUnits = document.querySelectorAll<HTMLElement>("[data-empty-unit]");
+      const unit = emptyUnits[emptyUnits.length - 1];
+      unit?.scrollIntoView({ behavior: "smooth", block: "center" });
+      unit?.querySelector<HTMLInputElement>('input[name="title"]')?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
   }, [state, storageKey, onCreated]);
 
   return (
@@ -222,7 +230,14 @@ export function CreateUnitForm({
           </button>
 
           {state.ok && !hasDraft(draft) && (
-            <p className="form-ok" role="status">Unidad creada.</p>
+            <div
+              className="rounded-lg border border-positive/30 bg-positive/5 px-3 py-2 text-sm text-positive"
+              role="status"
+              aria-live="polite"
+            >
+              <strong className="font-semibold">Unidad creada.</strong> Ahora agrega su
+              primer subtema.
+            </div>
           )}
 
           <p className="text-xs text-ink-faint">* Campo obligatorio</p>

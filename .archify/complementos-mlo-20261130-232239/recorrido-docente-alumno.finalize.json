@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-01T05:23:45.480Z",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.json",
+    "sha256": "ce52c219a33073bc215f793b086450320300994710546efebf1a0ccbe3853157",
+    "bytes": 6638
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+    "sha256": "5180edfd13357820d53c223d741370904ba32be591d3689062836f2923b40865",
+    "bytes": 947196
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\devvv\\MLO-content\\mlo-teachers",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "ce52c219a33073bc215f793b086450320300994710546efebf1a0ccbe3853157",
+          "bytes": 6638
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1691,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\devvv\\MLO-content\\mlo-teachers",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "8b5d5618-65ac-489c-b620-9cd103f5c251",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.json",
+        "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+        "specification": {
+          "sha256": "ce52c219a33073bc215f793b086450320300994710546efebf1a0ccbe3853157",
+          "bytes": 6638
+        },
+        "artifact": {
+          "sha256": "5180edfd13357820d53c223d741370904ba32be591d3689062836f2923b40865",
+          "bytes": 947196
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/1rauuul/MLO-content",
+          "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+          "references": 11
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 305,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+        "artifact": {
+          "sha256": "5180edfd13357820d53c223d741370904ba32be591d3689062836f2923b40865",
+          "bytes": 947196
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 16,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.1,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 8,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 5,
+            "shortEndpointSegmentCount": 5,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "validate"
+            },
+            "minimumSourceTextPx": 6.1,
+            "minimumProjectedTextPx": 6.1,
+            "semanticTextCount": 26
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "8b5d5618-65ac-489c-b620-9cd103f5c251"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2561,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "8b5d5618-65ac-489c-b620-9cd103f5c251",
+        "artifact": {
+          "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+          "sha256": "5180edfd13357820d53c223d741370904ba32be591d3689062836f2923b40865",
+          "bytes": 947196
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 722,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 171,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 171,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 171,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1484,
+              "diagramWidth": 1454,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 184,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 184,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 184,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1633,
+              "diagramWidth": 1603,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 203,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 203,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 203,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1003,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 237,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 237,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 237,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 722,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 171,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 171,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 171,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1484,
+              "diagramWidth": 1454,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 184,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 184,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 184,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1633,
+              "diagramWidth": 1603,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 203,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 203,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 203,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1003,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 237,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 237,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 237,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 722,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 171,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 171,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 171,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 85,
+                  "spaceAboveNodesPx": 67,
+                  "spaceBelowNodesPx": 18
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1484,
+              "diagramWidth": 1454,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 780,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 184,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 184,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 184,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 92,
+                  "spaceAboveNodesPx": 73,
+                  "spaceBelowNodesPx": 20
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1633,
+              "diagramWidth": 1603,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 860,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 203,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 203,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 203,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 102,
+                  "spaceAboveNodesPx": 80,
+                  "spaceBelowNodesPx": 22
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1003,
+                "cardsPx": 0,
+                "viewBoxHeight": 440
+              },
+              "viewBoxWidth": 820,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 237,
+                  "nodeCount": 3,
+                  "nodeIds": [
+                    "configure",
+                    "publish_request",
+                    "share"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                },
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 237,
+                  "nodeCount": 4,
+                  "nodeIds": [
+                    "register",
+                    "published",
+                    "validate",
+                    "grant"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 237,
+                  "nodeCount": 2,
+                  "nodeIds": [
+                    "join",
+                    "preview"
+                  ],
+                  "nodeSpanPx": 119,
+                  "spaceAboveNodesPx": 93,
+                  "spaceBelowNodesPx": 25
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.1,
+              "minimumProjectedNonEdgeTextPx": 6.1,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Grupo, cupo y membresías",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "validate"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "recorrido-docente-alumno.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "13cde614ce7ff932032b94409797c4ef5abcf098",
+    "count": 11
+  },
+  "finishedAt": "2026-12-01T05:23:52.618Z",
+  "durationMs": 7137,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

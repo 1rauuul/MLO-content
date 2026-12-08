@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "37078f7e-1a02-49b6-838d-70beba5801c8",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.html",
+  "specification": {
+    "sha256": "2ce2cccd276f23bcb13c3deede7a036d09ad2ea4a3d39b09fff840f4930970a9",
+    "bytes": 37071
+  },
+  "artifact": {
+    "sha256": "40dc5b3d2a6a20e5113802e8a18757ada22581edb71065a9556ad2f466ca2d8e",
+    "bytes": 1091298
+  }
+}

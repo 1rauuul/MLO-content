@@ -214,7 +214,7 @@ export function ExerciseForm({
           />
         </Field>
 
-        <Field label="Instrucciones" marker="②" hint="Opcional; MLO muestra este texto bajo el enunciado.">
+        <Field label="Instrucciones" marker="②" hint="Opcional; OAM muestra este texto bajo el enunciado.">
           <input
             value={draft.instructions}
             onChange={(event) => patch({ instructions: event.target.value })}
@@ -289,7 +289,7 @@ export function ExerciseForm({
 
       {showPreview && (
         <div className="space-y-2">
-          <PreviewFrame label="MLO · Ejercicio">
+          <PreviewFrame label="OAM · Ejercicio">
             <ExercisePreview
               key={`${draft.type}-${JSON.stringify(draft.config)}-${draft.correctOrder.join("|")}`}
               type={draft.type}

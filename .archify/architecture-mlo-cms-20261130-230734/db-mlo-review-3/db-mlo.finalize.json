@@ -1,0 +1,2481 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-01T05:19:20.159Z",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.json",
+    "sha256": "2b50db25de3e21aa10da9a6b24ab903ab5b7317722750ac11578d429b3f5052b",
+    "bytes": 35082
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+    "sha256": "39a13332b8f10c36a9e8f7482e9c0e8c7f1a6c81c2e88dc3493758e60b1aad7b",
+    "bytes": 1086132
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\devvv\\MLO\\MLO-Ingenieria-software",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "2b50db25de3e21aa10da9a6b24ab903ab5b7317722750ac11578d429b3f5052b",
+          "bytes": 35082
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 18,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluations_lesson_id_lessons",
+                "from": "evaluations",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "point": [
+                668,
+                844
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "questions_evaluation_id_evaluations",
+                "from": "questions",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                824,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_evaluation_id_evaluations",
+                "from": "evaluation_exercises",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                668,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_evaluation_id_evaluations",
+                "from": "evaluation_exercises",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "class_extras_cache_lesson_id_lessons",
+                "from": "class_extras_cache",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "point": [
+                668,
+                1388
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                668,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                668,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "class_extras_cache_lesson_id_lessons",
+                "from": "class_extras_cache",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "point": [
+                668,
+                1388
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                945,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                945,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                1286,
+                456
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_results_evaluation_id_evaluations",
+                "from": "evaluation_results",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                945,
+                816
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "accounts",
+              "owner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1951,
+              "scale": 0.4766786263454639,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 4.290107637109175,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2205,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.json",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\devvv\\MLO\\MLO-Ingenieria-software",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "d06e1a74-2842-4144-ae59-c1a4990dda9f",
+        "ok": true,
+        "command": "deliver",
+        "type": "erd",
+        "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.json",
+        "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+        "specification": {
+          "sha256": "2b50db25de3e21aa10da9a6b24ab903ab5b7317722750ac11578d429b3f5052b",
+          "bytes": 35082
+        },
+        "artifact": {
+          "sha256": "39a13332b8f10c36a9e8f7482e9c0e8c7f1a6c81c2e88dc3493758e60b1aad7b",
+          "bytes": 1086132
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 18,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluations_lesson_id_lessons",
+                "from": "evaluations",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "point": [
+                668,
+                844
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "questions_evaluation_id_evaluations",
+                "from": "questions",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                824,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_evaluation_id_evaluations",
+                "from": "evaluation_exercises",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                668,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_evaluation_id_evaluations",
+                "from": "evaluation_exercises",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "class_extras_cache_lesson_id_lessons",
+                "from": "class_extras_cache",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "point": [
+                668,
+                1388
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                668,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                668,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "class_extras_cache_lesson_id_lessons",
+                "from": "class_extras_cache",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "point": [
+                668,
+                1388
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                945,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                945,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                1286,
+                456
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_results_evaluation_id_evaluations",
+                "from": "evaluation_results",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                945,
+                816
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "accounts",
+              "owner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1951,
+              "scale": 0.4766786263454639,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 4.290107637109175,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/1rauuul/MLO",
+          "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+          "references": 25
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 462,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+        "artifact": {
+          "sha256": "39a13332b8f10c36a9e8f7482e9c0e8c7f1a6c81c2e88dc3493758e60b1aad7b",
+          "bytes": 1086132
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": [
+              "[composition/proper-crossing] standard relationship id \"topics_unit_id_units\" (\"topics\" -> \"units\") crosses relationship id \"evaluation_results_account_id_accounts\" (\"evaluation_results\" -> \"accounts\") at [494, 349]",
+              "[composition/proper-crossing] standard relationship id \"topics_unit_id_units\" (\"topics\" -> \"units\") crosses relationship id \"example_state_account_id_accounts\" (\"example_state\" -> \"accounts\") at [494, 349]",
+              "[composition/proper-crossing] standard relationship id \"topics_unit_id_units\" (\"topics\" -> \"units\") crosses relationship id \"account_courses_account_id_accounts\" (\"account_courses\" -> \"accounts\") at [494, 349]",
+              "[composition/proper-crossing] standard relationship id \"lessons_unit_id_units\" (\"lessons\" -> \"units\") crosses relationship id \"evaluation_results_account_id_accounts\" (\"evaluation_results\" -> \"accounts\") at [626, 349]",
+              "[composition/proper-crossing] standard relationship id \"lessons_unit_id_units\" (\"lessons\" -> \"units\") crosses relationship id \"example_state_account_id_accounts\" (\"example_state\" -> \"accounts\") at [626, 349]",
+              "[composition/proper-crossing] standard relationship id \"lessons_unit_id_units\" (\"lessons\" -> \"units\") crosses relationship id \"account_courses_account_id_accounts\" (\"account_courses\" -> \"accounts\") at [626, 349]",
+              "[composition/proper-crossing] standard relationship id \"evaluations_lesson_id_lessons\" (\"evaluations\" -> \"lessons\") crosses relationship id \"evaluation_exercises_exercise_id_exercises\" (\"evaluation_exercises\" -> \"exercises\") at [668, 844]",
+              "[composition/proper-crossing] standard relationship id \"questions_evaluation_id_evaluations\" (\"questions\" -> \"evaluations\") crosses relationship id \"example_state_lesson_id_lessons\" (\"example_state\" -> \"lessons\") at [824, 1076]",
+              "[composition/proper-crossing] standard relationship id \"evaluation_exercises_evaluation_id_evaluations\" (\"evaluation_exercises\" -> \"evaluations\") crosses relationship id \"example_state_lesson_id_lessons\" (\"example_state\" -> \"lessons\") at [668, 1076]",
+              "[composition/proper-crossing] standard relationship id \"evaluation_exercises_evaluation_id_evaluations\" (\"evaluation_exercises\" -> \"evaluations\") crosses relationship id \"class_extras_cache_lesson_id_lessons\" (\"class_extras_cache\" -> \"lessons\") at [668, 1388]",
+              "[composition/proper-crossing] standard relationship id \"evaluation_exercises_exercise_id_exercises\" (\"evaluation_exercises\" -> \"exercises\") crosses relationship id \"module_progress_lesson_id_lessons\" (\"module_progress\" -> \"lessons\") at [668, 692]",
+              "[composition/proper-crossing] standard relationship id \"evaluation_exercises_exercise_id_exercises\" (\"evaluation_exercises\" -> \"exercises\") crosses relationship id \"example_state_lesson_id_lessons\" (\"example_state\" -> \"lessons\") at [668, 1076]",
+              "[composition/proper-crossing] standard relationship id \"evaluation_exercises_exercise_id_exercises\" (\"evaluation_exercises\" -> \"exercises\") crosses relationship id \"class_extras_cache_lesson_id_lessons\" (\"class_extras_cache\" -> \"lessons\") at [668, 1388]",
+              "[composition/proper-crossing] standard relationship id \"module_progress_lesson_id_lessons\" (\"module_progress\" -> \"lessons\") crosses relationship id \"evaluation_results_account_id_accounts\" (\"evaluation_results\" -> \"accounts\") at [945, 692]",
+              "[composition/proper-crossing] standard relationship id \"module_progress_lesson_id_lessons\" (\"module_progress\" -> \"lessons\") crosses relationship id \"example_state_account_id_accounts\" (\"example_state\" -> \"accounts\") at [945, 692]",
+              "[composition/proper-crossing] standard relationship id \"module_progress_lesson_id_lessons\" (\"module_progress\" -> \"lessons\") crosses relationship id \"account_courses_account_id_accounts\" (\"account_courses\" -> \"accounts\") at [1286, 456]",
+              "[composition/proper-crossing] standard relationship id \"evaluation_results_evaluation_id_evaluations\" (\"evaluation_results\" -> \"evaluations\") crosses relationship id \"example_state_account_id_accounts\" (\"example_state\" -> \"accounts\") at [945, 816]"
+            ]
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 18
+          },
+          "metrics": {
+            "properCrossings": 17,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": null,
+            "desktopReadabilityIssues": 1,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 4.290107637109175,
+            "maxBends": 5,
+            "routesOverSuggestedBends": 11,
+            "maxStretch": 1.329,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 39,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "remote_session_account_id_accounts",
+                  "from": "remote_session",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "bends": 3,
+                "stretch": 1.071,
+                "directCorridorBlockers": [
+                  {
+                    "id": "auth_session",
+                    "label": "auth_session",
+                    "box": [
+                      32,
+                      398,
+                      240,
+                      76
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "learner_profile_account_id_accounts",
+                  "from": "learner_profile",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "bends": 3,
+                "stretch": 1.044,
+                "directCorridorBlockers": [
+                  {
+                    "id": "auth_session",
+                    "label": "auth_session",
+                    "box": [
+                      32,
+                      398,
+                      240,
+                      76
+                    ]
+                  },
+                  {
+                    "id": "remote_session",
+                    "label": "remote_session",
+                    "box": [
+                      32,
+                      716,
+                      240,
+                      196
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "module_progress_account_id_accounts",
+                  "from": "module_progress",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "bends": 4,
+                "stretch": 1.101
+              },
+              {
+                "relationship": {
+                  "id": "module_progress_lesson_id_lessons",
+                  "from": "module_progress",
+                  "to": "lessons",
+                  "label": "",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "bends": 3,
+                "stretch": 1.034
+              },
+              {
+                "relationship": {
+                  "id": "attempts_account_id_accounts",
+                  "from": "attempts",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "bends": 4,
+                "stretch": 1.151
+              },
+              {
+                "relationship": {
+                  "id": "evaluation_results_account_id_accounts",
+                  "from": "evaluation_results",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "example_state_account_id_accounts",
+                  "from": "example_state",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 16,
+                  "artifactIndex": 17
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "last_location_account_id_accounts",
+                  "from": "last_location",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "bends": 4,
+                "stretch": 1.08
+              },
+              {
+                "relationship": {
+                  "id": "account_courses_account_id_accounts",
+                  "from": "account_courses",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "account_classes_account_id_accounts",
+                  "from": "account_classes",
+                  "to": "accounts",
+                  "label": "",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "bends": 5,
+                "stretch": 1.329
+              },
+              {
+                "relationship": {
+                  "id": "class_extras_cache_lesson_id_lessons",
+                  "from": "class_extras_cache",
+                  "to": "lessons",
+                  "label": "",
+                  "collectionIndex": 24,
+                  "artifactIndex": 25
+                },
+                "bends": 3,
+                "stretch": 1.03
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": false,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "accounts"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 4.290107637109175,
+            "semanticTextCount": 469
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "topics_unit_id_units",
+                "from": "topics",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                494,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lessons_unit_id_units",
+                "from": "lessons",
+                "to": "units",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                626,
+                349
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluations_lesson_id_lessons",
+                "from": "evaluations",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "point": [
+                668,
+                844
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "questions_evaluation_id_evaluations",
+                "from": "questions",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                824,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_evaluation_id_evaluations",
+                "from": "evaluation_exercises",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                668,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_evaluation_id_evaluations",
+                "from": "evaluation_exercises",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "class_extras_cache_lesson_id_lessons",
+                "from": "class_extras_cache",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "point": [
+                668,
+                1388
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "point": [
+                668,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "example_state_lesson_id_lessons",
+                "from": "example_state",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                668,
+                1076
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_exercises_exercise_id_exercises",
+                "from": "evaluation_exercises",
+                "to": "exercises",
+                "label": "",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "id": "class_extras_cache_lesson_id_lessons",
+                "from": "class_extras_cache",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "point": [
+                668,
+                1388
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "evaluation_results_account_id_accounts",
+                "from": "evaluation_results",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                945,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                945,
+                692
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "module_progress_lesson_id_lessons",
+                "from": "module_progress",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "id": "account_courses_account_id_accounts",
+                "from": "account_courses",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "point": [
+                1286,
+                456
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "evaluation_results_evaluation_id_evaluations",
+                "from": "evaluation_results",
+                "to": "evaluations",
+                "label": "",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "example_state_account_id_accounts",
+                "from": "example_state",
+                "to": "accounts",
+                "label": "",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                945,
+                816
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "accounts",
+              "owner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1951,
+              "scale": 0.4766786263454639,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 4.290107637109175,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "d06e1a74-2842-4144-ae59-c1a4990dda9f"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 4813,
+      "command": [
+        "D:\\system\\node\\node.exe",
+        "C:\\Users\\raul\\.codex\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-review-3"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "d06e1a74-2842-4144-ae59-c1a4990dda9f",
+        "artifact": {
+          "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo.html",
+          "sha256": "39a13332b8f10c36a9e8f7482e9c0e8c7f1a6c81c2e88dc3493758e60b1aad7b",
+          "bytes": 1086132
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 1265,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1122,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 6.209123526396719,
+              "minimumProjectedNonEdgeTextPx": 6.209123526396719,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1464,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1255,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 6.947206560738083,
+              "minimumProjectedNonEdgeTextPx": 6.947206560738083,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1564,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1656,
+              "diagramWidth": 1626,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1355,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 7.500768836494106,
+              "minimumProjectedNonEdgeTextPx": 7.500768836494106,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1582,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1676,
+              "diagramWidth": 1626,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1355,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 7.500768836494106,
+              "minimumProjectedNonEdgeTextPx": 7.500768836494106,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 1265,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1122,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 6.209123526396719,
+              "minimumProjectedNonEdgeTextPx": 6.209123526396719,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1464,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1255,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 6.947206560738083,
+              "minimumProjectedNonEdgeTextPx": 6.947206560738083,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1564,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1656,
+              "diagramWidth": 1626,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1355,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 7.500768836494106,
+              "minimumProjectedNonEdgeTextPx": 7.500768836494106,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1582,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1676,
+              "diagramWidth": 1626,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1355,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 7.500768836494106,
+              "minimumProjectedNonEdgeTextPx": 7.500768836494106,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 1265,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1122,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 6.209123526396719,
+              "minimumProjectedNonEdgeTextPx": 6.209123526396719,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1464,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1255,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 6.947206560738083,
+              "minimumProjectedNonEdgeTextPx": 6.947206560738083,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1564,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1656,
+              "diagramWidth": 1626,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 1355,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 7.500768836494106,
+              "minimumProjectedNonEdgeTextPx": 7.500768836494106,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1582,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1676,
+              "diagramWidth": 1626,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1355,
+                "cardsPx": 0,
+                "viewBoxHeight": 1626
+              },
+              "viewBoxWidth": 1951,
+              "minimumProjectedNodeTextPx": 7.500768836494106,
+              "minimumProjectedNonEdgeTextPx": 7.500768836494106,
+              "minimumProjectedEdgeTextPx": null,
+              "minimumProjectedNodeText": "PK",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "accounts"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-review-3",
+          "receipt": "db-mlo.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-review-3\\db-mlo.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-review-3\\db-mlo.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-review-3\\db-mlo.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec",
+    "count": 25
+  },
+  "finishedAt": "2026-12-01T05:19:30.553Z",
+  "durationMs": 10394,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

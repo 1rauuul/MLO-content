@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MLO · MVVM, persistencia local y sincronización",
+    "locale": "es",
+    "output": ".archify/architecture-mlo-cms-20261130-230734/mlo-mvvm.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO.git",
+      "revision": "f050f04ae9d0c634caf14e266cee761c4d8424ec"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "route",
+      "type": "frontend",
+      "label": "Expo Router",
+      "sublabel": "Rutas y proveedores",
+      "sources": [
+        {
+          "path": "src/app/_layout.tsx",
+          "line": 70,
+          "end_line": 95
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "type": "frontend",
+      "label": "View",
+      "sublabel": "Pantallas React Native",
+      "sources": [
+        {
+          "path": "src/features/modules/view/LessonScreen.tsx",
+          "line": 12,
+          "end_line": 28
+        }
+      ]
+    },
+    {
+      "id": "vm",
+      "type": "backend",
+      "label": "ViewModel",
+      "sublabel": "Hooks de estado y acciones",
+      "sources": [
+        {
+          "path": "src/features/modules/viewmodel/useLessonContent.ts",
+          "line": 19,
+          "end_line": 54
+        }
+      ]
+    },
+    {
+      "id": "ports",
+      "type": "backend",
+      "label": "DataProvider",
+      "sublabel": "Puertos por feature",
+      "sources": [
+        {
+          "path": "src/shared/services/data/DataProvider.tsx",
+          "line": 106,
+          "end_line": 120
+        },
+        {
+          "path": "src/shared/services/data/DataProvider.tsx",
+          "line": 308,
+          "end_line": 320
+        }
+      ]
+    },
+    {
+      "id": "repos",
+      "type": "backend",
+      "label": "Model / repositorios",
+      "sublabel": "Funciones SQL ligadas a la conexión",
+      "sources": [
+        {
+          "path": "src/shared/services/data/DataProvider.tsx",
+          "line": 210,
+          "end_line": 233
+        },
+        {
+          "path": "src/features/profile/model/backupRepository.ts",
+          "line": 73,
+          "end_line": 98
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite · mlo.db",
+      "sublabel": "Contenido, sesión y progreso",
+      "sources": [
+        {
+          "path": "src/shared/services/db/database.ts",
+          "line": 10,
+          "end_line": 10
+        },
+        {
+          "path": "src/shared/services/db/database.ts",
+          "line": 59,
+          "end_line": 80
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "db-mlo-actual.html",
+          "label": "SQLite v26 · código local actual"
+        },
+        {
+          "href": "db-mlo.html",
+          "label": "SQLite v25 · revisión HEAD"
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "Sincronización",
+      "sublabel": "Contenido y respaldo de progreso",
+      "sources": [
+        {
+          "path": "src/shared/services/content/ContentSyncProvider.tsx",
+          "line": 77,
+          "end_line": 125
+        },
+        {
+          "path": "src/features/profile/viewmodel/useProgressSync.tsx",
+          "line": 115,
+          "end_line": 172
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "contenido-estados.html",
+          "label": "Estados de contenido"
+        },
+        {
+          "href": "progreso.html",
+          "label": "Progreso y restauración"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Cliente HTTP",
+      "sublabel": "API v3 · token y reintentos",
+      "sources": [
+        {
+          "path": "src/shared/services/http/client.ts",
+          "line": 64,
+          "end_line": 99
+        },
+        {
+          "path": "src/shared/services/data/dataMode.ts",
+          "line": 1,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "cms",
+      "type": "external",
+      "label": "CMS remoto",
+      "sublabel": "Proveedor de API y contenido",
+      "sources": [
+        {
+          "path": "eas.json",
+          "line": 2,
+          "end_line": 23
+        }
+      ],
+      "href": "arquitectura.html"
+    }
+  ],
+  "connections": [
+    {
+      "id": "route_view",
+      "from": "route",
+      "to": "view",
+      "label": "Presenta"
+    },
+    {
+      "id": "view_vm",
+      "from": "view",
+      "to": "vm",
+      "label": "Consume hooks"
+    },
+    {
+      "id": "vm_ports",
+      "from": "vm",
+      "to": "ports",
+      "label": "useRepositories"
+    },
+    {
+      "id": "ports_repos",
+      "from": "ports",
+      "to": "repos",
+      "label": "Inyecta conexión"
+    },
+    {
+      "id": "repos_sqlite",
+      "from": "repos",
+      "to": "sqlite",
+      "label": "SQL async"
+    },
+    {
+      "id": "route_sync",
+      "from": "route",
+      "to": "sync",
+      "label": "Monta providers"
+    },
+    {
+      "id": "sync_sqlite",
+      "from": "sync",
+      "to": "sqlite",
+      "label": "Lee / aplica caché"
+    },
+    {
+      "id": "sync_http",
+      "from": "sync",
+      "to": "http",
+      "label": "Si hybrid + URL"
+    },
+    {
+      "id": "http_cms",
+      "from": "http",
+      "to": "cms",
+      "label": "HTTP + JSON"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lectura sin conexión",
+      "items": [
+        "Las vistas usan ViewModels; el acceso a SQLite se concentra en repositorios y servicios.",
+        "migrateAndSeed aplica esquema y contenido ya almacenado: el arranque no espera una descarga."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Red condicional",
+      "items": [
+        "Contenido: primer plano, cada hora y comprobación manual. Las actualizaciones se aplican cuando el alumno confirma; la primera descarga tiene tratamiento inicial.",
+        "Progreso: con cuenta vinculada y token, compara fingerprint y sincroniza cada minuto activo y al cambiar AppState."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Revisiones de las fuentes",
+      "items": [
+        "Las vistas de comportamiento fijan los commits del CMS y MLO indicados en Fuentes. El ERD SQLite v26 enlazado incluye el cambio local practice_results mediante una copia de evidencia aislada.",
+        "Los archivos modificados que ya existían al comenzar se registran en source-state.json. Ninguno de los diagramas acredita migraciones aplicadas en una base de producción."
+      ]
+    }
+  ]
+}

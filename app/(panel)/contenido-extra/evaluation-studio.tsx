@@ -626,7 +626,7 @@ function CompleteEvaluationForm(props: FormProps) {
               content: (
                 <>
                   <SectionHeading title="Selecciona los ejercicios">
-                    Elige exactamente {EVALUATION_EXERCISE_COUNT} actividades del subtema. MLO las
+                    Elige exactamente {EVALUATION_EXERCISE_COUNT} actividades del subtema. OAM las
                     usará todas en cada intento.
                   </SectionHeading>
                   <p className="studio-selection-count mb-4">

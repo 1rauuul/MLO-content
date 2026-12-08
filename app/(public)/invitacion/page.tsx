@@ -12,7 +12,7 @@ import { AcceptInvitationForm } from "./accept-form";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Invitación de maestro · MLO",
+  title: "Invitación de maestro · OAM",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };
@@ -98,7 +98,7 @@ export default async function TeacherInvitationPage({
       <p className="eyebrow">Invitación de maestro</p>
       <h1 className="page-title mt-2">Hola, {preview.name}</h1>
       <p className="page-lead mt-2">
-        Crea tu contraseña para activar tu cuenta de maestro en MLO.
+        Crea tu contraseña para activar tu cuenta de maestro en OAM.
       </p>
       {replacesAnotherSession && (
         <div className="mt-5 rounded-xl border border-warning/30 bg-warning-soft p-4 text-sm text-ink-soft" role="alert">

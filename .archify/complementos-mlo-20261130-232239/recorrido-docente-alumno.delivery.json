@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8b5d5618-65ac-489c-b620-9cd103f5c251",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\recorrido-docente-alumno.html",
+  "specification": {
+    "sha256": "ce52c219a33073bc215f793b086450320300994710546efebf1a0ccbe3853157",
+    "bytes": 6638
+  },
+  "artifact": {
+    "sha256": "5180edfd13357820d53c223d741370904ba32be591d3689062836f2923b40865",
+    "bytes": 947196
+  }
+}

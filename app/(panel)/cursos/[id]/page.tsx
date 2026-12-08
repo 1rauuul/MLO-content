@@ -233,6 +233,11 @@ export default async function CoursePage({
               <details
                 key={unit.id}
                 className="card group overflow-hidden"
+                data-empty-unit={
+                  canEdit && !isArchived && !isCore && unitTopics.length === 0
+                    ? "true"
+                    : undefined
+                }
                 open={canEdit && !isArchived && !isCore && unitTopics.length === 0 ? true : undefined}
               >
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">

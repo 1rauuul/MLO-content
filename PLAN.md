@@ -1,4 +1,4 @@
-# Plan del proyecto — MLO · Maestros
+# Plan del proyecto — OAM · Maestros
 
 > Estado al **2026-11-30**. El detalle reciente vive en `MLO-Ingenieria-software/docs/estado/historial-cms.md`; este documento conserva el estado por hitos.
 

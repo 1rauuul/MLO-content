@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "73584df6-1f05-40c6-9ef0-de5169de502a",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.json",
+  "output": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\complementos-mlo-20261130-232239\\jerarquia-pedagogica.html",
+  "specification": {
+    "sha256": "ccb22ffc7bdc6b04064d83b0cff9f2e1014c426d5cb79d8e4ff67a10dfcc7051",
+    "bytes": 4204
+  },
+  "artifact": {
+    "sha256": "b083768554c1e9bf37e02c214f0589811242bd5b9a2167056bc7a2141f3930a4",
+    "bytes": 944304
+  }
+}

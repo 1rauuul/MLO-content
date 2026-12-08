@@ -1,0 +1,14 @@
+{
+  "reviewed_artifacts": ".archify/architecture-mlo-cms-20261130-230734",
+  "thread_read": false,
+  "thread_read_limitation": "read_thread no disponible entre las herramientas de esta sesión",
+  "repository": {
+    "url": "https://github.com/1rauuul/MLO-content.git",
+    "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+  },
+  "new_diagrams": [
+    "jerarquia-pedagogica",
+    "sesion-alumno",
+    "recorrido-docente-alumno"
+  ]
+}

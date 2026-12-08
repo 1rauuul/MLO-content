@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.json",
+    "sha256": "2ce2cccd276f23bcb13c3deede7a036d09ad2ea4a3d39b09fff840f4930970a9",
+    "bytes": 37071
+  },
+  "artifact": {
+    "path": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.html",
+    "sha256": "40dc5b3d2a6a20e5113802e8a18757ada22581edb71065a9556ad2f466ca2d8e",
+    "bytes": 1091298
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.finalize.json",
+    "summaryReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.finalize-summary.json",
+    "browserCheckReceipt": "D:\\devvv\\MLO-content\\mlo-teachers\\.archify\\architecture-mlo-cms-20261130-230734\\db-mlo-actual.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "debf968dac0ed96f24a9bf35c51ecd175e93b271",
+    "count": 26
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.3",
+    "availableVersion": "3.3.3",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-01T05:13:39.123Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 11134,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 11,
+      "routesOverSuggestedStretch": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "remote_session_account_id_accounts",
+            "from": "remote_session",
+            "to": "accounts",
+            "label": "",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 3,
+          "stretch": 1.081,
+          "directCorridorBlockers": [
+            {
+              "id": "auth_session",
+              "label": "auth_session",
+              "box": [
+                32,
+                398,
+                240,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "learner_profile_account_id_accounts",
+            "from": "learner_profile",
+            "to": "accounts",
+            "label": "",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 3,
+          "stretch": 1.048,
+          "directCorridorBlockers": [
+            {
+              "id": "auth_session",
+              "label": "auth_session",
+              "box": [
+                32,
+                398,
+                240,
+                76
+              ]
+            },
+            {
+              "id": "remote_session",
+              "label": "remote_session",
+              "box": [
+                32,
+                636,
+                240,
+                196
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "examples_lesson_id_lessons",
+            "from": "examples",
+            "to": "lessons",
+            "label": "",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1.094,
+          "directCorridorBlockers": [
+            {
+              "id": "content_references",
+              "label": "content_references",
+              "box": [
+                362,
+                1054,
+                240,
+                136
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "evaluations_lesson_id_lessons",
+            "from": "evaluations",
+            "to": "lessons",
+            "label": "",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "bends": 3,
+          "stretch": 1.04,
+          "directCorridorBlockers": [
+            {
+              "id": "content_references",
+              "label": "content_references",
+              "box": [
+                362,
+                1054,
+                240,
+                136
+              ]
+            },
+            {
+              "id": "examples",
+              "label": "examples",
+              "box": [
+                362,
+                1252,
+                240,
+                296
+              ]
+            },
+            {
+              "id": "exercises",
+              "label": "exercises",
+              "box": [
+                362,
+                1590,
+                240,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "evaluation_exercises_exercise_id_exercises",
+            "from": "evaluation_exercises",
+            "to": "exercises",
+            "label": "",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "bends": 4,
+          "stretch": 1.473,
+          "directCorridorBlockers": [
+            {
+              "id": "evaluations",
+              "label": "evaluations",
+              "box": [
+                362,
+                1908,
+                240,
+                256
+              ]
+            },
+            {
+              "id": "questions",
+              "label": "questions",
+              "box": [
+                362,
+                2206,
+                240,
+                236
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "module_progress_account_id_accounts",
+            "from": "module_progress",
+            "to": "accounts",
+            "label": "",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 6,
+          "stretch": 2.008
+        },
+        {
+          "relationship": {
+            "id": "attempts_account_id_accounts",
+            "from": "attempts",
+            "to": "accounts",
+            "label": "",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "bends": 3,
+          "stretch": 1.017
+        },
+        {
+          "relationship": {
+            "id": "evaluation_results_account_id_accounts",
+            "from": "evaluation_results",
+            "to": "accounts",
+            "label": "",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "bends": 3,
+          "stretch": 1.016
+        }
+      ],
+      "truncated": true
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

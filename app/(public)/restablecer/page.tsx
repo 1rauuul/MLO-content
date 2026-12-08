@@ -11,7 +11,7 @@ import { ResetPasswordForm } from "./reset-form";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Restablecer contraseña · MLO",
+  title: "Restablecer contraseña · OAM",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };

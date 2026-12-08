@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "CMS y MLO · jerarquía pedagógica v3",
+    "locale": "es",
+    "output": ".archify/complementos-mlo-20261130-232239/jerarquia-pedagogica.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    }
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "course",
+      "label": "Curso",
+      "sublabel": "Ámbito del catálogo",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 87,
+          "end_line": 111
+        }
+      ]
+    },
+    {
+      "id": "unit",
+      "label": "Unidad",
+      "sublabel": "number + position",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 123,
+          "end_line": 145
+        }
+      ],
+      "parent": "course"
+    },
+    {
+      "id": "topic",
+      "label": "Subtema",
+      "sublabel": "unitId · contenedor común",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 147,
+          "end_line": 168
+        },
+        {
+          "path": "lib/content/contract-v3.ts",
+          "line": 409,
+          "end_line": 421
+        }
+      ],
+      "parent": "unit"
+    },
+    {
+      "id": "lesson",
+      "label": "Lecciones",
+      "sublabel": "Lectura · topicId",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 170,
+          "end_line": 203
+        }
+      ],
+      "parent": "topic"
+    },
+    {
+      "id": "example",
+      "label": "Ejemplos",
+      "sublabel": "Guiados · topicId",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 309,
+          "end_line": 325
+        }
+      ],
+      "parent": "topic"
+    },
+    {
+      "id": "exercise",
+      "label": "Ejercicios",
+      "sublabel": "Práctica · topicId",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 270,
+          "end_line": 307
+        }
+      ],
+      "parent": "topic"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluaciones",
+      "sublabel": "topicId · preguntas y ejercicios",
+      "sources": [
+        {
+          "path": "docs/contracts/mlo-v3.md",
+          "line": 205,
+          "end_line": 236
+        },
+        {
+          "path": "lib/content/contract-v3.ts",
+          "line": 448,
+          "end_line": 466
+        }
+      ],
+      "parent": "topic"
+    },
+    {
+      "id": "question",
+      "label": "Preguntas",
+      "sublabel": "evaluationId",
+      "sources": [
+        {
+          "path": "lib/content/contract-v3.ts",
+          "line": 469,
+          "end_line": 479
+        }
+      ],
+      "parent": "evaluation"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cómo leer el árbol",
+      "items": [
+        "Las ramas expresan pertenencia conceptual del contenido intercambiado; no son tablas físicas ni llamadas de red.",
+        "Una colección puede estar vacía. Los ejemplos, ejercicios y evaluaciones pertenecen al subtema; las lecciones contienen lectura."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Relaciones que no son un árbol",
+      "items": [
+        "Una evaluación puede reutilizar ejercicios de su mismo subtema mediante exerciseIds. Esa referencia no cambia la pertenencia del ejercicio.",
+        "Referencias y avisos son recursos transversales del release. Consulta docs/contracts/mlo-v3.md:205–236 y 327–364."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Curso y grupo",
+      "items": [
+        "El grupo puede añadir su propia jerarquía y recursos a unidades o subtemas del curso. No reemplaza el contenido del curso.",
+        "additions[] agrega bloques al final de lecciones del curso; la composición aplica primero el release de curso referenciado y luego el de grupo (contrato:488–531)."
+      ]
+    }
+  ]
+}

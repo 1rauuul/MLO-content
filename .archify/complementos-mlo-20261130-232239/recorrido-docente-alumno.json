@@ -1,0 +1,265 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Docente y alumno · publicación e ingreso al grupo",
+    "locale": "es",
+    "output": ".archify/complementos-mlo-20261130-232239/recorrido-docente-alumno.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/1rauuul/MLO-content.git",
+      "revision": "13cde614ce7ff932032b94409797c4ef5abcf098"
+    },
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "teacher",
+      "label": "Docente · panel web"
+    },
+    {
+      "id": "cms",
+      "label": "CMS · servidor y API"
+    },
+    {
+      "id": "student",
+      "label": "Alumno · cliente MLO"
+    }
+  ],
+  "mainPath": [
+    "configure",
+    "register",
+    "publish_request",
+    "published",
+    "share",
+    "join",
+    "validate",
+    "grant",
+    "preview"
+  ],
+  "nodes": [
+    {
+      "id": "configure",
+      "lane": "teacher",
+      "col": 0,
+      "type": "frontend",
+      "label": "Crear grupo",
+      "sublabel": "Seleccionar curso y cupo",
+      "sources": [
+        {
+          "path": "lib/actions/classes.ts",
+          "line": 61,
+          "end_line": 84
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "lane": "cms",
+      "col": 0,
+      "type": "database",
+      "label": "Registrar grupo",
+      "sublabel": "Código + ámbito propio",
+      "sources": [
+        {
+          "path": "lib/actions/classes.ts",
+          "line": 87,
+          "end_line": 105
+        }
+      ]
+    },
+    {
+      "id": "publish_request",
+      "lane": "teacher",
+      "col": 1,
+      "type": "frontend",
+      "label": "Publicar grupo",
+      "sublabel": "Docente dueño o admin",
+      "sources": [
+        {
+          "path": "lib/actions/classes.ts",
+          "line": 389,
+          "end_line": 403
+        }
+      ]
+    },
+    {
+      "id": "published",
+      "lane": "cms",
+      "col": 1,
+      "type": "backend",
+      "label": "Guardar release",
+      "sublabel": "Curso previo + validación",
+      "sources": [
+        {
+          "path": "lib/classes.ts",
+          "line": 589,
+          "end_line": 605
+        },
+        {
+          "path": "lib/classes.ts",
+          "line": 978,
+          "end_line": 988
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "lane": "teacher",
+      "col": 2,
+      "type": "external",
+      "label": "Comunicar código",
+      "sublabel": "Coordinación del docente",
+      "sources": [
+        {
+          "path": "app/(panel)/grupos/[id]/page.tsx",
+          "line": 223,
+          "end_line": 237
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "lane": "student",
+      "col": 2,
+      "type": "frontend",
+      "label": "Solicitar ingreso",
+      "sublabel": "Código + identidad + nombre",
+      "sources": [
+        {
+          "path": "app/api/mlo/v3/classes/[code]/join/route.ts",
+          "line": 37,
+          "end_line": 63
+        }
+      ]
+    },
+    {
+      "id": "validate",
+      "lane": "cms",
+      "col": 3,
+      "type": "security",
+      "label": "Validar ingreso",
+      "sublabel": "Grupo, cupo y membresías",
+      "sources": [
+        {
+          "path": "lib/classes.ts",
+          "line": 389,
+          "end_line": 442
+        },
+        {
+          "path": "app/api/mlo/v3/classes/[code]/join/route.ts",
+          "line": 26,
+          "end_line": 55
+        }
+      ]
+    },
+    {
+      "id": "grant",
+      "lane": "cms",
+      "col": 4,
+      "type": "database",
+      "label": "Conceder acceso",
+      "sublabel": "Membresía + course_access",
+      "sources": [
+        {
+          "path": "lib/classes.ts",
+          "line": 444,
+          "end_line": 457
+        }
+      ]
+    },
+    {
+      "id": "preview",
+      "lane": "student",
+      "col": 4,
+      "type": "frontend",
+      "label": "Recibir confirmación",
+      "sublabel": "joined + grupo + curso",
+      "sources": [
+        {
+          "path": "app/api/mlo/v3/classes/[code]/join/route.ts",
+          "line": 65,
+          "end_line": 86
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "configure_register",
+      "from": "configure",
+      "to": "register",
+      "label": "Sesión autorizada"
+    },
+    {
+      "id": "register_publish_request",
+      "from": "register",
+      "to": "publish_request",
+      "label": "Grupo creado"
+    },
+    {
+      "id": "publish_request_published",
+      "from": "publish_request",
+      "to": "published",
+      "label": "Publicación válida"
+    },
+    {
+      "id": "published_share",
+      "from": "published",
+      "to": "share",
+      "label": "Grupo publicado"
+    },
+    {
+      "id": "share_join",
+      "from": "share",
+      "to": "join",
+      "label": "Entrega manual"
+    },
+    {
+      "id": "join_validate",
+      "from": "join",
+      "to": "validate",
+      "label": "POST /join"
+    },
+    {
+      "id": "validate_grant",
+      "from": "validate",
+      "to": "grant",
+      "label": "Ingreso nuevo válido"
+    },
+    {
+      "id": "grant_preview",
+      "from": "grant",
+      "to": "preview",
+      "label": "Commit + respuesta"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Precondición y alcance",
+      "items": [
+        "El recorrido parte de un curso disponible. Crear curso ya invoca publicación; si falla, se elimina el alta (lib/actions/content.ts:90–106).",
+        "Comunicar el código es una acción humana usando el código visible del grupo; no se afirma que el CMS lo envíe automáticamente."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Ingreso condicionado",
+      "items": [
+        "Camino exitoso de una nueva membresía. Se requiere grupo publicado, no archivado, cupo disponible y ausencia de otra membresía activa en el mismo curso.",
+        "Una membresía ya activa se reutiliza antes de esas comprobaciones. Identidad o nombre inválido: 400; grupo sin publicar: 409; límites: 429; otros rechazos: 404."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Después del ingreso",
+      "items": [
+        "La respuesta confirma la membresía y describe grupo y curso. La descarga posterior es otra operación; no ocurre por compartir el código.",
+        "Consulta integracion-api.html del conjunto original para ver descubrimiento y descarga; contenido-estados.html explica la aplicación del contenido."
+      ]
+    }
+  ]
+}

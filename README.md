@@ -1,17 +1,21 @@
-# MLO · Maestros
+# OAM · Maestros
 
 Plan y estado del proyecto: [`PLAN.md`](PLAN.md).
 
+Documentación de entrega y mantenimiento: [`docs/README.md`](docs/README.md).
+Incluye arquitectura, modelo de datos, desarrollo, operación y los
+[`siguientes pasos`](docs/siguientes-pasos.md) para desplegar y publicar iOS.
+
 Panel para que cada maestro agregue contenido propio (unidades, temas, lecciones,
 ejercicios, ejemplos y evaluaciones) sobre el **contenido base** del curso o en un
-curso completo. La app MLO descarga el resultado por la **API v3**
+curso completo. La app OAM (Objeto de Aprendizaje Móvil) descarga el resultado por la **API v3**
 (`/api/mlo/v3`, contrato en [`docs/contracts/mlo-v3.md`](docs/contracts/mlo-v3.md)).
 
 El contenido base se guarda una sola vez y es compartido. Un curso puede usarlo como
 punto de partida o ser completamente autónomo; al publicar, el servidor guarda el
 snapshot inmutable de su contenido.
 
-## Estado (2026-11-30)
+## Estado (2026-12-02)
 
 - **API v3 única.** La API v2 se retiró: las rutas viven solo en `/api/mlo/v3`. Los
   releases v2 históricos se conservan en la base, pero ya no se sirven.
@@ -27,13 +31,14 @@ snapshot inmutable de su contenido.
   renumeran al crear o mover contenido; la app muestra `unidad.subtema` en las cabeceras.
 - **Operación.** Migraciones registradas (`schema_migrations`), rate limit en `join` y
   CORS configurable. CI ejecuta tests, lint, `tsc` y build.
-- **Pendiente:** desplegar el fix de publicación y el editor, aplicar la migración de
-  códigos, completar dominio, secretos y respaldos, y la prueba final en dispositivo con la
-  app en modo `hybrid`.
+- **Pendiente de operación:** cerrar dominio, secretos y respaldos; ejecutar el
+  despliegue real; publicar la build iOS; y hacer la prueba final en dispositivo con
+  la app en modo `hybrid`. El detalle está en
+  [`docs/siguientes-pasos.md`](docs/siguientes-pasos.md).
 
 ## Puesta en marcha
 
-Requisitos: Node 22+ y un proyecto de Supabase.
+Requisitos: Node 22 LTS (el CI usa Node 22) y un proyecto de Supabase.
 
 1. Instala dependencias:
 
@@ -98,7 +103,7 @@ desde el enlace.
 Verificación rápida:
 
 ```bash
-npm test        # descubre lib/**/*.test.ts y excluye los *.db.test.ts (198 pruebas)
+npm test        # descubre lib/**/*.test.ts y excluye los *.db.test.ts (205 pruebas)
 npm run test:db # pruebas contra la base: rate limit, vinculación, recuperación, importación y E2E HTTP v3
 npm run test:e2e # build + `next start` real en el puerto 3107: enrutado, CORS y flujo v3
 npm run lint
@@ -153,8 +158,8 @@ viven en `/grupos` y cada guardado del curso o del grupo publica su snapshot.
 
 Todas las rutas cuelgan de `/api/mlo/v3`. Las de lectura de contenido aceptan
 `X-MLO-Student-Key` (identidad anónima) o `Authorization: Bearer` (cuenta de alumno).
-Las de progreso y correo exigen Bearer. Las respuestas de contenido usan `Cache-Control`
-corto; las de cuenta, `no-store`.
+Las de progreso y correo exigen Bearer. Las respuestas de la API v3 actual usan
+`Cache-Control: no-store`.
 
 | Ruta | Qué hace |
 |---|---|
@@ -207,3 +212,35 @@ base solo queda su SHA-256. El progreso se guarda por alumno en `student_progres
 - Las invitaciones de maestro y los enlaces de recuperación son tokens de un solo uso;
   en `teacher_tokens` solo queda su SHA-256. Reenviar o pedir otro invalida el anterior.
 - `cacheComponents` está desactivado: el panel es dinámico y autenticado, PPR no aporta.
+
+## Despliegue
+
+El informe de despliegue de CMS + App MLO, con runbooks para infraestructura
+propia, Azure, AWS y Google Cloud, está en
+[`docs/despliegue/README.md`](docs/despliegue/README.md). Incluye el cambio de
+dominio web/API y el cambio de dominio de correo con Resend.
+
+## Documentación de mantenimiento
+
+- [`docs/entrega/README.md`](docs/entrega/README.md): resumen ejecutivo de entrega.
+- [`docs/arquitectura.md`](docs/arquitectura.md): capas, autenticación, publicación y
+  flujos entre el CMS y MLO.
+- [`docs/base-de-datos.md`](docs/base-de-datos.md): esquema vigente, relaciones y
+  diagnóstico SQL.
+- [`docs/desarrollo.md`](docs/desarrollo.md): entorno, pruebas, convenciones y recetas
+  para añadir funcionalidad.
+- [`docs/operacion.md`](docs/operacion.md): variables, despliegue, respaldos y
+  diagnóstico.
+- [`docs/siguientes-pasos.md`](docs/siguientes-pasos.md): despliegue pendiente e iOS.
+
+## Siguientes pasos
+
+1. **Desplegar el CMS y la API:** dominio estable, PostgreSQL, secretos, migraciones,
+   correo, respaldos, monitoreo y smoke tests.
+2. **Publicar MLO:** recompilar con la URL definitiva de `/api/mlo/v3` y probar el
+   flujo `hybrid` en dispositivo.
+3. **Completar iOS:** definir `ios.bundleIdentifier` en MLO, configurar Apple
+   Developer/App Store Connect, firmar, probar en TestFlight y enviar a revisión.
+
+El plan detallado y los criterios de aceptación están en
+[`docs/siguientes-pasos.md`](docs/siguientes-pasos.md).

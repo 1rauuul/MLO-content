@@ -20,10 +20,10 @@ export default async function LoginPage({
       <div className="w-full max-w-sm">
         <div className="mb-6 flex items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-lg bg-brand text-sm font-semibold text-white">
-            M
+            O
           </span>
           <span className="text-base font-semibold tracking-tight text-ink">
-            MLO <span className="font-normal text-ink-faint">/ Maestros</span>
+            OAM <span className="font-normal text-ink-faint">/ Maestros</span>
           </span>
         </div>
 
